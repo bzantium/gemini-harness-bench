@@ -20,6 +20,20 @@ LiteLLM's own cost figure to the cent (USD 3.02 over the first 125 proxied calls
 | agy on the API | `--settings '{"modelProvider":"gemini"}'`, `GOOGLE_GEMINI_BASE_URL` -> LiteLLM `/gemini` passthrough | works; plan quota unchanged after it (`agy_usage_after1.json` vs `agy_usage_after_api.json`); agy only holds the local proxy key |
 | reasoning level reaching the model | proxy log fields | agy sends `thinkingLevel: HIGH` natively; Claude Code sends `thinking: adaptive` + `output_config.effort` (from `CLAUDE_CODE_EFFORT_LEVEL`), Codex `reasoning.effort`; LiteLLM maps `high` -> `thinkingLevel: high` (`vertex_and_google_ai_studio_gemini.py`, `_map_reasoning_effort_to_thinking_level`). A `low` run sent `low` |
 
+## Bridge fidelity (what LiteLLM actually sends to Gemini)
+
+`bridge_fidelity.jsonl`: one line per outgoing Gemini request on `jax_broadcast` (runs
+`probe-bridge-*`), logged in the proxy's pre-call hook (settings and counts only).
+
+| route | thinkingConfig sent | max output tokens | function declarations | system chars | thought signatures returned |
+|---|---|---|---:|---:|---|
+| agy -> `/gemini` passthrough | `thinkingLevel: HIGH`, includeThoughts | 65,536 | 15 | 15,415 | on the first function call of every model turn |
+| Claude Code -> `/v1/messages` | `thinkingLevel: high`, includeThoughts | 32,000 | 12 | 7,077 | same (turn 1 had two parallel calls, one signature, as the Gemini docs specify) |
+| Codex -> `/v1/responses` | `thinkingLevel: high`, includeThoughts | not set | 13 | 18,525 | on every function call |
+
+So the bridges carry the reasoning level and the signatures; what differs is the output cap and
+the prompt and tool schemas each harness ships. The same hook runs on every E1 call (check C3).
+
 ## Each harness on the same tasks (one run each)
 
 | task | agy (API) | Claude Code | Codex | file |

@@ -19,6 +19,8 @@ def cost(inp, out, cached):
 def proxy_totals(calls):
     t = Counter()
     for c in calls:
+        if c.get("kind") == "outgoing":  # request-shape records, not model calls
+            continue
         u = c.get("usage") or {}
         t["calls"] += 1
         t["errors"] += 0 if c.get("ok") else 1

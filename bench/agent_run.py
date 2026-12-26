@@ -23,6 +23,14 @@ BIN = os.path.join(HOME, ".local", "bin")
 PROXY = os.environ.get("PROXY_URL", "http://127.0.0.1:4000")
 PROXY_KEY = os.environ.get("PROXY_LOCAL_KEY", "sk-local-bench")
 USAGE_LOG = os.path.join(ROOT, ".cache", "proxy", "usage.jsonl")
+OUTGOING_LOG = os.path.join(ROOT, ".cache", "proxy", "outgoing.jsonl")  # request shape sent to Gemini
+
+
+def _read(path):
+    if not os.path.exists(path):
+        return []
+    with open(path) as f:
+        return [json.loads(l) for l in f if l.strip()]
 MODEL = "gemini-4-neon"
 # Optional Codex model catalog with a gemini-4-neon entry (bench/codex_catalog.json); unset = Codex fallback metadata.
 CODEX_CATALOG = os.environ.get("CODEX_CATALOG")
@@ -56,13 +64,15 @@ def setup(task, run_dir):
 
 # agy backend: "plan" (signed-in plan quota, model gemini-4-neon-<effort>) or "api" (Gemini API key
 # via session-only settings; AGY_BASE_URL optionally points it at the logging proxy).
-AGY_BACKEND = os.environ.get("AGY_BACKEND", "plan")
+AGY_BACKEND = os.environ.get("AGY_BACKEND", "api")  # the E1 arm; "plan" only for check C1
 
 
 def cmd_agy(task, ws, run_dir, run_id, effort, timeout):
     env = base_env()
     cmd = [os.path.join(BIN, "agy"), "-p", task["prompt"], "--output-format", "stream-json",
-           "--mode", "auto", "--dangerously-skip-permissions", "--print-timeout", f"{timeout}s"]
+           "--dangerously-skip-permissions", "--print-timeout", f"{timeout}s"]
+    # No --mode auto: API-key accounts refuse it ("continuing in the default mode"), so neither
+    # backend gets it and plan and API runs use the same mode.
     if AGY_BACKEND == "plan":
         cmd += ["--model", f"{MODEL}-{effort}"]
     else:
@@ -130,6 +140,7 @@ def proxy_calls(run_id, t0=None, t1=None):
         return []
     with open(USAGE_LOG) as f:
         recs = [json.loads(l) for l in f if l.strip()]
+    recs += [dict(r, kind="outgoing") for r in _read(OUTGOING_LOG)]
     tagged = [r for r in recs if r.get("run_id") == run_id]
     if tagged or t0 is None:
         return tagged
@@ -192,7 +203,8 @@ def run(harness_name, task_id, rep, effort, timeout, tag):
     time.sleep(3)  # let the proxy callback flush
     res = check(task, ws)
     diff = git(ws, "diff", "--stat")
-    data = {"harness": harness_name, "task": task_id, "rep": rep, "effort": effort, "rc": rc,
+    data = {"harness": harness_name, "task": task_id, "rep": rep, "effort": effort, "rc": rc, "timeout_s": timeout,
+            "cmd": [c if c != task["prompt"] else "<prompt>" for c in cmd],
             "wall_s": round(wall, 1), **res, "diff_stat": diff, "run_dir": run_id,
             "proxy_calls": proxy_calls(run_id, t0, t0 + wall),
             "backend": AGY_BACKEND if harness_name == "agy" else "proxy",
@@ -210,7 +222,7 @@ if __name__ == "__main__":
     ap.add_argument("--task", required=True)
     ap.add_argument("--rep", type=int, default=1)
     ap.add_argument("--effort", default="high")
-    ap.add_argument("--timeout", type=int, default=900)
+    ap.add_argument("--timeout", type=int, default=1200)
     ap.add_argument("--tag", default="probe")
     a = ap.parse_args()
     run(a.harness, a.task, a.rep, a.effort, a.timeout, a.tag)

@@ -37,7 +37,46 @@ def _shape(kwargs):
     }
 
 
+OUT_PATH = os.environ.get("OUTGOING_LOG", os.path.join(os.path.dirname(PATH), "outgoing.jsonl"))
+
+
+def _outgoing(body):
+    """Shape of the request LiteLLM actually sends to Gemini: settings and counts, never text."""
+    if not isinstance(body, dict):
+        return {"type": type(body).__name__}
+    contents = body.get("contents") or []
+    parts = [p for c in contents if isinstance(c, dict) for p in (c.get("parts") or []) if isinstance(p, dict)]
+    model_turns = [c for c in contents if isinstance(c, dict) and c.get("role") == "model"]
+    fcs = [p for p in parts if "functionCall" in p or "function_call" in p]
+    tools = body.get("tools") or []
+    return {
+        "generationConfig": body.get("generationConfig") or body.get("generation_config"),
+        "n_contents": len(contents),
+        "n_model_turns": len(model_turns),
+        "n_function_calls": len(fcs),
+        "n_function_calls_with_signature": sum(1 for p in fcs if p.get("thoughtSignature") or p.get("thought_signature")),
+        "n_parts_with_signature": sum(1 for p in parts if p.get("thoughtSignature") or p.get("thought_signature")),
+        "n_thought_parts": sum(1 for p in parts if p.get("thought")),
+        "n_function_decls": sum(len(t.get("functionDeclarations") or t.get("function_declarations") or []) for t in tools if isinstance(t, dict)),
+        "system_chars": len(json.dumps(body.get("systemInstruction") or body.get("system_instruction") or "")),
+        "toolConfig": body.get("toolConfig"),
+    }
+
+
 class UsageLogger(CustomLogger):
+    def log_pre_api_call(self, model, messages, kwargs):
+        try:
+            add = kwargs.get("additional_args") or {}
+            lp = kwargs.get("litellm_params") or {}
+            headers = ((lp.get("proxy_server_request") or {}).get("headers") or {})
+            rec = {"t": time.time(), "run_id": headers.get("x-run-id"), "model": model,
+                   "call_id": kwargs.get("litellm_call_id"), **_outgoing(add.get("complete_input_dict"))}
+        except Exception as e:
+            rec = {"t": time.time(), "err": repr(e)[:200]}
+        os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
+        with open(OUT_PATH, "a") as f:
+            f.write(json.dumps(rec, default=str) + "\n")
+
     def _write(self, kwargs, response_obj, start, end, ok, err=None):
         rec = {"t": time.time(), "ok": ok, "latency_s": round((end - start).total_seconds(), 3), **_shape(kwargs)}
         try:
