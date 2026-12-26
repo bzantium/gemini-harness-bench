@@ -1,0 +1,19 @@
+diff --git a/optim.py b/optim.py
+index a5fffef..6a63107 100644
+--- a/optim.py
++++ b/optim.py
+@@ -9,10 +9,10 @@ def global_norm(tree):
+ 
+ def clip_by_global_norm(grads, max_norm):
+     norm = global_norm(grads)
+-    if norm > max_norm:
+-        scale = max_norm / norm
+-        grads = jax.tree_util.tree_map(lambda g: g * scale, grads)
+-    return grads
++    trigger = norm > max_norm
++    safe_norm = jnp.where(trigger, norm, 1.0)
++    scale = jnp.where(trigger, max_norm / safe_norm, 1.0)
++    return jax.tree_util.tree_map(lambda g: g * scale, grads)
+ 
+ 
+ def loss_fn(params, x, y):

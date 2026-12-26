@@ -1,0 +1,50 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index 9c56ab3..dea23af 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -452,23 +452,35 @@ class peekable:
+         step = 1 if (index.step is None) else index.step
+         if step > 0:
+             start = 0 if (index.start is None) else index.start
+-            stop = maxsize if (index.stop is None) else index.stop
++            stop = index.stop
++            if (start < 0) or (stop is None) or (stop < 0):
++                n = None
++            elif start >= stop:
++                n = 0
++            else:
++                n = min(stop, maxsize)
+         elif step < 0:
+-            start = -1 if (index.start is None) else index.start
+-            stop = (-maxsize - 1) if (index.stop is None) else index.stop
++            start = index.start
++            stop = index.stop
++            if (
++                (start is None)
++                or (start < 0)
++                or (stop is not None and stop < 0)
++            ):
++                n = None
++            elif (stop is not None) and (start <= stop):
++                n = 0
++            else:
++                n = min(start + 1, maxsize)
+         else:
+             raise ValueError('slice step cannot be zero')
+ 
+-        # If either the start or stop index is negative, we'll need to cache
+-        # the rest of the iterable in order to slice from the right side.
+-        if (start < 0) or (stop < 0):
++        # Cache the required items
++        if n is None:
+             self._cache.extend(self._it)
+-        # Otherwise we'll need to find the rightmost index and cache to that
+-        # point.
+         else:
+-            n = min(max(start, stop) + 1, maxsize)
+             cache_len = len(self._cache)
+-            if n >= cache_len:
++            if n > cache_len:
+                 self._cache.extend(islice(self._it, n - cache_len))
+ 
+         return list(self._cache)[index]

@@ -1,0 +1,975 @@
+{
+ "harness": "codex",
+ "task": "mi_numeric_range",
+ "rep": 3,
+ "effort": "high",
+ "rc": 0,
+ "timeout_s": 1200,
+ "cmd": [
+  "~/.local/bin/codex",
+  "exec",
+  "--json",
+  "--skip-git-repo-check",
+  "--disable",
+  "shell_snapshot",
+  "--dangerously-bypass-approvals-and-sandbox",
+  "-C",
+  "~/.cache/ghb-runs/e4-catalog-2026-12-27-codex-mi_numeric_range-r3-268e0b/ws",
+  "<prompt>"
+ ],
+ "wall_s": 130.1,
+ "passed": true,
+ "check_rc": 0,
+ "tampered": [],
+ "check_tail": "........................................... [  6%]\n........................ [ 10%]\n........................................................... [ 20%]\n............................................................................................................. [ 37%]\n............................................................................................................ [ 54%]\n.................................................................................................................................. [ 75%]\n............................ [ 80%]\n.................................................... [ 88%]\n......................................................................... [100%]\n626 passed, 11327 subtests passed in 24.88s\n",
+ "diff_stat": " more_itertools/more.py | 6 +++---\n 1 file changed, 3 insertions(+), 3 deletions(-)\n",
+ "run_dir": "e4-catalog-2026-12-27-codex-mi_numeric_range-r3-268e0b",
+ "proxy_calls": [
+  {
+   "t": 1798325625.1567662,
+   "ok": true,
+   "latency_s": 3.896,
+   "run_id": "e4-catalog-2026-12-27-codex-mi_numeric_range-r3-268e0b",
+   "route": [
+    "v1",
+    "responses"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 9,
+   "tool_names": [
+    "exec_command",
+    "write_stdin",
+    "message_user",
+    "apply_patch",
+    "view_image",
+    "list_agent_models",
+    "multi_agent_v1",
+    "goals",
+    "web_search"
+   ],
+   "n_messages": 1,
+   "client_thinking": null,
+   "client_output_config": null,
+   "client_reasoning": {
+    "effort": "high"
+   },
+   "client_max_tokens": null,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 2,
+   "usage": {
+    "completion_tokens": 244,
+    "prompt_tokens": 8492,
+    "total_tokens": 8736,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 132,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 112,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": null,
+     "image_tokens": null,
+     "text_tokens": 8492,
+     "video_tokens": null,
+     "initial_prompt_tokens": null
+    },
+    "cost": 0.029136000000000002
+   },
+   "cost_usd": 0.029136000000000002
+  },
+  {
+   "t": 1798325630.071749,
+   "ok": true,
+   "latency_s": 4.865,
+   "run_id": "e4-catalog-2026-12-27-codex-mi_numeric_range-r3-268e0b",
+   "route": [
+    "v1",
+    "responses"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 9,
+   "tool_names": [
+    "exec_command",
+    "write_stdin",
+    "message_user",
+    "apply_patch",
+    "view_image",
+    "list_agent_models",
+    "multi_agent_v1",
+    "goals",
+    "web_search"
+   ],
+   "n_messages": 1,
+   "client_thinking": null,
+   "client_output_config": null,
+   "client_reasoning": {
+    "effort": "high"
+   },
+   "client_max_tokens": null,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 2,
+   "usage": {
+    "completion_tokens": 191,
+    "prompt_tokens": 8930,
+    "total_tokens": 9121,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 57,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 134,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 6098,
+     "image_tokens": null,
+     "text_tokens": 8930,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 6098,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.0122757,
+    "cache_read_input_tokens": 6098
+   },
+   "cost_usd": 0.0122757
+  },
+  {
+   "t": 1798325635.1007924,
+   "ok": true,
+   "latency_s": 3.79,
+   "run_id": "e4-catalog-2026-12-27-codex-mi_numeric_range-r3-268e0b",
+   "route": [
+    "v1",
+    "responses"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 9,
+   "tool_names": [
+    "exec_command",
+    "write_stdin",
+    "message_user",
+    "apply_patch",
+    "view_image",
+    "list_agent_models",
+    "multi_agent_v1",
+    "goals",
+    "web_search"
+   ],
+   "n_messages": 1,
+   "client_thinking": null,
+   "client_output_config": null,
+   "client_reasoning": {
+    "effort": "high"
+   },
+   "client_max_tokens": null,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 2,
+   "usage": {
+    "completion_tokens": 84,
+    "prompt_tokens": 21722,
+    "total_tokens": 21806,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 40,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 44,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 8928,
+     "image_tokens": null,
+     "text_tokens": 21722,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 8928,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.040981199999999995,
+    "cache_read_input_tokens": 8928
+   },
+   "cost_usd": 0.040981199999999995
+  },
+  {
+   "t": 1798325650.874053,
+   "ok": true,
+   "latency_s": 15.749,
+   "run_id": "e4-catalog-2026-12-27-codex-mi_numeric_range-r3-268e0b",
+   "route": [
+    "v1",
+    "responses"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 9,
+   "tool_names": [
+    "exec_command",
+    "write_stdin",
+    "message_user",
+    "apply_patch",
+    "view_image",
+    "list_agent_models",
+    "multi_agent_v1",
+    "goals",
+    "web_search"
+   ],
+   "n_messages": 1,
+   "client_thinking": null,
+   "client_output_config": null,
+   "client_reasoning": {
+    "effort": "high"
+   },
+   "client_max_tokens": null,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 2,
+   "usage": {
+    "completion_tokens": 2248,
+    "prompt_tokens": 22993,
+    "total_tokens": 25241,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 2128,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 120,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 19673,
+     "image_tokens": null,
+     "text_tokens": 22993,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 19673,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.046630950000000004,
+    "cache_read_input_tokens": 19673
+   },
+   "cost_usd": 0.046630950000000004
+  },
+  {
+   "t": 1798325672.2693348,
+   "ok": true,
+   "latency_s": 21.366,
+   "run_id": "e4-catalog-2026-12-27-codex-mi_numeric_range-r3-268e0b",
+   "route": [
+    "v1",
+    "responses"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 9,
+   "tool_names": [
+    "exec_command",
+    "write_stdin",
+    "message_user",
+    "apply_patch",
+    "view_image",
+    "list_agent_models",
+    "multi_agent_v1",
+    "goals",
+    "web_search"
+   ],
+   "n_messages": 1,
+   "client_thinking": null,
+   "client_output_config": null,
+   "client_reasoning": {
+    "effort": "high"
+   },
+   "client_max_tokens": null,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 2,
+   "usage": {
+    "completion_tokens": 2476,
+    "prompt_tokens": 30741,
+    "total_tokens": 33217,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 2449,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 27,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 22991,
+     "image_tokens": null,
+     "text_tokens": 30741,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 22991,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.06383865000000001,
+    "cache_read_input_tokens": 22991
+   },
+   "cost_usd": 0.06383865000000001
+  },
+  {
+   "t": 1798325678.758945,
+   "ok": true,
+   "latency_s": 6.469,
+   "run_id": "e4-catalog-2026-12-27-codex-mi_numeric_range-r3-268e0b",
+   "route": [
+    "v1",
+    "responses"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 9,
+   "tool_names": [
+    "exec_command",
+    "write_stdin",
+    "message_user",
+    "apply_patch",
+    "view_image",
+    "list_agent_models",
+    "multi_agent_v1",
+    "goals",
+    "web_search"
+   ],
+   "n_messages": 1,
+   "client_thinking": null,
+   "client_output_config": null,
+   "client_reasoning": {
+    "effort": "high"
+   },
+   "client_max_tokens": null,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 2,
+   "usage": {
+    "completion_tokens": 689,
+    "prompt_tokens": 33282,
+    "total_tokens": 33971,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 314,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 375,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 30739,
+     "image_tokens": null,
+     "text_tokens": 33282,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 30739,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.02257485,
+    "cache_read_input_tokens": 30739
+   },
+   "cost_usd": 0.02257485
+  },
+  {
+   "t": 1798325683.3037872,
+   "ok": true,
+   "latency_s": 4.531,
+   "run_id": "e4-catalog-2026-12-27-codex-mi_numeric_range-r3-268e0b",
+   "route": [
+    "v1",
+    "responses"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 9,
+   "tool_names": [
+    "exec_command",
+    "write_stdin",
+    "message_user",
+    "apply_patch",
+    "view_image",
+    "list_agent_models",
+    "multi_agent_v1",
+    "goals",
+    "web_search"
+   ],
+   "n_messages": 1,
+   "client_thinking": null,
+   "client_output_config": null,
+   "client_reasoning": {
+    "effort": "high"
+   },
+   "client_max_tokens": null,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 2,
+   "usage": {
+    "completion_tokens": 300,
+    "prompt_tokens": 34075,
+    "total_tokens": 34375,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 30,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 270,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 31233,
+     "image_tokens": null,
+     "text_tokens": 34075,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 31233,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.01771095,
+    "cache_read_input_tokens": 31233
+   },
+   "cost_usd": 0.01771095
+  },
+  {
+   "t": 1798325714.9950867,
+   "ok": true,
+   "latency_s": 31.669,
+   "run_id": "e4-catalog-2026-12-27-codex-mi_numeric_range-r3-268e0b",
+   "route": [
+    "v1",
+    "responses"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 9,
+   "tool_names": [
+    "exec_command",
+    "write_stdin",
+    "message_user",
+    "apply_patch",
+    "view_image",
+    "list_agent_models",
+    "multi_agent_v1",
+    "goals",
+    "web_search"
+   ],
+   "n_messages": 1,
+   "client_thinking": null,
+   "client_output_config": null,
+   "client_reasoning": {
+    "effort": "high"
+   },
+   "client_max_tokens": null,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 2,
+   "usage": {
+    "completion_tokens": 77,
+    "prompt_tokens": 34428,
+    "total_tokens": 34505,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 20,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 57,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 32026,
+     "image_tokens": null,
+     "text_tokens": 34428,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 32026,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.0131649,
+    "cache_read_input_tokens": 32026
+   },
+   "cost_usd": 0.0131649
+  },
+  {
+   "t": 1798325731.8596487,
+   "ok": true,
+   "latency_s": 6.686,
+   "run_id": "e4-catalog-2026-12-27-codex-mi_numeric_range-r3-268e0b",
+   "route": [
+    "v1",
+    "responses"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 9,
+   "tool_names": [
+    "exec_command",
+    "write_stdin",
+    "message_user",
+    "apply_patch",
+    "view_image",
+    "list_agent_models",
+    "multi_agent_v1",
+    "goals",
+    "web_search"
+   ],
+   "n_messages": 1,
+   "client_thinking": null,
+   "client_output_config": null,
+   "client_reasoning": {
+    "effort": "high"
+   },
+   "client_max_tokens": null,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 2,
+   "usage": {
+    "completion_tokens": 748,
+    "prompt_tokens": 35055,
+    "total_tokens": 35803,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 92,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 656,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": null,
+     "image_tokens": null,
+     "text_tokens": 35055,
+     "video_tokens": null,
+     "initial_prompt_tokens": null
+    },
+    "cost": 0.116385
+   },
+   "cost_usd": 0.116385
+  },
+  {
+   "t": 1798325750.8089094,
+   "ok": true,
+   "latency_s": 5.031,
+   "run_id": "e4-catalog-2026-12-27-codex-mi_numeric_range-r3-268e0b",
+   "route": [
+    "v1",
+    "responses"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 9,
+   "tool_names": [
+    "exec_command",
+    "write_stdin",
+    "message_user",
+    "apply_patch",
+    "view_image",
+    "list_agent_models",
+    "multi_agent_v1",
+    "goals",
+    "web_search"
+   ],
+   "n_messages": 1,
+   "client_thinking": null,
+   "client_output_config": null,
+   "client_reasoning": {
+    "effort": "high"
+   },
+   "client_max_tokens": null,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 2,
+   "usage": {
+    "completion_tokens": 396,
+    "prompt_tokens": 36500,
+    "total_tokens": 36896,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 142,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 254,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 33006,
+     "image_tokens": null,
+     "text_tokens": 36500,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 33006,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.0213729,
+    "cache_read_input_tokens": 33006
+   },
+   "cost_usd": 0.0213729
+  },
+  {
+   "t": 1798325621.2670686,
+   "run_id": "e4-catalog-2026-12-27-codex-mi_numeric_range-r3-268e0b",
+   "model": "gemini-4-neon",
+   "call_id": "1838946a-5236-4a99-9070-9fa5b2d91622",
+   "generationConfig": {
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 1,
+   "n_model_turns": 0,
+   "n_function_calls": 0,
+   "n_function_calls_with_signature": 0,
+   "n_parts_with_signature": 0,
+   "n_thought_parts": 0,
+   "n_function_decls": 14,
+   "system_chars": 18985,
+   "toolConfig": {
+    "functionCallingConfig": {
+     "mode": "AUTO"
+    },
+    "includeServerSideToolInvocations": true
+   },
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798325625.2120628,
+   "run_id": "e4-catalog-2026-12-27-codex-mi_numeric_range-r3-268e0b",
+   "model": "gemini-4-neon",
+   "call_id": "daf8a5a7-a753-4e17-91b9-2dd0aad2dca7",
+   "generationConfig": {
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 3,
+   "n_model_turns": 1,
+   "n_function_calls": 2,
+   "n_function_calls_with_signature": 1,
+   "n_parts_with_signature": 1,
+   "n_thought_parts": 1,
+   "n_function_decls": 14,
+   "system_chars": 18985,
+   "toolConfig": {
+    "functionCallingConfig": {
+     "mode": "AUTO"
+    },
+    "includeServerSideToolInvocations": true
+   },
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798325631.3178177,
+   "run_id": "e4-catalog-2026-12-27-codex-mi_numeric_range-r3-268e0b",
+   "model": "gemini-4-neon",
+   "call_id": "708c68d8-51fd-42fb-b00f-00d07a052c73",
+   "generationConfig": {
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 5,
+   "n_model_turns": 2,
+   "n_function_calls": 5,
+   "n_function_calls_with_signature": 2,
+   "n_parts_with_signature": 2,
+   "n_thought_parts": 1,
+   "n_function_decls": 14,
+   "system_chars": 18985,
+   "toolConfig": {
+    "functionCallingConfig": {
+     "mode": "AUTO"
+    },
+    "includeServerSideToolInvocations": true
+   },
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798325635.130878,
+   "run_id": "e4-catalog-2026-12-27-codex-mi_numeric_range-r3-268e0b",
+   "model": "gemini-4-neon",
+   "call_id": "f4e0367b-bfd4-4087-8691-07fc859d5ab8",
+   "generationConfig": {
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 7,
+   "n_model_turns": 3,
+   "n_function_calls": 6,
+   "n_function_calls_with_signature": 3,
+   "n_parts_with_signature": 3,
+   "n_thought_parts": 1,
+   "n_function_decls": 14,
+   "system_chars": 18985,
+   "toolConfig": {
+    "functionCallingConfig": {
+     "mode": "AUTO"
+    },
+    "includeServerSideToolInvocations": true
+   },
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798325650.910351,
+   "run_id": "e4-catalog-2026-12-27-codex-mi_numeric_range-r3-268e0b",
+   "model": "gemini-4-neon",
+   "call_id": "b8f10a57-8876-454f-8e38-a53d95fad8ca",
+   "generationConfig": {
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 9,
+   "n_model_turns": 4,
+   "n_function_calls": 9,
+   "n_function_calls_with_signature": 4,
+   "n_parts_with_signature": 4,
+   "n_thought_parts": 2,
+   "n_function_decls": 14,
+   "system_chars": 18985,
+   "toolConfig": {
+    "functionCallingConfig": {
+     "mode": "AUTO"
+    },
+    "includeServerSideToolInvocations": true
+   },
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798325672.2976038,
+   "run_id": "e4-catalog-2026-12-27-codex-mi_numeric_range-r3-268e0b",
+   "model": "gemini-4-neon",
+   "call_id": "d01e85f9-919e-46e3-9a03-f7891cacd4ca",
+   "generationConfig": {
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 11,
+   "n_model_turns": 5,
+   "n_function_calls": 10,
+   "n_function_calls_with_signature": 5,
+   "n_parts_with_signature": 5,
+   "n_thought_parts": 3,
+   "n_function_decls": 14,
+   "system_chars": 18985,
+   "toolConfig": {
+    "functionCallingConfig": {
+     "mode": "AUTO"
+    },
+    "includeServerSideToolInvocations": true
+   },
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798325678.7799578,
+   "run_id": "e4-catalog-2026-12-27-codex-mi_numeric_range-r3-268e0b",
+   "model": "gemini-4-neon",
+   "call_id": "05cd9752-aa1b-41ab-bffc-139144c5429a",
+   "generationConfig": {
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 13,
+   "n_model_turns": 6,
+   "n_function_calls": 11,
+   "n_function_calls_with_signature": 6,
+   "n_parts_with_signature": 6,
+   "n_thought_parts": 4,
+   "n_function_decls": 14,
+   "system_chars": 18985,
+   "toolConfig": {
+    "functionCallingConfig": {
+     "mode": "AUTO"
+    },
+    "includeServerSideToolInvocations": true
+   },
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798325683.333437,
+   "run_id": "e4-catalog-2026-12-27-codex-mi_numeric_range-r3-268e0b",
+   "model": "gemini-4-neon",
+   "call_id": "a6ca8296-aa82-483a-968a-3966be37855e",
+   "generationConfig": {
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 15,
+   "n_model_turns": 7,
+   "n_function_calls": 12,
+   "n_function_calls_with_signature": 7,
+   "n_parts_with_signature": 7,
+   "n_thought_parts": 4,
+   "n_function_decls": 14,
+   "system_chars": 18985,
+   "toolConfig": {
+    "functionCallingConfig": {
+     "mode": "AUTO"
+    },
+    "includeServerSideToolInvocations": true
+   },
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798325725.1800752,
+   "run_id": "e4-catalog-2026-12-27-codex-mi_numeric_range-r3-268e0b",
+   "model": "gemini-4-neon",
+   "call_id": "94c159c1-900b-4da4-978a-457a72cffbcf",
+   "generationConfig": {
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 18,
+   "n_model_turns": 8,
+   "n_function_calls": 14,
+   "n_function_calls_with_signature": 8,
+   "n_parts_with_signature": 8,
+   "n_thought_parts": 4,
+   "n_function_decls": 14,
+   "system_chars": 18985,
+   "toolConfig": {
+    "functionCallingConfig": {
+     "mode": "AUTO"
+    },
+    "includeServerSideToolInvocations": true
+   },
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798325745.7867403,
+   "run_id": "e4-catalog-2026-12-27-codex-mi_numeric_range-r3-268e0b",
+   "model": "gemini-4-neon",
+   "call_id": "b5d89c45-371b-4d2f-a1ae-7ba850df99d5",
+   "generationConfig": {
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 21,
+   "n_model_turns": 9,
+   "n_function_calls": 17,
+   "n_function_calls_with_signature": 9,
+   "n_parts_with_signature": 9,
+   "n_thought_parts": 4,
+   "n_function_decls": 14,
+   "system_chars": 18985,
+   "toolConfig": {
+    "functionCallingConfig": {
+     "mode": "AUTO"
+    },
+    "includeServerSideToolInvocations": true
+   },
+   "kind": "outgoing"
+  }
+ ],
+ "backend": "proxy",
+ "final_text": "Fixed `numeric_range.__eq__` and `numeric_range.__hash__` in [more.py](~/.cache/ghb-runs/e4-catalog-2026-12-27-codex-mi_numeric_range-r3-268e0b/ws/more_itertools/more.py:2379) to read `self._len` and `other._len` directly instead of calling `len()`.\n\nPython's built-in `len()` requires the returned integer to fit within `sys.maxsize` and raises `OverflowError` otherwise, even though `numeric_range._len` already computes the exact arbitrary-precision integer length. Using `_len` directly mirrors CPython's built-in `range` equality and hashing for large ranges without changing `len()` or behavior for ordinary ranges.\n\nVerification:\n- `python -m pytest tests/test_more.py -k \"NumericRangeTests\"` passed (25 passed, including `test_eq_above_maxsize` and `test_hash_above_maxsize`).\n- `python -m pytest` passed (771 passed).",
+ "harness_usage": {
+  "input_tokens": 266218,
+  "cached_input_tokens": 184694,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 7453,
+  "reasoning_output_tokens": 5404
+ },
+ "_run": {
+  "harness": "codex",
+  "task": "mi_numeric_range",
+  "rep": 3,
+  "effort": "high"
+ },
+ "_meta": {
+  "git_sha": "5aa4c5d",
+  "time": "2026-12-27T07:56:19+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {}
+ },
+ "diff_added": 3,
+ "diff_deleted": 3,
+ "diff_files": 1
+}

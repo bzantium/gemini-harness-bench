@@ -162,7 +162,24 @@ every E1 run (table above), each answered in about 30 output tokens.
 
 ## E4. Settings you never see
 
-Claude Code's small/fast slot (routed to a separate alias of the same model):
+Codex CLI with a model catalog entry for gemini-4-neon (`bench/codex_catalog.json`, which offers
+the `apply_patch` tool) against the default (no catalog, fallback metadata) on 6 E1 tasks, 3
+repeats each (results/raw/e4-catalog-2026-12-27 vs the matching E1 runs): 18/18 passed in both.
+With the catalog, all 21 edits went through the `apply_patch` tool; by default 12 of 21 edits
+were Python scripts run in the shell that rewrite the file, and 9 went through Codex's
+`apply_patch` shell command. Median cost per run is the same (USD 0.594 vs 0.596); total
+USD 11.13 vs 9.61, most of the gap from one refactor task. The setting changes how Codex edits,
+not whether or what it costs.
+
+Shell environment (`probe_env`, results/raw/e4-env-2026-12-27): with the sealed environment no
+arm's shell sees GEMINI_API_KEY (0 bytes). Each harness puts its own directory first on the
+agent's PATH: agy its CLI bin, Claude Code an `rm-guard` shim directory inside its config dir,
+Codex its own `codex-path` and an arg0 directory (how `apply_patch` works as a shell command).
+Before the environment was sealed, Codex's login shell had picked up the owner's real key from
+zsh startup files (results/probe/README.md).
+
+Claude Code's small/fast slot (routed to a separate alias of the same model): no call in 54
+headless runs.
 
 <!-- AUTO:claude_slot -->
 | runs | small_slot_calls | all_calls | small_slot_cost_share |
