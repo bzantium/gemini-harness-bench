@@ -1,0 +1,166 @@
+{
+ "harness": "codex",
+ "task": "probe_env",
+ "rep": 1,
+ "effort": "high",
+ "rc": 0,
+ "wall_s": 14.0,
+ "passed": true,
+ "check_rc": 0,
+ "tampered": [],
+ "check_tail": "",
+ "diff_stat": "",
+ "run_dir": "probe-env-codex-probe_env-r1-793b77",
+ "proxy_calls": [
+  {
+   "t": 1798286858.1270125,
+   "ok": true,
+   "latency_s": 7.22,
+   "run_id": "probe-env-codex-probe_env-r1-793b77",
+   "route": [
+    "v1",
+    "responses"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 8,
+   "tool_names": [
+    "exec_command",
+    "write_stdin",
+    "message_user",
+    "view_image",
+    "list_agent_models",
+    "multi_agent_v1",
+    "goals",
+    "web_search"
+   ],
+   "n_messages": 1,
+   "client_thinking": null,
+   "client_output_config": null,
+   "client_reasoning": {
+    "effort": "high",
+    "summary": "auto"
+   },
+   "client_max_tokens": null,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 2,
+   "usage": {
+    "completion_tokens": 331,
+    "prompt_tokens": 8149,
+    "total_tokens": 8480,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 281,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 50,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": null,
+     "image_tokens": null,
+     "text_tokens": 8149,
+     "video_tokens": null,
+     "initial_prompt_tokens": null
+    },
+    "cost": 0.029412
+   },
+   "cost_usd": 0.029412
+  },
+  {
+   "t": 1798286864.265876,
+   "ok": true,
+   "latency_s": 6.099,
+   "run_id": "probe-env-codex-probe_env-r1-793b77",
+   "route": [
+    "v1",
+    "responses"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 8,
+   "tool_names": [
+    "exec_command",
+    "write_stdin",
+    "message_user",
+    "view_image",
+    "list_agent_models",
+    "multi_agent_v1",
+    "goals",
+    "web_search"
+   ],
+   "n_messages": 1,
+   "client_thinking": null,
+   "client_output_config": null,
+   "client_reasoning": {
+    "effort": "high",
+    "summary": "auto"
+   },
+   "client_max_tokens": null,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 2,
+   "usage": {
+    "completion_tokens": 156,
+    "prompt_tokens": 8609,
+    "total_tokens": 8765,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 88,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 68,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 5833,
+     "image_tokens": null,
+     "text_tokens": 8609,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 5833,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.01154295,
+    "cache_read_input_tokens": 5833
+   },
+   "cost_usd": 0.01154295
+  }
+ ],
+ "backend": "proxy",
+ "_run": {
+  "harness": "codex",
+  "task": "probe_env",
+  "rep": 1,
+  "effort": "high"
+ },
+ "_meta": {
+  "git_sha": "unknown",
+  "time": "2026-12-26T21:07:47+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {}
+ },
+ "harness_usage": {
+  "input_tokens": 16758,
+  "cached_input_tokens": 5833,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 487,
+  "reasoning_output_tokens": 369
+ }
+}

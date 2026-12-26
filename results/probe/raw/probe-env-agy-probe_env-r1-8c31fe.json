@@ -1,0 +1,184 @@
+{
+ "harness": "agy",
+ "task": "probe_env",
+ "rep": 1,
+ "effort": "high",
+ "rc": 0,
+ "wall_s": 12.4,
+ "passed": true,
+ "check_rc": 0,
+ "tampered": [],
+ "check_tail": "",
+ "diff_stat": "",
+ "run_dir": "probe-env-agy-probe_env-r1-8c31fe",
+ "proxy_calls": [
+  {
+   "t": 1798286832.4961653,
+   "ok": true,
+   "latency_s": 8.991,
+   "run_id": null,
+   "route": [
+    "models",
+    "gemini-4-neon:streamGenerateContent"
+   ],
+   "client_model": null,
+   "n_tools": 1,
+   "tool_names": [
+    null
+   ],
+   "n_messages": 1,
+   "client_thinking": null,
+   "client_output_config": null,
+   "client_reasoning": null,
+   "client_max_tokens": null,
+   "sent_thinking": null,
+   "gen_thinking": {
+    "includeThoughts": true,
+    "thinkingLevel": "HIGH"
+   },
+   "gen_temperature": null,
+   "n_function_decls": 15,
+   "function_names": [
+    "read_file",
+    "run_command",
+    "manage_task",
+    "update_steps",
+    "send_message",
+    "schedule",
+    "invoke_subagent",
+    "define_subagent",
+    "manage_subagents",
+    "write_file",
+    "edit_file",
+    "search_web",
+    "run_workflow",
+    "swarm",
+    "ask_question"
+   ],
+   "system_chars": 14873,
+   "usage": {
+    "completion_tokens": 273,
+    "prompt_tokens": 11527,
+    "total_tokens": 11800,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 202,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 71,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": null,
+     "image_tokens": null,
+     "text_tokens": 11527,
+     "video_tokens": null,
+     "initial_prompt_tokens": null
+    }
+   },
+   "cost_usd": 0.038676
+  },
+  {
+   "t": 1798286835.074474,
+   "ok": true,
+   "latency_s": 2.549,
+   "run_id": null,
+   "route": [
+    "models",
+    "gemini-4-neon:streamGenerateContent"
+   ],
+   "client_model": null,
+   "n_tools": 1,
+   "tool_names": [
+    null
+   ],
+   "n_messages": 1,
+   "client_thinking": null,
+   "client_output_config": null,
+   "client_reasoning": null,
+   "client_max_tokens": null,
+   "sent_thinking": null,
+   "gen_thinking": {
+    "includeThoughts": true,
+    "thinkingLevel": "HIGH"
+   },
+   "gen_temperature": null,
+   "n_function_decls": 15,
+   "function_names": [
+    "read_file",
+    "run_command",
+    "manage_task",
+    "update_steps",
+    "send_message",
+    "schedule",
+    "invoke_subagent",
+    "define_subagent",
+    "manage_subagents",
+    "write_file",
+    "edit_file",
+    "search_web",
+    "run_workflow",
+    "swarm",
+    "ask_question"
+   ],
+   "system_chars": 14873,
+   "usage": {
+    "completion_tokens": 107,
+    "prompt_tokens": 11903,
+    "total_tokens": 12010,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 36,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 71,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 9290,
+     "image_tokens": null,
+     "text_tokens": 11903,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 9290,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cache_read_input_tokens": 9290
+   },
+   "cost_usd": 0.010837500000000002
+  }
+ ],
+ "backend": "api",
+ "_run": {
+  "harness": "agy",
+  "task": "probe_env",
+  "rep": 1,
+  "effort": "high"
+ },
+ "_meta": {
+  "git_sha": "unknown",
+  "time": "2026-12-26T21:07:18+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {}
+ },
+ "harness_usage": {
+  "input_tokens": 14140,
+  "output_tokens": 380,
+  "thinking_tokens": 238,
+  "cache_read_tokens": 9290,
+  "total_tokens": 14520,
+  "num_turns": 1,
+  "status": "SUCCESS"
+ }
+}

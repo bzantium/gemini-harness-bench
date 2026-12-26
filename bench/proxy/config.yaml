@@ -1,0 +1,20 @@
+# LiteLLM proxy: Anthropic Messages (Claude Code) and OpenAI Responses (Codex) -> Gemini API.
+# Every client-facing model name maps to the same Gemini model. The key comes from the
+# environment of the proxy process only; it is never written to a file or a log.
+model_list:
+  - model_name: gemini-4-neon
+    litellm_params:
+      model: gemini/gemini-4-neon
+      api_key: os.environ/GEMINI_API_KEY
+  # Claude Code asks for its own model ids for side calls (titles, summaries); route them too,
+  # so every token goes to the same model and shows up in the usage log.
+  - model_name: "claude-*"
+    litellm_params:
+      model: gemini/gemini-4-neon
+      api_key: os.environ/GEMINI_API_KEY
+litellm_settings:
+  callbacks: usage_log.logger
+  drop_params: true
+  turn_off_message_logging: true
+general_settings:
+  master_key: os.environ/PROXY_LOCAL_KEY

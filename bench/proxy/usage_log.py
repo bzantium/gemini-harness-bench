@@ -1,0 +1,64 @@
+"""LiteLLM callback: one JSON line per model call with usage, cost and request shape.
+
+Writes to $USAGE_LOG (default .cache/proxy/usage.jsonl). Records only counts and settings,
+never message text, headers other than x-run-id, or keys.
+"""
+import json, os, time
+
+from litellm.integrations.custom_logger import CustomLogger
+
+PATH = os.environ.get("USAGE_LOG", os.path.join(os.path.dirname(__file__), "..", "..", ".cache", "proxy", "usage.jsonl"))
+
+
+def _shape(kwargs):
+    lp = kwargs.get("litellm_params") or {}
+    psr = (lp.get("proxy_server_request") or {})
+    headers = psr.get("headers") or {}
+    body = psr.get("body") or {}
+    opt = kwargs.get("optional_params") or {}
+    return {
+        "run_id": headers.get("x-run-id"),
+        "route": psr.get("url", "").split("?")[0].rsplit("/", 2)[-2:] if psr.get("url") else None,
+        "client_model": body.get("model"),
+        "n_tools": len(body.get("tools") or []),
+        "tool_names": [t.get("name") or (t.get("function") or {}).get("name") or t.get("type") for t in (body.get("tools") or [])],
+        "n_messages": len(body.get("messages") or body.get("input") or []) if isinstance(body.get("messages") or body.get("input"), list) else None,
+        "client_thinking": body.get("thinking"),
+        "client_output_config": body.get("output_config"),
+        "client_reasoning": body.get("reasoning") or body.get("reasoning_effort"),
+        "client_max_tokens": body.get("max_tokens") or body.get("max_output_tokens"),
+        "sent_thinking": opt.get("thinking") or opt.get("thinkingConfig") or opt.get("reasoning_effort"),
+        # native Gemini bodies (agy through the passthrough)
+        "gen_thinking": (body.get("generationConfig") or {}).get("thinkingConfig"),
+        "gen_temperature": (body.get("generationConfig") or {}).get("temperature"),
+        "n_function_decls": sum(len(t.get("functionDeclarations") or t.get("function_declarations") or []) for t in (body.get("tools") or []) if isinstance(t, dict)),
+        "function_names": [f.get("name") for t in (body.get("tools") or []) if isinstance(t, dict) for f in (t.get("functionDeclarations") or t.get("function_declarations") or [])],
+        "system_chars": len(json.dumps(body.get("systemInstruction") or body.get("system_instruction") or body.get("system") or body.get("instructions") or "")),
+    }
+
+
+class UsageLogger(CustomLogger):
+    def _write(self, kwargs, response_obj, start, end, ok, err=None):
+        rec = {"t": time.time(), "ok": ok, "latency_s": round((end - start).total_seconds(), 3), **_shape(kwargs)}
+        try:
+            u = getattr(response_obj, "usage", None) or (response_obj or {}).get("usage")
+            if u is not None and not isinstance(u, dict):
+                u = u.model_dump() if hasattr(u, "model_dump") else dict(u)
+            rec["usage"] = u
+        except Exception as e:  # keep logging even if the shape is new
+            rec["usage_err"] = repr(e)[:200]
+        rec["cost_usd"] = kwargs.get("response_cost")
+        if err:
+            rec["error"] = str(err)[:500]
+        os.makedirs(os.path.dirname(PATH), exist_ok=True)
+        with open(PATH, "a") as f:
+            f.write(json.dumps(rec, default=str) + "\n")
+
+    async def async_log_success_event(self, kwargs, response_obj, start_time, end_time):
+        self._write(kwargs, response_obj, start_time, end_time, True)
+
+    async def async_log_failure_event(self, kwargs, response_obj, start_time, end_time):
+        self._write(kwargs, response_obj, start_time, end_time, False, kwargs.get("exception"))
+
+
+logger = UsageLogger()

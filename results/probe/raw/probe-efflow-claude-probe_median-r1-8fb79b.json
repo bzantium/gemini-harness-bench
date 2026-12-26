@@ -1,0 +1,483 @@
+{
+ "harness": "claude",
+ "task": "probe_median",
+ "rep": 1,
+ "effort": "low",
+ "rc": 0,
+ "wall_s": 22.8,
+ "passed": true,
+ "check_rc": 0,
+ "tampered": [],
+ "check_tail": "----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+ "diff_stat": " stats/core.py | 5 ++++-\n 1 file changed, 4 insertions(+), 1 deletion(-)\n",
+ "run_dir": "probe-efflow-claude-probe_median-r1-8fb79b",
+ "proxy_calls": [
+  {
+   "t": 1798286525.287824,
+   "ok": true,
+   "latency_s": 4.342,
+   "run_id": "probe-efflow-claude-probe_median-r1-8fb79b",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "low"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "low",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7294,
+   "usage": {
+    "completion_tokens": 50,
+    "prompt_tokens": 11545,
+    "total_tokens": 11595,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 19,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 31,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": null,
+     "image_tokens": null,
+     "text_tokens": 11545,
+     "video_tokens": null,
+     "initial_prompt_tokens": null
+    },
+    "cost": 0.035385
+   },
+   "cost_usd": 0.035385
+  },
+  {
+   "t": 1798286528.5994506,
+   "ok": true,
+   "latency_s": 2.952,
+   "run_id": "probe-efflow-claude-probe_median-r1-8fb79b",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "low"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "low",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7294,
+   "usage": {
+    "completion_tokens": 82,
+    "prompt_tokens": 11767,
+    "total_tokens": 11849,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 22,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 60,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 9488,
+     "image_tokens": null,
+     "text_tokens": 11767,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 9488,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.0094902,
+    "cache_read_input_tokens": 9488
+   },
+   "cost_usd": 0.0094902
+  },
+  {
+   "t": 1798286534.0299048,
+   "ok": true,
+   "latency_s": 5.411,
+   "run_id": "probe-efflow-claude-probe_median-r1-8fb79b",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "low"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "low",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7294,
+   "usage": {
+    "completion_tokens": 69,
+    "prompt_tokens": 12010,
+    "total_tokens": 12079,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 11,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 58,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 9718,
+     "image_tokens": null,
+     "text_tokens": 12010,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 9718,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.009368699999999999,
+    "cache_read_input_tokens": 9718
+   },
+   "cost_usd": 0.009368699999999999
+  },
+  {
+   "t": 1798286537.9348462,
+   "ok": true,
+   "latency_s": 3.892,
+   "run_id": "probe-efflow-claude-probe_median-r1-8fb79b",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "low"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "low",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7294,
+   "usage": {
+    "completion_tokens": 208,
+    "prompt_tokens": 12156,
+    "total_tokens": 12364,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 83,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 125,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 9961,
+     "image_tokens": null,
+     "text_tokens": 12156,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 9961,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.011199150000000001,
+    "cache_read_input_tokens": 9961
+   },
+   "cost_usd": 0.011199150000000001
+  },
+  {
+   "t": 1798286540.518041,
+   "ok": true,
+   "latency_s": 2.551,
+   "run_id": "probe-efflow-claude-probe_median-r1-8fb79b",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "low"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "low",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7294,
+   "usage": {
+    "completion_tokens": 52,
+    "prompt_tokens": 12451,
+    "total_tokens": 12503,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 18,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 34,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 10107,
+     "image_tokens": null,
+     "text_tokens": 12451,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 10107,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.00932805,
+    "cache_read_input_tokens": 10107
+   },
+   "cost_usd": 0.00932805
+  },
+  {
+   "t": 1798286543.584935,
+   "ok": true,
+   "latency_s": 3.02,
+   "run_id": "probe-efflow-claude-probe_median-r1-8fb79b",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "low"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "low",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7294,
+   "usage": {
+    "completion_tokens": 49,
+    "prompt_tokens": 12541,
+    "total_tokens": 12590,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 16,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 33,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 10402,
+     "image_tokens": null,
+     "text_tokens": 12541,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 10402,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.0087123,
+    "cache_read_input_tokens": 10402
+   },
+   "cost_usd": 0.0087123
+  }
+ ],
+ "backend": "proxy",
+ "_run": {
+  "harness": "claude",
+  "task": "probe_median",
+  "rep": 1,
+  "effort": "low"
+ },
+ "_meta": {
+  "git_sha": "unknown",
+  "time": "2026-12-26T21:02:26+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {}
+ },
+ "harness_usage": {
+  "input_tokens": 22794,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 49676,
+  "output_tokens": 510,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null,
+  "num_turns": 6,
+  "self_reported_cost_usd": 0.151558
+ }
+}

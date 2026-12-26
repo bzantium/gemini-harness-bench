@@ -1,0 +1,84 @@
+{
+ "native-low": {
+  "status": 200,
+  "s": 3.03,
+  "text": "pong",
+  "usage": {
+   "promptTokenCount": 39,
+   "candidatesTokenCount": 2,
+   "totalTokenCount": 67,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 39
+    }
+   ],
+   "candidatesTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2
+    }
+   ],
+   "thoughtsTokenCount": 26,
+   "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-4-neon"
+ },
+ "native-high": {
+  "status": 200,
+  "s": 5.14,
+  "text": "pong",
+  "usage": {
+   "promptTokenCount": 39,
+   "candidatesTokenCount": 2,
+   "totalTokenCount": 67,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 39
+    }
+   ],
+   "candidatesTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 2
+    }
+   ],
+   "thoughtsTokenCount": 26,
+   "serviceTier": "standard"
+  },
+  "modelVersion": "gemini-4-neon"
+ },
+ "openai-chat-tool": {
+  "status": 200,
+  "s": 2.84,
+  "msg": {
+   "role": "assistant",
+   "tool_calls": [
+    {
+     "extra_content": {
+      "google": {
+       "thought_signature": "EsMCCsACAVjVB3ty9FfvSmoJ8g0a+GryvEZfYI6ZdHXXx+of0CO0tUr73FFg0GFfMAQyjJ1pSm++1dxWwpQ+Bmy+e2AO/36WqMKB9k0IbUyCNlTkPMIO5rzkfwE3TL3it4mHLBXAHwW7oN4OFJ+2Y6OCXNAIZFf7jAoMGbxK3njekShS0+am+JUTVKHrzLCQ2WVKd76plADDM/R6I/zck+y7R/zbcIjCL26LM/s8B9QeoM1+WIbtvgauK4hll4e/nMIe197phCe9HxO6Ls05/WeMqQsrUbtWgbyw/cv576JpJCISb3IcX5amoXy9UNt7PpNvijdnMbK/bMyIDtFePXhyqyLTnVAgnu6JJD38T2IuhUYK2RsHHM1Thcmsp++bOQ4RQFzB/4h15D3g0cMIaFMyMLV4Al17DgWkhpnzjMdQHOu8Nyg="
+      }
+     },
+     "function": {
+      "arguments": "{\"path\":\"README.md\"}",
+      "name": "read_file"
+     },
+     "id": "call_16249340131391486445",
+     "type": "function"
+    }
+   ]
+  },
+  "usage": {
+   "completion_tokens": 21,
+   "prompt_tokens": 93,
+   "total_tokens": 156
+  }
+ },
+ "openai-responses": {
+  "status": 404,
+  "s": 0.22,
+  "body": ""
+ }
+}

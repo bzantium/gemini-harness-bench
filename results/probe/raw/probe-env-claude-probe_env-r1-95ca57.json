@@ -1,0 +1,195 @@
+{
+ "harness": "claude",
+ "task": "probe_env",
+ "rep": 1,
+ "effort": "high",
+ "rc": 0,
+ "wall_s": 8.7,
+ "passed": true,
+ "check_rc": 0,
+ "tampered": [],
+ "check_tail": "",
+ "diff_stat": "",
+ "run_dir": "probe-env-claude-probe_env-r1-95ca57",
+ "proxy_calls": [
+  {
+   "t": 1798286843.8080118,
+   "ok": true,
+   "latency_s": 4.921,
+   "run_id": "probe-env-claude-probe_env-r1-95ca57",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7282,
+   "usage": {
+    "completion_tokens": 182,
+    "prompt_tokens": 11540,
+    "total_tokens": 11722,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 111,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 71,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": null,
+     "image_tokens": null,
+     "text_tokens": 11540,
+     "video_tokens": null,
+     "initial_prompt_tokens": null
+    },
+    "cost": 0.037349999999999994
+   },
+   "cost_usd": 0.037349999999999994
+  },
+  {
+   "t": 1798286847.4300005,
+   "ok": true,
+   "latency_s": 3.266,
+   "run_id": "probe-env-claude-probe_env-r1-95ca57",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7282,
+   "usage": {
+    "completion_tokens": 150,
+    "prompt_tokens": 11860,
+    "total_tokens": 12010,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 29,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 121,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 9483,
+     "image_tokens": null,
+     "text_tokens": 11860,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 9483,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.010803450000000001,
+    "cache_read_input_tokens": 9483
+   },
+   "cost_usd": 0.010803450000000001
+  }
+ ],
+ "backend": "proxy",
+ "_run": {
+  "harness": "claude",
+  "task": "probe_env",
+  "rep": 1,
+  "effort": "high"
+ },
+ "_meta": {
+  "git_sha": "unknown",
+  "time": "2026-12-26T21:07:30+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {}
+ },
+ "harness_usage": {
+  "input_tokens": 13917,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 9483,
+  "output_tokens": 332,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null,
+  "num_turns": 2,
+  "self_reported_cost_usd": 0.0826265
+ }
+}

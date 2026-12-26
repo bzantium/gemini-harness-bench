@@ -1,0 +1,483 @@
+{
+ "harness": "claude",
+ "task": "jax_broadcast",
+ "rep": 1,
+ "effort": "high",
+ "rc": 0,
+ "wall_s": 42.6,
+ "passed": true,
+ "check_rc": 0,
+ "tampered": [],
+ "check_tail": ".                                                                        [100%]\n1 passed in 2.00s\n",
+ "diff_stat": " train.py | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+ "run_dir": "probe-jax-claude-jax_broadcast-r1-eed052",
+ "proxy_calls": [
+  {
+   "t": 1798286660.0154567,
+   "ok": true,
+   "latency_s": 4.979,
+   "run_id": "probe-jax-claude-jax_broadcast-r1-eed052",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7290,
+   "usage": {
+    "completion_tokens": 133,
+    "prompt_tokens": 11559,
+    "total_tokens": 11692,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 22,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 111,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": null,
+     "image_tokens": null,
+     "text_tokens": 11559,
+     "video_tokens": null,
+     "initial_prompt_tokens": null
+    },
+    "cost": 0.036671999999999996
+   },
+   "cost_usd": 0.036671999999999996
+  },
+  {
+   "t": 1798286670.5472727,
+   "ok": true,
+   "latency_s": 10.51,
+   "run_id": "probe-jax-claude-jax_broadcast-r1-eed052",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7290,
+   "usage": {
+    "completion_tokens": 1197,
+    "prompt_tokens": 12588,
+    "total_tokens": 13785,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1163,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 34,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 9502,
+     "image_tokens": null,
+     "text_tokens": 12588,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 9502,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.028638300000000002,
+    "cache_read_input_tokens": 9502
+   },
+   "cost_usd": 0.028638300000000002
+  },
+  {
+   "t": 1798286681.2352471,
+   "ok": true,
+   "latency_s": 7.439,
+   "run_id": "probe-jax-claude-jax_broadcast-r1-eed052",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7290,
+   "usage": {
+    "completion_tokens": 466,
+    "prompt_tokens": 14142,
+    "total_tokens": 14608,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 322,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 144,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 11552,
+     "image_tokens": null,
+     "text_tokens": 14142,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 11552,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.016492800000000002,
+    "cache_read_input_tokens": 11552
+   },
+   "cost_usd": 0.016492800000000002
+  },
+  {
+   "t": 1798286684.507949,
+   "ok": true,
+   "latency_s": 3.239,
+   "run_id": "probe-jax-claude-jax_broadcast-r1-eed052",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7290,
+   "usage": {
+    "completion_tokens": 46,
+    "prompt_tokens": 14691,
+    "total_tokens": 14737,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 13,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 33,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 12586,
+     "image_tokens": null,
+     "text_tokens": 14691,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 12586,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.0088929,
+    "cache_read_input_tokens": 12586
+   },
+   "cost_usd": 0.0088929
+  },
+  {
+   "t": 1798286690.5746214,
+   "ok": true,
+   "latency_s": 3.633,
+   "run_id": "probe-jax-claude-jax_broadcast-r1-eed052",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7290,
+   "usage": {
+    "completion_tokens": 53,
+    "prompt_tokens": 14774,
+    "total_tokens": 14827,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 20,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 33,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 12642,
+     "image_tokens": null,
+     "text_tokens": 14774,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 12642,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.0090873,
+    "cache_read_input_tokens": 12642
+   },
+   "cost_usd": 0.0090873
+  },
+  {
+   "t": 1798286697.509036,
+   "ok": true,
+   "latency_s": 6.913,
+   "run_id": "probe-jax-claude-jax_broadcast-r1-eed052",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7290,
+   "usage": {
+    "completion_tokens": 255,
+    "prompt_tokens": 14976,
+    "total_tokens": 15231,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 23,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 232,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 12725,
+     "image_tokens": null,
+     "text_tokens": 14976,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 12725,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.01248675,
+    "cache_read_input_tokens": 12725
+   },
+   "cost_usd": 0.01248675
+  }
+ ],
+ "backend": "proxy",
+ "_run": {
+  "harness": "claude",
+  "task": "jax_broadcast",
+  "rep": 1,
+  "effort": "high"
+ },
+ "_meta": {
+  "git_sha": "unknown",
+  "time": "2026-12-26T21:05:02+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {}
+ },
+ "harness_usage": {
+  "input_tokens": 23723,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 59007,
+  "output_tokens": 2150,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null,
+  "num_turns": 7,
+  "self_reported_cost_usd": 0.20186849999999998
+ }
+}

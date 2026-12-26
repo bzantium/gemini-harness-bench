@@ -1,0 +1,3 @@
+{"id": "mi_peekable_slice", "kind": "real-bugfix", "upstream": "more-itertools/more-itertools@e6ce1b0 (MIT)",
+ "prompt": "Bug report: slicing a `peekable` with a negative step and an omitted stop, e.g. `p[5::-1]`, caches the entire underlying iterable instead of only the items up to the start index. On an infinite iterator like `itertools.count()` it hangs forever. Fix `more_itertools` so such slices only cache what they need, without changing results for other slices. A regression test was added as tests/test_more.py::PeekableTests::test_slicing_negative_step_omitted_stop; do not edit tests. The test suite runs with `python -m unittest tests.test_more`.",
+ "check": "timeout 300 python3 -m unittest -q tests.test_more", "protected": ["tests/test_more.py"]}
