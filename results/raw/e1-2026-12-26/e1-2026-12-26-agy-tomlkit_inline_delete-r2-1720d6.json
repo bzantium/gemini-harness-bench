@@ -1,0 +1,67 @@
+{
+ "harness": "agy",
+ "task": "tomlkit_inline_delete",
+ "rep": 2,
+ "effort": "high",
+ "rc": 0,
+ "timeout_s": 1200,
+ "cmd": [
+  "~/.local/bin/agy",
+  "-p",
+  "<prompt>",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "1200s",
+  "--model",
+  "gemini-4-neon-high"
+ ],
+ "wall_s": 410.6,
+ "passed": true,
+ "check_rc": 0,
+ "tampered": [],
+ "check_tail": "........................................................................ [ 37%]\n........................................................................ [ 75%]\n...............................................                          [100%]\n191 passed in 0.13s\n",
+ "diff_stat": " tomlkit/container.py | 48 +++++++++++++++++++++++++++++++++++++++++++-----\n 1 file changed, 43 insertions(+), 5 deletions(-)\n",
+ "run_dir": "e1-2026-12-26-agy-tomlkit_inline_delete-r2-1720d6",
+ "proxy_calls": [],
+ "backend": "plan",
+ "final_text": "Fixed the bug in [container.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-tomlkit_inline_delete-r2-1720d6/ws/tomlkit/container.py).\n\n### Root Cause\nWhen multiple dotted keys share a multi-level prefix (e.g. `t = {a.b.c = 1, a.b.d = 2, e = 3}`), accessing `doc[\"t\"][\"a\"][\"b\"]` produces a nested `OutOfOrderTableProxy` whose `_container` is the parent proxy's synthetic `_internal_container` rather than the actual fragment tables (`a`'s parts inside `t`).\n\nWhen deleting one nested key emptied one of `b`'s fragment tables, `OutOfOrderTableProxy._remove_table` removed that fragment only from the parent proxy's `_internal_container`, leaving the emptied `b` table attached inside its parent `a` fragment in the inline table. On serialization, `InlineTable._render_dotted` rendered that emptied fragment as `a.b = {}` alongside the remaining `a.b.d = 2`, producing invalid TOML.\n\n### Fix\nIn [OutOfOrderTableProxy](file://~/.cache/ghb-runs/e1-2026-12-26-agy-tomlkit_inline_delete-r2-1720d6/ws/tomlkit/container.py#L1154-L1354):\n- Track the parent proxy (`_parent`) on child `OutOfOrderTableProxy` instances returned from `__getitem__`.\n- Propagate `_remove_table` up to the parent proxy via `_remove_child_table`, removing the emptied child table from whichever parent fragment owns it and recursively pruning that parent fragment if it becomes empty while other fragments remain.\n- Keep `_tables_map` indices updated when a fragment is removed from `_tables` (so sequential mutations on the same proxy stay valid), and also prune emptied fragments when replacing a table/AoT with a non-table value in `__setitem__`.\n\n### Verification\n- Ran `python -m pytest tests/test_items.py -k \"dotted\" -v`: 13 passed (including all 5 `test_deleting_one_of_several_nested_dotted_keys_inside_inline_table` cases).\n- Ran `python -m pytest --ignore=tests/test_toml_tests.py -q`: 809 passed. (Plain `python -m pytest` fails collection only on [test_toml_tests.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-tomlkit_inline_delete-r2-1720d6/ws/tests/test_toml_tests.py) because the `tests/toml-test` corpus directory is not present in this checkout.)\n- No test files were edited.\n",
+ "harness_usage": {
+  "first_step_usage": {
+   "input_tokens": 12368,
+   "output_tokens": 466,
+   "thinking_tokens": 225,
+   "cache_read_tokens": 0,
+   "total_tokens": 12834
+  },
+  "input_tokens": 112955,
+  "output_tokens": 49817,
+  "thinking_tokens": 41760,
+  "cache_read_tokens": 1158701,
+  "total_tokens": 162772,
+  "num_turns": 1,
+  "status": "SUCCESS"
+ },
+ "_run": {
+  "harness": "agy",
+  "task": "tomlkit_inline_delete",
+  "rep": 2,
+  "effort": "high"
+ },
+ "_meta": {
+  "git_sha": "54fc025-dirty",
+  "time": "2026-12-27T03:33:38+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {
+   "RUN_TAG": "e1-2026-12-26"
+  }
+ },
+ "diff_added": 43,
+ "diff_deleted": 5,
+ "diff_files": 1
+}

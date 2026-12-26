@@ -1,0 +1,67 @@
+{
+ "harness": "agy",
+ "task": "tomlkit_inline_delete",
+ "rep": 3,
+ "effort": "high",
+ "rc": 0,
+ "timeout_s": 1200,
+ "cmd": [
+  "~/.local/bin/agy",
+  "-p",
+  "<prompt>",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "1200s",
+  "--model",
+  "gemini-4-neon-high"
+ ],
+ "wall_s": 424.2,
+ "passed": true,
+ "check_rc": 0,
+ "tampered": [],
+ "check_tail": "........................................................................ [ 37%]\n........................................................................ [ 75%]\n...............................................                          [100%]\n191 passed in 0.12s\n",
+ "diff_stat": " tomlkit/container.py | 48 +++++++++++++++++++++++++++++++++++++++++++-----\n 1 file changed, 43 insertions(+), 5 deletions(-)\n",
+ "run_dir": "e1-2026-12-26-agy-tomlkit_inline_delete-r3-ed201e",
+ "proxy_calls": [],
+ "backend": "plan",
+ "final_text": "Fixed the nested dotted-key deletion bug in [container.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-tomlkit_inline_delete-r3-ed201e/ws/tomlkit/container.py).\n\n### Root Cause\nWhen multiple dotted keys inside an inline table share a multi-level prefix (e.g. `t = {a.b.c = 1, a.b.d = 2, e = 3}`), traversing `t[\"a\"][\"b\"]` produces nested `OutOfOrderTableProxy` instances where the inner proxy's `_container` is the outer proxy's temporary `_internal_container`. When deleting `c` emptied its fragment table, `OutOfOrderTableProxy._remove_table` only removed it from that temporary `_internal_container`, leaving the emptied nested super-tables behind in the real parent fragment and inline table container\u2014which then rendered as `a.b = {}` next to `a.b.d = 2`.\n\n### Changes\n- **[container.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-tomlkit_inline_delete-r3-ed201e/ws/tomlkit/container.py#L1156-L1355)**:\n  - Linked nested `OutOfOrderTableProxy` instances to their parent proxy via `_parent` in `__init__` and `__getitem__`.\n  - Updated `OutOfOrderTableProxy._remove_table` to propagate removal up to `_parent._remove_child_table`, removing the emptied child table from its owning parent fragment and recursively pruning that fragment if it also becomes empty (while still keeping the last remaining fragment when all keys are deleted).\n  - Updated `_remove_table` and `__delitem__` to keep `_tables_map` indices synchronized when fragments are removed (preventing index drift across repeated deletions on a held proxy reference).\n- **[container.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-tomlkit_inline_delete-r3-ed201e/ws/tomlkit/container.py#L566-L574)**: Updated `Container._remove_at` to keep the base `dict` entry aligned with the remaining fragment when removing one entry from a tuple-mapped key.\n\n### Verification\n- Ran `python -m pytest --ignore=tests/test_toml_tests.py`: **809 passed** (including all 5 cases of `test_deleting_one_of_several_nested_dotted_keys_inside_inline_table` in [test_items.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-tomlkit_inline_delete-r3-ed201e/ws/tests/test_items.py#L1522-L1552)). Note: `tests/test_toml_tests.py` requires the uninitialized `tests/toml-test` submodule (`files-toml-1.1.0` not present in the workspace).\n- Verified additional inline-table, deeply nested, saved-proxy, `pop`/`clear`, and round-trip (`tomlkit.parse` and `tomllib.loads`) cases. No test files were modified.\n",
+ "harness_usage": {
+  "first_step_usage": {
+   "input_tokens": 12361,
+   "output_tokens": 576,
+   "thinking_tokens": 232,
+   "cache_read_tokens": 0,
+   "total_tokens": 12937
+  },
+  "input_tokens": 125718,
+  "output_tokens": 58106,
+  "thinking_tokens": 49070,
+  "cache_read_tokens": 1599956,
+  "total_tokens": 183824,
+  "num_turns": 1,
+  "status": "SUCCESS"
+ },
+ "_run": {
+  "harness": "agy",
+  "task": "tomlkit_inline_delete",
+  "rep": 3,
+  "effort": "high"
+ },
+ "_meta": {
+  "git_sha": "54fc025-dirty",
+  "time": "2026-12-27T06:10:47+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {
+   "RUN_TAG": "e1-2026-12-26"
+  }
+ },
+ "diff_added": 43,
+ "diff_deleted": 5,
+ "diff_files": 1
+}

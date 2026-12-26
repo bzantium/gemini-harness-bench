@@ -1,0 +1,53 @@
+diff --git a/src/cachetools/__init__.py b/src/cachetools/__init__.py
+index 9ac7f19..91d9349 100644
+--- a/src/cachetools/__init__.py
++++ b/src/cachetools/__init__.py
+@@ -599,15 +599,16 @@ class TTLCache(_TimedCache):
+         if not (self.timer() < link.expires):
+             raise KeyError(key)
+ 
+-    def __iter__(self):
+-        root = self.__root
+-        curr = root.next
+-        while curr is not root:
+-            # "freeze" time for iterator access
+-            with self.timer as time:
+-                if time < curr.expires:
+-                    yield curr.key
+-            curr = curr.next
++    def __iter__(self, cache_iter=Cache.__iter__):
++        links = self.__links
++        timer = self.timer
++        for key in tuple(cache_iter(self)):
++            link = links.get(key)
++            if link is not None:
++                # "freeze" time for iterator access
++                with timer as time:
++                    if time < link.expires:
++                        yield key
+ 
+     def __copy__(self):
+         copy = super().__copy__()
+@@ -755,12 +756,16 @@ class TLRUCache(_TimedCache):
+         if not (time < item.expires):
+             raise KeyError(key)
+ 
+-    def __iter__(self):
+-        for curr in self.__order:
+-            # "freeze" time for iterator access
+-            with self.timer as time:
+-                if time < curr.expires and not curr.removed:
+-                    yield curr.key
++    def __iter__(self, cache_iter=Cache.__iter__):
++        items = self.__items
++        timer = self.timer
++        for key in tuple(cache_iter(self)):
++            item = items.get(key)
++            if item is not None:
++                # "freeze" time for iterator access
++                with timer as time:
++                    if time < item.expires:
++                        yield key
+ 
+     def __copy__(self):
+         copy = super().__copy__()

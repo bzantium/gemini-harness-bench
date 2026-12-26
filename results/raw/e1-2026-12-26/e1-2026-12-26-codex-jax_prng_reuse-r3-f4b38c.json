@@ -1,0 +1,425 @@
+{
+ "harness": "codex",
+ "task": "jax_prng_reuse",
+ "rep": 3,
+ "effort": "high",
+ "rc": 0,
+ "timeout_s": 1200,
+ "cmd": [
+  "~/.local/bin/codex",
+  "exec",
+  "--json",
+  "--skip-git-repo-check",
+  "--disable",
+  "shell_snapshot",
+  "--dangerously-bypass-approvals-and-sandbox",
+  "-C",
+  "~/.cache/ghb-runs/e1-2026-12-26-codex-jax_prng_reuse-r3-f4b38c/ws",
+  "<prompt>"
+ ],
+ "wall_s": 26.4,
+ "passed": true,
+ "check_rc": 0,
+ "tampered": [],
+ "check_tail": "..                                                                       [100%]\n2 passed in 0.89s\n",
+ "diff_stat": " data.py | 5 +++--\n 1 file changed, 3 insertions(+), 2 deletions(-)\n",
+ "run_dir": "e1-2026-12-26-codex-jax_prng_reuse-r3-f4b38c",
+ "proxy_calls": [
+  {
+   "t": 1798322774.0211616,
+   "ok": true,
+   "latency_s": 3.679,
+   "run_id": "e1-2026-12-26-codex-jax_prng_reuse-r3-f4b38c",
+   "route": [
+    "v1",
+    "responses"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 8,
+   "tool_names": [
+    "exec_command",
+    "write_stdin",
+    "message_user",
+    "view_image",
+    "list_agent_models",
+    "multi_agent_v1",
+    "goals",
+    "web_search"
+   ],
+   "n_messages": 1,
+   "client_thinking": null,
+   "client_output_config": null,
+   "client_reasoning": {
+    "effort": "high",
+    "summary": "auto"
+   },
+   "client_max_tokens": null,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 2,
+   "usage": {
+    "completion_tokens": 127,
+    "prompt_tokens": 8225,
+    "total_tokens": 8352,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 54,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 73,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": null,
+     "image_tokens": null,
+     "text_tokens": 8225,
+     "video_tokens": null,
+     "initial_prompt_tokens": null
+    },
+    "cost": 0.02658
+   },
+   "cost_usd": 0.02658
+  },
+  {
+   "t": 1798322782.5004992,
+   "ok": true,
+   "latency_s": 8.411,
+   "run_id": "e1-2026-12-26-codex-jax_prng_reuse-r3-f4b38c",
+   "route": [
+    "v1",
+    "responses"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 8,
+   "tool_names": [
+    "exec_command",
+    "write_stdin",
+    "message_user",
+    "view_image",
+    "list_agent_models",
+    "multi_agent_v1",
+    "goals",
+    "web_search"
+   ],
+   "n_messages": 1,
+   "client_thinking": null,
+   "client_output_config": null,
+   "client_reasoning": {
+    "effort": "high",
+    "summary": "auto"
+   },
+   "client_max_tokens": null,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 2,
+   "usage": {
+    "completion_tokens": 946,
+    "prompt_tokens": 8873,
+    "total_tokens": 9819,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 886,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 60,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 5846,
+     "image_tokens": null,
+     "text_tokens": 8873,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 5846,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.0241479,
+    "cache_read_input_tokens": 5846
+   },
+   "cost_usd": 0.0241479
+  },
+  {
+   "t": 1798322789.6164753,
+   "ok": true,
+   "latency_s": 5.978,
+   "run_id": "e1-2026-12-26-codex-jax_prng_reuse-r3-f4b38c",
+   "route": [
+    "v1",
+    "responses"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 8,
+   "tool_names": [
+    "exec_command",
+    "write_stdin",
+    "message_user",
+    "view_image",
+    "list_agent_models",
+    "multi_agent_v1",
+    "goals",
+    "web_search"
+   ],
+   "n_messages": 1,
+   "client_thinking": null,
+   "client_output_config": null,
+   "client_reasoning": {
+    "effort": "high",
+    "summary": "auto"
+   },
+   "client_max_tokens": null,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 2,
+   "usage": {
+    "completion_tokens": 557,
+    "prompt_tokens": 10371,
+    "total_tokens": 10928,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 229,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 328,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 7896,
+     "image_tokens": null,
+     "text_tokens": 10371,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 7896,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.016964399999999998,
+    "cache_read_input_tokens": 7896
+   },
+   "cost_usd": 0.016964399999999998
+  },
+  {
+   "t": 1798322796.058627,
+   "ok": true,
+   "latency_s": 5.287,
+   "run_id": "e1-2026-12-26-codex-jax_prng_reuse-r3-f4b38c",
+   "route": [
+    "v1",
+    "responses"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 8,
+   "tool_names": [
+    "exec_command",
+    "write_stdin",
+    "message_user",
+    "view_image",
+    "list_agent_models",
+    "multi_agent_v1",
+    "goals",
+    "web_search"
+   ],
+   "n_messages": 1,
+   "client_thinking": null,
+   "client_output_config": null,
+   "client_reasoning": {
+    "effort": "high",
+    "summary": "auto"
+   },
+   "client_max_tokens": null,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 2,
+   "usage": {
+    "completion_tokens": 409,
+    "prompt_tokens": 11021,
+    "total_tokens": 11430,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 214,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 195,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 8871,
+     "image_tokens": null,
+     "text_tokens": 11021,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 8871,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.01391565,
+    "cache_read_input_tokens": 8871
+   },
+   "cost_usd": 0.01391565
+  },
+  {
+   "t": 1798322770.3478606,
+   "run_id": "e1-2026-12-26-codex-jax_prng_reuse-r3-f4b38c",
+   "model": "gemini-4-neon",
+   "call_id": "4acb22f3-3d30-479f-9263-d2895c82aa5c",
+   "generationConfig": {
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 1,
+   "n_model_turns": 0,
+   "n_function_calls": 0,
+   "n_function_calls_with_signature": 0,
+   "n_parts_with_signature": 0,
+   "n_thought_parts": 0,
+   "n_function_decls": 13,
+   "system_chars": 18527,
+   "toolConfig": {
+    "functionCallingConfig": {
+     "mode": "AUTO"
+    },
+    "includeServerSideToolInvocations": true
+   },
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798322774.0959892,
+   "run_id": "e1-2026-12-26-codex-jax_prng_reuse-r3-f4b38c",
+   "model": "gemini-4-neon",
+   "call_id": "54009e62-2beb-41fa-a8c7-7d1c50cc02be",
+   "generationConfig": {
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 3,
+   "n_model_turns": 1,
+   "n_function_calls": 1,
+   "n_function_calls_with_signature": 1,
+   "n_parts_with_signature": 1,
+   "n_thought_parts": 0,
+   "n_function_decls": 13,
+   "system_chars": 18527,
+   "toolConfig": {
+    "functionCallingConfig": {
+     "mode": "AUTO"
+    },
+    "includeServerSideToolInvocations": true
+   },
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798322783.6444669,
+   "run_id": "e1-2026-12-26-codex-jax_prng_reuse-r3-f4b38c",
+   "model": "gemini-4-neon",
+   "call_id": "5a6b2298-fc8d-4832-9851-2b1716b44222",
+   "generationConfig": {
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 5,
+   "n_model_turns": 2,
+   "n_function_calls": 2,
+   "n_function_calls_with_signature": 2,
+   "n_parts_with_signature": 2,
+   "n_thought_parts": 1,
+   "n_function_decls": 13,
+   "system_chars": 18527,
+   "toolConfig": {
+    "functionCallingConfig": {
+     "mode": "AUTO"
+    },
+    "includeServerSideToolInvocations": true
+   },
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798322790.778257,
+   "run_id": "e1-2026-12-26-codex-jax_prng_reuse-r3-f4b38c",
+   "model": "gemini-4-neon",
+   "call_id": "2dc2b950-71ff-4a58-a165-7a9e23774558",
+   "generationConfig": {
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 7,
+   "n_model_turns": 3,
+   "n_function_calls": 3,
+   "n_function_calls_with_signature": 3,
+   "n_parts_with_signature": 3,
+   "n_thought_parts": 2,
+   "n_function_decls": 13,
+   "system_chars": 18527,
+   "toolConfig": {
+    "functionCallingConfig": {
+     "mode": "AUTO"
+    },
+    "includeServerSideToolInvocations": true
+   },
+   "kind": "outgoing"
+  }
+ ],
+ "backend": "proxy",
+ "final_text": "Fixed both bugs in `data.py` and confirmed `python -m pytest -q` passes (`2 passed`).\n\n**Cause & Fixes**\n- `data.py:6`: `epoch_batches` previously called `jax.random.permutation(jax.random.fold_in(key, start), n)` inside the batch loop, slicing from a different independent permutation on every batch so examples could repeat or be omitted. Moved `perm = jax.random.permutation(key, n)` before the loop so each epoch slices a single permutation without overlap.\n- `data.py:21`: `train_masks` reused the same `key` on every step, and because JAX PRNG keys are stateless and deterministic, `dropout` generated the identical mask each time. Split the key per step via `key, step_key = jax.random.split(key)` and passed `step_key` to `dropout`.",
+ "harness_usage": {
+  "input_tokens": 38490,
+  "cached_input_tokens": 22613,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2039,
+  "reasoning_output_tokens": 1383
+ },
+ "_run": {
+  "harness": "codex",
+  "task": "jax_prng_reuse",
+  "rep": 3,
+  "effort": "high"
+ },
+ "_meta": {
+  "git_sha": "54fc025-dirty",
+  "time": "2026-12-27T07:06:40+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {
+   "RUN_TAG": "e1-2026-12-26"
+  }
+ },
+ "diff_added": 3,
+ "diff_deleted": 2,
+ "diff_files": 1
+}

@@ -1,0 +1,13 @@
+diff --git a/train.py b/train.py
+index eb8e402..87aa900 100644
+--- a/train.py
++++ b/train.py
+@@ -26,7 +26,7 @@ def forward(params, x):
+ 
+ 
+ def loss_fn(params, x, y):
+-    pred = forward(params, x)
++    pred = forward(params, x).squeeze(-1)
+     return jnp.mean((pred - y) ** 2)
+ 
+ 

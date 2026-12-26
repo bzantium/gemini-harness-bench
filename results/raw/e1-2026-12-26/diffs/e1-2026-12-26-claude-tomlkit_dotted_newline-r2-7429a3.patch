@@ -1,0 +1,88 @@
+diff --git a/tomlkit/container.py b/tomlkit/container.py
+index a6d6566..126c2ea 100644
+--- a/tomlkit/container.py
++++ b/tomlkit/container.py
+@@ -511,22 +511,7 @@ class Container(_CustomDict):  # type: ignore[type-arg]
+                     after_item.trivia.indent = "\n" + after_item.trivia.indent
+                 return self._insert_at(last_index, key, item)
+             else:
+-                previous_item = self._body[-1][1]
+-                if isinstance(previous_item, Table) and previous_item.is_super_table():
+-                    previous_child = previous_item.value._previous_item()
+-                    if (
+-                        previous_child is not None
+-                        and not isinstance(previous_child, Whitespace)
+-                        and "\n" in previous_item.trivia.trail
+-                        and "\n" not in previous_child.trivia.trail
+-                    ):
+-                        previous_child.trivia.trail += previous_item.trivia.trail
+-                if not (
+-                    isinstance(previous_item, Whitespace)
+-                    or ends_with_whitespace(previous_item)
+-                    or "\n" in previous_item.trivia.trail
+-                ):
+-                    previous_item.trivia.trail += "\n"
++                self._ensure_trailing_newline()
+ 
+         self._raw_append(key, item)
+         if validate and key is not None:
+@@ -645,15 +630,8 @@ class Container(_CustomDict):  # type: ignore[type-arg]
+ 
+         item = _item(item)
+ 
+-        if idx > 0:
+-            previous_item = self._body[idx - 1][1]
+-            if not (
+-                isinstance(previous_item, Whitespace)
+-                or ends_with_whitespace(previous_item)
+-                or isinstance(item, (AoT, Table))
+-                or "\n" in previous_item.trivia.trail
+-            ):
+-                previous_item.trivia.trail += "\n"
++        if idx > 0 and not isinstance(item, (AoT, Table)):
++            self._ensure_trailing_newline(idx)
+ 
+         # Increment indices after the current index
+         for k, v in self._map.items():
+@@ -1184,6 +1162,21 @@ class Container(_CustomDict):  # type: ignore[type-arg]
+         prev = self._previous_item_with_index(idx, ignore)
+         return prev[-1] if prev else None
+ 
++    def _ensure_trailing_newline(self, idx: int | None = None) -> None:
++        """Ensure the last rendered item before ``idx`` ends with a newline."""
++        if idx is None:
++            idx = len(self._body)
++        for i in range(idx - 1, -1, -1):
++            target = _last_rendered_item(self._body[i][1])
++            if target is not None:
++                if not (
++                    isinstance(target, Whitespace)
++                    or ends_with_whitespace(target)
++                    or "\n" in target.trivia.trail
++                ):
++                    target.trivia.trail += "\n"
++                return
++
+ 
+ class OutOfOrderTableProxy(_CustomDict):  # type: ignore[type-arg]
+     @staticmethod
+@@ -1412,6 +1405,19 @@ class OutOfOrderTableProxy(_CustomDict):  # type: ignore[type-arg]
+         return self[key]
+ 
+ 
++def _last_rendered_item(item: Item) -> Item | None:
++    """Return the deepest rendered leaf of a super table, or ``item`` itself."""
++    if isinstance(item, Null):
++        return None
++    if isinstance(item, Table) and item.is_super_table():
++        for _, child in reversed(item.value._body):
++            last = _last_rendered_item(child)
++            if last is not None:
++                return last
++        return None
++    return item
++
++
+ def ends_with_whitespace(it: Any) -> bool:
+     """Returns ``True`` if the given item ``it`` is a ``Table`` or ``AoT`` object
+     ending with a ``Whitespace``.

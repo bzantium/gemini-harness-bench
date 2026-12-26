@@ -1,0 +1,1400 @@
+{
+ "harness": "claude",
+ "task": "humanize_intword_carry",
+ "rep": 3,
+ "effort": "high",
+ "rc": 0,
+ "timeout_s": 1200,
+ "cmd": [
+  "~/.local/bin/claude",
+  "-p",
+  "<prompt>",
+  "--output-format",
+  "stream-json",
+  "--verbose",
+  "--permission-mode",
+  "bypassPermissions",
+  "--model",
+  "gemini-4-neon"
+ ],
+ "wall_s": 202.2,
+ "passed": true,
+ "check_rc": 0,
+ "tampered": [],
+ "check_tail": "32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m [ 89%]\n\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m                                                [100%]\u001b[0m\n\u001b[32m\u001b[32m\u001b[1m241 passed\u001b[0m\u001b[32m in 0.09s\u001b[0m\u001b[0m\n",
+ "diff_stat": " src/humanize/number.py | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+ "run_dir": "e1-2026-12-26-claude-humanize_intword_carry-r3-bb14f8",
+ "proxy_calls": [
+  {
+   "t": 1798314859.9112048,
+   "ok": true,
+   "latency_s": 4.762,
+   "run_id": "e1-2026-12-26-claude-humanize_intword_carry-r3-bb14f8",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7316,
+   "usage": {
+    "completion_tokens": 373,
+    "prompt_tokens": 11644,
+    "total_tokens": 12017,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 198,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 175,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": null,
+     "image_tokens": null,
+     "text_tokens": 11644,
+     "video_tokens": null,
+     "initial_prompt_tokens": null
+    },
+    "cost": 0.040527
+   },
+   "cost_usd": 0.040527
+  },
+  {
+   "t": 1798314879.5754313,
+   "ok": true,
+   "latency_s": 18.477,
+   "run_id": "e1-2026-12-26-claude-humanize_intword_carry-r3-bb14f8",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7316,
+   "usage": {
+    "completion_tokens": 2315,
+    "prompt_tokens": 32819,
+    "total_tokens": 35134,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 2072,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 243,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 11645,
+     "image_tokens": null,
+     "text_tokens": 32819,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 11645,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.09999374999999999,
+    "cache_read_input_tokens": 11645
+   },
+   "cost_usd": 0.09999374999999999
+  },
+  {
+   "t": 1798314899.5094442,
+   "ok": true,
+   "latency_s": 19.909,
+   "run_id": "e1-2026-12-26-claude-humanize_intword_carry-r3-bb14f8",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7316,
+   "usage": {
+    "completion_tokens": 2884,
+    "prompt_tokens": 35453,
+    "total_tokens": 38337,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 2850,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 34,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 32817,
+     "image_tokens": null,
+     "text_tokens": 35453,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 32817,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.05609055,
+    "cache_read_input_tokens": 32817
+   },
+   "cost_usd": 0.05609055
+  },
+  {
+   "t": 1798314906.1882792,
+   "ok": true,
+   "latency_s": 6.658,
+   "run_id": "e1-2026-12-26-claude-humanize_intword_carry-r3-bb14f8",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7316,
+   "usage": {
+    "completion_tokens": 96,
+    "prompt_tokens": 39263,
+    "total_tokens": 39359,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 27,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 69,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 35451,
+     "image_tokens": null,
+     "text_tokens": 39263,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 35451,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.018193650000000002,
+    "cache_read_input_tokens": 35451
+   },
+   "cost_usd": 0.018193650000000002
+  },
+  {
+   "t": 1798314921.26859,
+   "ok": true,
+   "latency_s": 15.064,
+   "run_id": "e1-2026-12-26-claude-humanize_intword_carry-r3-bb14f8",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7316,
+   "usage": {
+    "completion_tokens": 1667,
+    "prompt_tokens": 41047,
+    "total_tokens": 42714,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1456,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 211,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 37214,
+     "image_tokens": null,
+     "text_tokens": 41047,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 37214,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.0420861,
+    "cache_read_input_tokens": 37214
+   },
+   "cost_usd": 0.0420861
+  },
+  {
+   "t": 1798314941.7408688,
+   "ok": true,
+   "latency_s": 20.444,
+   "run_id": "e1-2026-12-26-claude-humanize_intword_carry-r3-bb14f8",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7316,
+   "usage": {
+    "completion_tokens": 1429,
+    "prompt_tokens": 43202,
+    "total_tokens": 44631,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1356,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 73,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 41045,
+     "image_tokens": null,
+     "text_tokens": 43202,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 41045,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.03406275,
+    "cache_read_input_tokens": 41045
+   },
+   "cost_usd": 0.03406275
+  },
+  {
+   "t": 1798314961.8160565,
+   "ok": true,
+   "latency_s": 20.062,
+   "run_id": "e1-2026-12-26-claude-humanize_intword_carry-r3-bb14f8",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7316,
+   "usage": {
+    "completion_tokens": 2766,
+    "prompt_tokens": 45640,
+    "total_tokens": 48406,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 2543,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 223,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 43200,
+     "image_tokens": null,
+     "text_tokens": 45640,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 43200,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.05529,
+    "cache_read_input_tokens": 43200
+   },
+   "cost_usd": 0.05529
+  },
+  {
+   "t": 1798314986.811476,
+   "ok": true,
+   "latency_s": 24.971,
+   "run_id": "e1-2026-12-26-claude-humanize_intword_carry-r3-bb14f8",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7316,
+   "usage": {
+    "completion_tokens": 3056,
+    "prompt_tokens": 48879,
+    "total_tokens": 51935,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 2769,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 287,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 45638,
+     "image_tokens": null,
+     "text_tokens": 48879,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 45638,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.062408700000000004,
+    "cache_read_input_tokens": 45638
+   },
+   "cost_usd": 0.062408700000000004
+  },
+  {
+   "t": 1798314991.832769,
+   "ok": true,
+   "latency_s": 4.998,
+   "run_id": "e1-2026-12-26-claude-humanize_intword_carry-r3-bb14f8",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7316,
+   "usage": {
+    "completion_tokens": 485,
+    "prompt_tokens": 52038,
+    "total_tokens": 52523,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 247,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 238,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 48877,
+     "image_tokens": null,
+     "text_tokens": 52038,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 48877,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.02408955,
+    "cache_read_input_tokens": 48877
+   },
+   "cost_usd": 0.02408955
+  },
+  {
+   "t": 1798315020.903362,
+   "ok": true,
+   "latency_s": 29.049,
+   "run_id": "e1-2026-12-26-claude-humanize_intword_carry-r3-bb14f8",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7316,
+   "usage": {
+    "completion_tokens": 2106,
+    "prompt_tokens": 52945,
+    "total_tokens": 55051,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1917,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 189,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 49989,
+     "image_tokens": null,
+     "text_tokens": 52945,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 49989,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.04795635,
+    "cache_read_input_tokens": 49989
+   },
+   "cost_usd": 0.04795635
+  },
+  {
+   "t": 1798315024.4319246,
+   "ok": true,
+   "latency_s": 3.508,
+   "run_id": "e1-2026-12-26-claude-humanize_intword_carry-r3-bb14f8",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7316,
+   "usage": {
+    "completion_tokens": 177,
+    "prompt_tokens": 55154,
+    "total_tokens": 55331,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 98,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 79,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 52943,
+     "image_tokens": null,
+     "text_tokens": 55154,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 52943,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.01722945,
+    "cache_read_input_tokens": 52943
+   },
+   "cost_usd": 0.01722945
+  },
+  {
+   "t": 1798315032.8144228,
+   "ok": true,
+   "latency_s": 7.173,
+   "run_id": "e1-2026-12-26-claude-humanize_intword_carry-r3-bb14f8",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7316,
+   "usage": {
+    "completion_tokens": 809,
+    "prompt_tokens": 64552,
+    "total_tokens": 65361,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 34,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 775,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 55152,
+     "image_tokens": null,
+     "text_tokens": 64552,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 55152,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.0486078,
+    "cache_read_input_tokens": 55152
+   },
+   "cost_usd": 0.0486078
+  },
+  {
+   "t": 1798315036.371451,
+   "ok": true,
+   "latency_s": 3.536,
+   "run_id": "e1-2026-12-26-claude-humanize_intword_carry-r3-bb14f8",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7316,
+   "usage": {
+    "completion_tokens": 70,
+    "prompt_tokens": 65610,
+    "total_tokens": 65680,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 25,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 45,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 62503,
+     "image_tokens": null,
+     "text_tokens": 65610,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 62503,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.019746449999999995,
+    "cache_read_input_tokens": 62503
+   },
+   "cost_usd": 0.019746449999999995
+  },
+  {
+   "t": 1798315057.1542933,
+   "ok": true,
+   "latency_s": 20.472,
+   "run_id": "e1-2026-12-26-claude-humanize_intword_carry-r3-bb14f8",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7316,
+   "usage": {
+    "completion_tokens": 394,
+    "prompt_tokens": 68089,
+    "total_tokens": 68483,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 25,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 369,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 65608,
+     "image_tokens": null,
+     "text_tokens": 68089,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 65608,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.023194199999999998,
+    "cache_read_input_tokens": 65608
+   },
+   "cost_usd": 0.023194199999999998
+  },
+  {
+   "t": 1798314855.1557577,
+   "run_id": "e1-2026-12-26-claude-humanize_intword_carry-r3-bb14f8",
+   "model": "gemini-4-neon",
+   "call_id": "3ebc39c9-c629-4ef2-8048-5a053da6b15e",
+   "generationConfig": {
+    "max_output_tokens": 32000,
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 1,
+   "n_model_turns": 0,
+   "n_function_calls": 0,
+   "n_function_calls_with_signature": 0,
+   "n_parts_with_signature": 0,
+   "n_thought_parts": 0,
+   "n_function_decls": 12,
+   "system_chars": 7097,
+   "toolConfig": null,
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798314861.1052802,
+   "run_id": "e1-2026-12-26-claude-humanize_intword_carry-r3-bb14f8",
+   "model": "gemini-4-neon",
+   "call_id": "8d2a3617-5457-4e36-841a-eb451ce7a3ae",
+   "generationConfig": {
+    "max_output_tokens": 32000,
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 3,
+   "n_model_turns": 1,
+   "n_function_calls": 3,
+   "n_function_calls_with_signature": 1,
+   "n_parts_with_signature": 1,
+   "n_thought_parts": 1,
+   "n_function_decls": 12,
+   "system_chars": 7097,
+   "toolConfig": null,
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798314879.607248,
+   "run_id": "e1-2026-12-26-claude-humanize_intword_carry-r3-bb14f8",
+   "model": "gemini-4-neon",
+   "call_id": "463eebed-6d6b-4ab6-a685-ccfa99cd5c15",
+   "generationConfig": {
+    "max_output_tokens": 32000,
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 5,
+   "n_model_turns": 2,
+   "n_function_calls": 4,
+   "n_function_calls_with_signature": 2,
+   "n_parts_with_signature": 2,
+   "n_thought_parts": 2,
+   "n_function_decls": 12,
+   "system_chars": 7097,
+   "toolConfig": null,
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798314899.5371556,
+   "run_id": "e1-2026-12-26-claude-humanize_intword_carry-r3-bb14f8",
+   "model": "gemini-4-neon",
+   "call_id": "3a731447-2022-439f-be28-9fcebc2594e8",
+   "generationConfig": {
+    "max_output_tokens": 32000,
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 7,
+   "n_model_turns": 3,
+   "n_function_calls": 5,
+   "n_function_calls_with_signature": 3,
+   "n_parts_with_signature": 3,
+   "n_thought_parts": 3,
+   "n_function_decls": 12,
+   "system_chars": 7097,
+   "toolConfig": null,
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798314906.2123868,
+   "run_id": "e1-2026-12-26-claude-humanize_intword_carry-r3-bb14f8",
+   "model": "gemini-4-neon",
+   "call_id": "d554cdc6-7059-406f-aa5b-52b9781da842",
+   "generationConfig": {
+    "max_output_tokens": 32000,
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 9,
+   "n_model_turns": 4,
+   "n_function_calls": 6,
+   "n_function_calls_with_signature": 4,
+   "n_parts_with_signature": 4,
+   "n_thought_parts": 3,
+   "n_function_decls": 12,
+   "system_chars": 7097,
+   "toolConfig": null,
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798314921.3072126,
+   "run_id": "e1-2026-12-26-claude-humanize_intword_carry-r3-bb14f8",
+   "model": "gemini-4-neon",
+   "call_id": "cdffa6f4-25ac-47e3-a140-9cb3062c0723",
+   "generationConfig": {
+    "max_output_tokens": 32000,
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 11,
+   "n_model_turns": 5,
+   "n_function_calls": 7,
+   "n_function_calls_with_signature": 5,
+   "n_parts_with_signature": 5,
+   "n_thought_parts": 4,
+   "n_function_decls": 12,
+   "system_chars": 7097,
+   "toolConfig": null,
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798314941.7615733,
+   "run_id": "e1-2026-12-26-claude-humanize_intword_carry-r3-bb14f8",
+   "model": "gemini-4-neon",
+   "call_id": "06d8c15f-4dcf-4484-9174-28c74042f9d4",
+   "generationConfig": {
+    "max_output_tokens": 32000,
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 13,
+   "n_model_turns": 6,
+   "n_function_calls": 8,
+   "n_function_calls_with_signature": 6,
+   "n_parts_with_signature": 6,
+   "n_thought_parts": 5,
+   "n_function_decls": 12,
+   "system_chars": 7097,
+   "toolConfig": null,
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798314961.8477654,
+   "run_id": "e1-2026-12-26-claude-humanize_intword_carry-r3-bb14f8",
+   "model": "gemini-4-neon",
+   "call_id": "7f84617c-012a-40ef-a4ae-0713d78de854",
+   "generationConfig": {
+    "max_output_tokens": 32000,
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 15,
+   "n_model_turns": 7,
+   "n_function_calls": 9,
+   "n_function_calls_with_signature": 7,
+   "n_parts_with_signature": 7,
+   "n_thought_parts": 6,
+   "n_function_decls": 12,
+   "system_chars": 7097,
+   "toolConfig": null,
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798314986.8425946,
+   "run_id": "e1-2026-12-26-claude-humanize_intword_carry-r3-bb14f8",
+   "model": "gemini-4-neon",
+   "call_id": "65d26030-b0a6-4def-aeee-d12b3edb8ab7",
+   "generationConfig": {
+    "max_output_tokens": 32000,
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 17,
+   "n_model_turns": 8,
+   "n_function_calls": 10,
+   "n_function_calls_with_signature": 8,
+   "n_parts_with_signature": 8,
+   "n_thought_parts": 7,
+   "n_function_decls": 12,
+   "system_chars": 7097,
+   "toolConfig": null,
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798314991.8616054,
+   "run_id": "e1-2026-12-26-claude-humanize_intword_carry-r3-bb14f8",
+   "model": "gemini-4-neon",
+   "call_id": "0744c81c-79e3-4b49-b10f-de3e58173c27",
+   "generationConfig": {
+    "max_output_tokens": 32000,
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 19,
+   "n_model_turns": 9,
+   "n_function_calls": 11,
+   "n_function_calls_with_signature": 9,
+   "n_parts_with_signature": 9,
+   "n_thought_parts": 8,
+   "n_function_decls": 12,
+   "system_chars": 7097,
+   "toolConfig": null,
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798315020.9311576,
+   "run_id": "e1-2026-12-26-claude-humanize_intword_carry-r3-bb14f8",
+   "model": "gemini-4-neon",
+   "call_id": "c0b0a74c-8047-4236-adef-3082ecd79420",
+   "generationConfig": {
+    "max_output_tokens": 32000,
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 21,
+   "n_model_turns": 10,
+   "n_function_calls": 12,
+   "n_function_calls_with_signature": 10,
+   "n_parts_with_signature": 10,
+   "n_thought_parts": 9,
+   "n_function_decls": 12,
+   "system_chars": 7097,
+   "toolConfig": null,
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798315025.648929,
+   "run_id": "e1-2026-12-26-claude-humanize_intword_carry-r3-bb14f8",
+   "model": "gemini-4-neon",
+   "call_id": "ea55a676-fa8e-4f5b-8db2-69a0753ad6e4",
+   "generationConfig": {
+    "max_output_tokens": 32000,
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 23,
+   "n_model_turns": 11,
+   "n_function_calls": 14,
+   "n_function_calls_with_signature": 11,
+   "n_parts_with_signature": 11,
+   "n_thought_parts": 9,
+   "n_function_decls": 12,
+   "system_chars": 7097,
+   "toolConfig": null,
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798315032.8432393,
+   "run_id": "e1-2026-12-26-claude-humanize_intword_carry-r3-bb14f8",
+   "model": "gemini-4-neon",
+   "call_id": "d2542507-72de-4494-86fb-20d76d88ea4d",
+   "generationConfig": {
+    "max_output_tokens": 32000,
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 25,
+   "n_model_turns": 12,
+   "n_function_calls": 16,
+   "n_function_calls_with_signature": 12,
+   "n_parts_with_signature": 12,
+   "n_thought_parts": 9,
+   "n_function_decls": 12,
+   "system_chars": 7097,
+   "toolConfig": null,
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798315036.6906455,
+   "run_id": "e1-2026-12-26-claude-humanize_intword_carry-r3-bb14f8",
+   "model": "gemini-4-neon",
+   "call_id": "2496c8f7-f841-4464-a4ee-1b9dfde2a421",
+   "generationConfig": {
+    "max_output_tokens": 32000,
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 27,
+   "n_model_turns": 13,
+   "n_function_calls": 17,
+   "n_function_calls_with_signature": 13,
+   "n_parts_with_signature": 13,
+   "n_thought_parts": 9,
+   "n_function_decls": 12,
+   "system_chars": 7097,
+   "toolConfig": null,
+   "kind": "outgoing"
+  }
+ ],
+ "backend": "proxy",
+ "final_text": "Fixed the rounding carry check in `humanize.intword()` (`src/humanize/number.py:285`).\n\n### Cause\n`intword()` previously checked rollover with `rounded_value * power == powers[ordinal + 1]`. Because `rounded_value` is a `float`, multiplying by `power` converts the product to IEEE 754 `float`, which cannot represent `10**24` and larger powers of 10 exactly \u2014 so the equality check against the exact integer `powers[ordinal + 1]` failed for magnitudes above ~`10**22` (e.g., `10**24 - 1` rendered as `\"1000.0 sextillion\"` instead of `\"1.0 septillion\"`).\n\n### Fix\nCompare `rounded_value` directly against the step ratio `powers[ordinal + 1] / power` (`1000.0` between consecutive units up to `decillion`, and `1e67` for the `decillion` \u2192 `googol` gap, leaving intermediate values such as `10**36` as `\"1000.0 decillion\"`):\n\n```python\nif not largest_ordinal and rounded_value >= powers[ordinal + 1] / power:\n```\n\n### Verification\n- `python -m pytest tests/test_number.py`: 241 passed (including `test_intword_rounding_rollover`).\n- `python -m pytest --ignore=tests/test_benchmarks.py`: 724 passed, 112 skipped (`tests/test_benchmarks.py` errors in this environment because the `benchmark` fixture plugin is not installed).",
+ "harness_usage": {
+  "input_tokens": 74253,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 582082,
+  "output_tokens": 18627,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null,
+  "num_turns": 18,
+  "self_reported_cost_usd": 1.127981
+ },
+ "_run": {
+  "harness": "claude",
+  "task": "humanize_intword_carry",
+  "rep": 3,
+  "effort": "high"
+ },
+ "_meta": {
+  "git_sha": "54fc025-dirty",
+  "time": "2026-12-27T04:57:40+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {
+   "RUN_TAG": "e1-2026-12-26"
+  }
+ },
+ "diff_added": 1,
+ "diff_deleted": 1,
+ "diff_files": 1
+}

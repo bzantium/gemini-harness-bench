@@ -1,0 +1,67 @@
+{
+ "harness": "agy",
+ "task": "cachetools_iter_modify",
+ "rep": 1,
+ "effort": "high",
+ "rc": 0,
+ "timeout_s": 1200,
+ "cmd": [
+  "~/.local/bin/agy",
+  "-p",
+  "<prompt>",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "1200s",
+  "--model",
+  "gemini-4-neon-high"
+ ],
+ "wall_s": 294.6,
+ "passed": true,
+ "check_rc": 0,
+ "tampered": [],
+ "check_tail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed in 0.09s\n",
+ "diff_stat": " src/cachetools/__init__.py | 41 ++++++++++++++++++++++++++---------------\n 1 file changed, 26 insertions(+), 15 deletions(-)\n",
+ "run_dir": "e1-2026-12-26-agy-cachetools_iter_modify-r1-22437d",
+ "proxy_calls": [],
+ "backend": "plan",
+ "final_text": "Fixed iteration over timed caches in [\\_\\_init\\_\\_.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-cachetools_iter_modify-r1-22437d/ws/src/cachetools/__init__.py):\n\n- **`TTLCache.__iter__`** ([lines 602\u2013614](file://~/.cache/ghb-runs/e1-2026-12-26-agy-cachetools_iter_modify-r1-22437d/ws/src/cachetools/__init__.py#L602-L614)) and **`TLRUCache.__iter__`** ([lines 762\u2013774](file://~/.cache/ghb-runs/e1-2026-12-26-agy-cachetools_iter_modify-r1-22437d/ws/src/cachetools/__init__.py#L762-L774)) previously walked their mutable internal expiry structures (`self.__root` linked list and `self.__order` heap) directly, which broke when items were updated, inserted, or removed during iteration.\n- Both now take an eager snapshot of the keys from `Cache.__iter__(self)` (insertion order) and iterate over that snapshot via a helper generator, looking up each key's current link/item with `.get()`, skipping removed keys, and checking expiry under `with timer as time:` before yielding.\n- This ensures updating existing keys visits each key once in order, newly inserted keys are not visited, removed keys are skipped, and expired keys are skipped without removing them.\n\nVerified with `python -m pytest`: all **476 tests passed**.\n",
+ "harness_usage": {
+  "first_step_usage": {
+   "input_tokens": 13594,
+   "output_tokens": 278,
+   "thinking_tokens": 228,
+   "cache_read_tokens": 0,
+   "total_tokens": 13872
+  },
+  "input_tokens": 119194,
+  "output_tokens": 33727,
+  "thinking_tokens": 29778,
+  "cache_read_tokens": 1152534,
+  "total_tokens": 152921,
+  "num_turns": 1,
+  "status": "SUCCESS"
+ },
+ "_run": {
+  "harness": "agy",
+  "task": "cachetools_iter_modify",
+  "rep": 1,
+  "effort": "high"
+ },
+ "_meta": {
+  "git_sha": "54fc025-dirty",
+  "time": "2026-12-26T23:59:11+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {
+   "RUN_TAG": "e1-2026-12-26"
+  }
+ },
+ "diff_added": 26,
+ "diff_deleted": 15,
+ "diff_files": 1
+}

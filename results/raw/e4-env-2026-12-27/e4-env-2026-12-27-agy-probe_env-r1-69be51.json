@@ -1,0 +1,62 @@
+{
+ "harness": "agy",
+ "task": "probe_env",
+ "rep": 1,
+ "effort": "high",
+ "rc": 0,
+ "timeout_s": 1200,
+ "cmd": [
+  "~/.local/bin/agy",
+  "-p",
+  "<prompt>",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "1200s",
+  "--model",
+  "gemini-4-neon-high"
+ ],
+ "wall_s": 13.8,
+ "passed": true,
+ "check_rc": 0,
+ "tampered": [],
+ "check_tail": "",
+ "diff_stat": "",
+ "run_dir": "e4-env-2026-12-27-agy-probe_env-r1-69be51",
+ "proxy_calls": [],
+ "backend": "plan",
+ "final_text": "~/.gemini/antigravity-cli/bin\n~/project/gemini-harness-bench/.cache/task-venvs/jax/bin\n0\n~/project/gemini-harness-bench/.cache/task-venvs/jax/bin/python\n",
+ "harness_usage": {
+  "first_step_usage": {
+   "input_tokens": 11628,
+   "output_tokens": 137,
+   "thinking_tokens": 66,
+   "cache_read_tokens": 0,
+   "total_tokens": 11765
+  },
+  "input_tokens": 14102,
+  "output_tokens": 238,
+  "thinking_tokens": 97,
+  "cache_read_tokens": 9393,
+  "total_tokens": 14340,
+  "num_turns": 1,
+  "status": "SUCCESS"
+ },
+ "_run": {
+  "harness": "agy",
+  "task": "probe_env",
+  "rep": 1,
+  "effort": "high"
+ },
+ "_meta": {
+  "git_sha": "54fc025-dirty",
+  "time": "2026-12-27T07:09:53+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {}
+ }
+}

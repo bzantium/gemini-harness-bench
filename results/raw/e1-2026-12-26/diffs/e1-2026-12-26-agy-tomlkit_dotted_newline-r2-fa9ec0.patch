@@ -1,0 +1,84 @@
+diff --git a/tomlkit/container.py b/tomlkit/container.py
+index a6d6566..124e3f7 100644
+--- a/tomlkit/container.py
++++ b/tomlkit/container.py
+@@ -32,6 +32,22 @@ from tomlkit.items import Whitespace
+ from tomlkit.items import item as _item
+ 
+ 
++def _ensure_trailing_newline(item: Item) -> None:
++    """Ensure ``item`` (or the last item inside a super table) ends with a newline."""
++    while isinstance(item, Table) and item.is_super_table():
++        child = item.value._previous_item()
++        if child is None:
++            return
++        item = child
++
++    if not (
++        isinstance(item, Whitespace)
++        or ends_with_whitespace(item)
++        or "\n" in item.trivia.trail
++    ):
++        item.trivia.trail += "\n"
++
++
+ def _is_empty_aot(item: Item) -> bool:
+     """Whether ``item`` is an array of tables with no elements left."""
+     return isinstance(item, AoT) and not item.body
+@@ -435,6 +451,10 @@ class Container(_CustomDict):  # type: ignore[type-arg]
+                             if idx < len(self._body):
+                                 self._insert_at(idx, key, item)
+                             else:
++                                if key.is_dotted() and not self._parsed:
++                                    previous_item = self._previous_item()
++                                    if previous_item is not None:
++                                        _ensure_trailing_newline(previous_item)
+                                 self._raw_append(key, item)
+ 
+                             if validate:
+@@ -511,22 +531,9 @@ class Container(_CustomDict):  # type: ignore[type-arg]
+                     after_item.trivia.indent = "\n" + after_item.trivia.indent
+                 return self._insert_at(last_index, key, item)
+             else:
+-                previous_item = self._body[-1][1]
+-                if isinstance(previous_item, Table) and previous_item.is_super_table():
+-                    previous_child = previous_item.value._previous_item()
+-                    if (
+-                        previous_child is not None
+-                        and not isinstance(previous_child, Whitespace)
+-                        and "\n" in previous_item.trivia.trail
+-                        and "\n" not in previous_child.trivia.trail
+-                    ):
+-                        previous_child.trivia.trail += previous_item.trivia.trail
+-                if not (
+-                    isinstance(previous_item, Whitespace)
+-                    or ends_with_whitespace(previous_item)
+-                    or "\n" in previous_item.trivia.trail
+-                ):
+-                    previous_item.trivia.trail += "\n"
++                previous_item = self._previous_item()
++                if previous_item is not None:
++                    _ensure_trailing_newline(previous_item)
+ 
+         self._raw_append(key, item)
+         if validate and key is not None:
+@@ -645,15 +652,10 @@ class Container(_CustomDict):  # type: ignore[type-arg]
+ 
+         item = _item(item)
+ 
+-        if idx > 0:
+-            previous_item = self._body[idx - 1][1]
+-            if not (
+-                isinstance(previous_item, Whitespace)
+-                or ends_with_whitespace(previous_item)
+-                or isinstance(item, (AoT, Table))
+-                or "\n" in previous_item.trivia.trail
+-            ):
+-                previous_item.trivia.trail += "\n"
++        if idx > 0 and (not isinstance(item, (AoT, Table)) or key.is_dotted()):
++            previous_item = self._previous_item(idx)
++            if previous_item is not None:
++                _ensure_trailing_newline(previous_item)
+ 
+         # Increment indices after the current index
+         for k, v in self._map.items():

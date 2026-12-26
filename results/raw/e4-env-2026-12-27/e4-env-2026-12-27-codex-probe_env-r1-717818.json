@@ -1,0 +1,234 @@
+{
+ "harness": "codex",
+ "task": "probe_env",
+ "rep": 1,
+ "effort": "high",
+ "rc": 0,
+ "timeout_s": 1200,
+ "cmd": [
+  "~/.local/bin/codex",
+  "exec",
+  "--json",
+  "--skip-git-repo-check",
+  "--disable",
+  "shell_snapshot",
+  "--dangerously-bypass-approvals-and-sandbox",
+  "-C",
+  "~/.cache/ghb-runs/e4-env-2026-12-27-codex-probe_env-r1-717818/ws",
+  "<prompt>"
+ ],
+ "wall_s": 11.0,
+ "passed": true,
+ "check_rc": 0,
+ "tampered": [],
+ "check_tail": "",
+ "diff_stat": "",
+ "run_dir": "e4-env-2026-12-27-codex-probe_env-r1-717818",
+ "proxy_calls": [
+  {
+   "t": 1798322967.6752262,
+   "ok": true,
+   "latency_s": 7.037,
+   "run_id": "e4-env-2026-12-27-codex-probe_env-r1-717818",
+   "route": [
+    "v1",
+    "responses"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 8,
+   "tool_names": [
+    "exec_command",
+    "write_stdin",
+    "message_user",
+    "view_image",
+    "list_agent_models",
+    "multi_agent_v1",
+    "goals",
+    "web_search"
+   ],
+   "n_messages": 1,
+   "client_thinking": null,
+   "client_output_config": null,
+   "client_reasoning": {
+    "effort": "high",
+    "summary": "auto"
+   },
+   "client_max_tokens": null,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 2,
+   "usage": {
+    "completion_tokens": 243,
+    "prompt_tokens": 8185,
+    "total_tokens": 8428,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 193,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 50,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": null,
+     "image_tokens": null,
+     "text_tokens": 8185,
+     "video_tokens": null,
+     "initial_prompt_tokens": null
+    },
+    "cost": 0.0282
+   },
+   "cost_usd": 0.0282
+  },
+  {
+   "t": 1798322971.033899,
+   "ok": true,
+   "latency_s": 3.327,
+   "run_id": "e4-env-2026-12-27-codex-probe_env-r1-717818",
+   "route": [
+    "v1",
+    "responses"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 8,
+   "tool_names": [
+    "exec_command",
+    "write_stdin",
+    "message_user",
+    "view_image",
+    "list_agent_models",
+    "multi_agent_v1",
+    "goals",
+    "web_search"
+   ],
+   "n_messages": 1,
+   "client_thinking": null,
+   "client_output_config": null,
+   "client_reasoning": {
+    "effort": "high",
+    "summary": "auto"
+   },
+   "client_max_tokens": null,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 2,
+   "usage": {
+    "completion_tokens": 154,
+    "prompt_tokens": 8626,
+    "total_tokens": 8780,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 14,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 140,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 5845,
+     "image_tokens": null,
+     "text_tokens": 8626,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 5845,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.011529749999999998,
+    "cache_read_input_tokens": 5845
+   },
+   "cost_usd": 0.011529749999999998
+  },
+  {
+   "t": 1798322960.6450443,
+   "run_id": "e4-env-2026-12-27-codex-probe_env-r1-717818",
+   "model": "gemini-4-neon",
+   "call_id": "f0a9504b-189a-4a73-bfc6-f30615eb7654",
+   "generationConfig": {
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 1,
+   "n_model_turns": 0,
+   "n_function_calls": 0,
+   "n_function_calls_with_signature": 0,
+   "n_parts_with_signature": 0,
+   "n_thought_parts": 0,
+   "n_function_decls": 13,
+   "system_chars": 18526,
+   "toolConfig": {
+    "functionCallingConfig": {
+     "mode": "AUTO"
+    },
+    "includeServerSideToolInvocations": true
+   },
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798322967.7138245,
+   "run_id": "e4-env-2026-12-27-codex-probe_env-r1-717818",
+   "model": "gemini-4-neon",
+   "call_id": "a91519f6-e5f8-430b-b3d4-d55a8af9e19d",
+   "generationConfig": {
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 3,
+   "n_model_turns": 1,
+   "n_function_calls": 1,
+   "n_function_calls_with_signature": 1,
+   "n_parts_with_signature": 1,
+   "n_thought_parts": 1,
+   "n_function_decls": 13,
+   "system_chars": 18526,
+   "toolConfig": {
+    "functionCallingConfig": {
+     "mode": "AUTO"
+    },
+    "includeServerSideToolInvocations": true
+   },
+   "kind": "outgoing"
+  }
+ ],
+ "backend": "proxy",
+ "final_text": "~/.codex/packages/standalone/releases/0.180.0-x86_64-unknown-linux-musl/codex-path\n~/.cache/ghb-runs/e4-env-2026-12-27-codex-probe_env-r1-717818/codex-home/tmp/arg0-linux/codex-arg04HgD4n\n0\n~/project/gemini-harness-bench/.cache/task-venvs/jax/bin/python",
+ "harness_usage": {
+  "input_tokens": 16811,
+  "cached_input_tokens": 5845,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 397,
+  "reasoning_output_tokens": 207
+ },
+ "_run": {
+  "harness": "codex",
+  "task": "probe_env",
+  "rep": 1,
+  "effort": "high"
+ },
+ "_meta": {
+  "git_sha": "54fc025-dirty",
+  "time": "2026-12-27T07:09:34+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {}
+ }
+}

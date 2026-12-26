@@ -1,0 +1,241 @@
+{
+ "harness": "codex",
+ "task": "qa_cachetools_defaults",
+ "rep": 3,
+ "effort": "high",
+ "rc": 0,
+ "timeout_s": 1200,
+ "cmd": [
+  "~/.local/bin/codex",
+  "exec",
+  "--json",
+  "--skip-git-repo-check",
+  "--disable",
+  "shell_snapshot",
+  "--dangerously-bypass-approvals-and-sandbox",
+  "-C",
+  "~/.cache/ghb-runs/e1-2026-12-26-codex-qa_cachetools_defaults-r3-a8e0a0/ws",
+  "<prompt>"
+ ],
+ "wall_s": 8.0,
+ "passed": true,
+ "check_rc": 0,
+ "tampered": [],
+ "missing_patterns": [],
+ "changed_files": "",
+ "check_tail": "",
+ "diff_stat": "",
+ "run_dir": "e1-2026-12-26-codex-qa_cachetools_defaults-r3-a8e0a0",
+ "proxy_calls": [
+  {
+   "t": 1798322365.9458225,
+   "ok": true,
+   "latency_s": 3.537,
+   "run_id": "e1-2026-12-26-codex-qa_cachetools_defaults-r3-a8e0a0",
+   "route": [
+    "v1",
+    "responses"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 8,
+   "tool_names": [
+    "exec_command",
+    "write_stdin",
+    "message_user",
+    "view_image",
+    "list_agent_models",
+    "multi_agent_v1",
+    "goals",
+    "web_search"
+   ],
+   "n_messages": 1,
+   "client_thinking": null,
+   "client_output_config": null,
+   "client_reasoning": {
+    "effort": "high",
+    "summary": "auto"
+   },
+   "client_max_tokens": null,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 2,
+   "usage": {
+    "completion_tokens": 166,
+    "prompt_tokens": 10052,
+    "total_tokens": 10218,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 105,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 61,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": null,
+     "image_tokens": null,
+     "text_tokens": 10052,
+     "video_tokens": null,
+     "initial_prompt_tokens": null
+    },
+    "cost": 0.032646
+   },
+   "cost_usd": 0.032646
+  },
+  {
+   "t": 1798322369.7427123,
+   "ok": true,
+   "latency_s": 3.742,
+   "run_id": "e1-2026-12-26-codex-qa_cachetools_defaults-r3-a8e0a0",
+   "route": [
+    "v1",
+    "responses"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 8,
+   "tool_names": [
+    "exec_command",
+    "write_stdin",
+    "message_user",
+    "view_image",
+    "list_agent_models",
+    "multi_agent_v1",
+    "goals",
+    "web_search"
+   ],
+   "n_messages": 1,
+   "client_thinking": null,
+   "client_output_config": null,
+   "client_reasoning": {
+    "effort": "high",
+    "summary": "auto"
+   },
+   "client_max_tokens": null,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 2,
+   "usage": {
+    "completion_tokens": 212,
+    "prompt_tokens": 13249,
+    "total_tokens": 13461,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 120,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 92,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 10053,
+     "image_tokens": null,
+     "text_tokens": 13249,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 10053,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.014275949999999999,
+    "cache_read_input_tokens": 10053
+   },
+   "cost_usd": 0.014275949999999999
+  },
+  {
+   "t": 1798322362.4151883,
+   "run_id": "e1-2026-12-26-codex-qa_cachetools_defaults-r3-a8e0a0",
+   "model": "gemini-4-neon",
+   "call_id": "892e1682-ca8e-4289-81f2-22b7bd5700f2",
+   "generationConfig": {
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 1,
+   "n_model_turns": 0,
+   "n_function_calls": 0,
+   "n_function_calls_with_signature": 0,
+   "n_parts_with_signature": 0,
+   "n_thought_parts": 0,
+   "n_function_decls": 13,
+   "system_chars": 18535,
+   "toolConfig": {
+    "functionCallingConfig": {
+     "mode": "AUTO"
+    },
+    "includeServerSideToolInvocations": true
+   },
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798322366.0100234,
+   "run_id": "e1-2026-12-26-codex-qa_cachetools_defaults-r3-a8e0a0",
+   "model": "gemini-4-neon",
+   "call_id": "846a87c6-5528-4a8b-9e8c-34b076b08a05",
+   "generationConfig": {
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 3,
+   "n_model_turns": 1,
+   "n_function_calls": 1,
+   "n_function_calls_with_signature": 1,
+   "n_parts_with_signature": 1,
+   "n_thought_parts": 0,
+   "n_function_decls": 13,
+   "system_chars": 18535,
+   "toolConfig": {
+    "functionCallingConfig": {
+     "mode": "AUTO"
+    },
+    "includeServerSideToolInvocations": true
+   },
+   "kind": "outgoing"
+  }
+ ],
+ "backend": "proxy",
+ "final_text": "In `src/cachetools/func.py:95`, `cachetools.func.ttl_cache` uses the following defaults:\n\n- `maxsize`: `128` (also used when applied directly as `@ttl_cache` without parentheses in `src/cachetools/func.py:103`)\n- `ttl`: `600` (seconds)\n- `timer`: `time.monotonic`",
+ "harness_usage": {
+  "input_tokens": 23301,
+  "cached_input_tokens": 10053,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 378,
+  "reasoning_output_tokens": 225
+ },
+ "_run": {
+  "harness": "codex",
+  "task": "qa_cachetools_defaults",
+  "rep": 3,
+  "effort": "high"
+ },
+ "_meta": {
+  "git_sha": "54fc025-dirty",
+  "time": "2026-12-27T06:59:33+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {
+   "RUN_TAG": "e1-2026-12-26"
+  }
+ },
+ "diff_added": 0,
+ "diff_deleted": 0,
+ "diff_files": 0
+}

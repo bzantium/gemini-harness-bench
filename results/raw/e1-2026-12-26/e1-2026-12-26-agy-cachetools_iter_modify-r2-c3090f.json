@@ -1,0 +1,67 @@
+{
+ "harness": "agy",
+ "task": "cachetools_iter_modify",
+ "rep": 2,
+ "effort": "high",
+ "rc": 0,
+ "timeout_s": 1200,
+ "cmd": [
+  "~/.local/bin/agy",
+  "-p",
+  "<prompt>",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "1200s",
+  "--model",
+  "gemini-4-neon-high"
+ ],
+ "wall_s": 385.1,
+ "passed": true,
+ "check_rc": 0,
+ "tampered": [],
+ "check_tail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed in 0.09s\n",
+ "diff_stat": " src/cachetools/__init__.py | 35 ++++++++++++++++++++---------------\n 1 file changed, 20 insertions(+), 15 deletions(-)\n",
+ "run_dir": "e1-2026-12-26-agy-cachetools_iter_modify-r2-c3090f",
+ "proxy_calls": [],
+ "backend": "plan",
+ "final_text": "Fixed `TTLCache.__iter__` and `TLRUCache.__iter__` in [__init__.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-cachetools_iter_modify-r2-c3090f/ws/src/cachetools/__init__.py):\n\n- **Root cause**:\n  - `TTLCache.__iter__` walked the live expiration-ordered doubly-linked list (`self.__root`), where updating a key moved its link to the tail (`curr.next is root`), ending iteration early, inserting appended new links to the tail (causing unbounded iteration), and `clear()` left stale link chains intact.\n  - `TLRUCache.__iter__` iterated directly over the live min-heap list (`self.__order`), which is mutated in place by `heappush`/`heappop`, causing keys to be skipped, visited repeatedly, or iterated indefinitely on inserts.\n- **Fix**:\n  - Updated [TTLCache.__iter__](file://~/.cache/ghb-runs/e1-2026-12-26-agy-cachetools_iter_modify-r2-c3090f/ws/src/cachetools/__init__.py#L602-L611) and [TLRUCache.__iter__](file://~/.cache/ghb-runs/e1-2026-12-26-agy-cachetools_iter_modify-r2-c3090f/ws/src/cachetools/__init__.py#L759-L768) to iterate over a snapshot of keys from `Cache.__iter__(self)` (preserving dict insertion order) and look up each key's current link/item before freezing `self.timer` and checking expiration. Updating existing keys visits every key once in order, newly inserted keys are not visited, and removed/evicted/expired keys are skipped.\n- **Verification**:\n  - Ran `python -m pytest`: all 476 tests passed.\n",
+ "harness_usage": {
+  "first_step_usage": {
+   "input_tokens": 13593,
+   "output_tokens": 300,
+   "thinking_tokens": 252,
+   "cache_read_tokens": 0,
+   "total_tokens": 13893
+  },
+  "input_tokens": 204063,
+  "output_tokens": 44608,
+  "thinking_tokens": 36878,
+  "cache_read_tokens": 1204739,
+  "total_tokens": 248671,
+  "num_turns": 1,
+  "status": "SUCCESS"
+ },
+ "_run": {
+  "harness": "agy",
+  "task": "cachetools_iter_modify",
+  "rep": 2,
+  "effort": "high"
+ },
+ "_meta": {
+  "git_sha": "54fc025-dirty",
+  "time": "2026-12-27T02:51:42+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {
+   "RUN_TAG": "e1-2026-12-26"
+  }
+ },
+ "diff_added": 20,
+ "diff_deleted": 15,
+ "diff_files": 1
+}

@@ -1,0 +1,257 @@
+{
+ "harness": "claude",
+ "task": "qa_cachetools_defaults",
+ "rep": 1,
+ "effort": "high",
+ "rc": 0,
+ "timeout_s": 1200,
+ "cmd": [
+  "~/.local/bin/claude",
+  "-p",
+  "<prompt>",
+  "--output-format",
+  "stream-json",
+  "--verbose",
+  "--permission-mode",
+  "bypassPermissions",
+  "--model",
+  "gemini-4-neon"
+ ],
+ "wall_s": 9.0,
+ "passed": true,
+ "check_rc": 0,
+ "tampered": [],
+ "missing_patterns": [],
+ "changed_files": "",
+ "check_tail": "",
+ "diff_stat": "",
+ "run_dir": "smoke-claude-qa_cachetools_defaults-r1-233ba2",
+ "proxy_calls": [
+  {
+   "t": 1798292025.7765121,
+   "ok": true,
+   "latency_s": 3.985,
+   "run_id": "smoke-claude-qa_cachetools_defaults-r1-233ba2",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7300,
+   "usage": {
+    "completion_tokens": 201,
+    "prompt_tokens": 13445,
+    "total_tokens": 13646,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 140,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 61,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": null,
+     "image_tokens": null,
+     "text_tokens": 13445,
+     "video_tokens": null,
+     "initial_prompt_tokens": null
+    },
+    "cost": 0.04335
+   },
+   "cost_usd": 0.04335
+  },
+  {
+   "t": 1798292030.5980604,
+   "ok": true,
+   "latency_s": 4.805,
+   "run_id": "smoke-claude-qa_cachetools_defaults-r1-233ba2",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7300,
+   "usage": {
+    "completion_tokens": 220,
+    "prompt_tokens": 15010,
+    "total_tokens": 15230,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 120,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 100,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 11388,
+     "image_tokens": null,
+     "text_tokens": 15010,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 11388,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.0158742,
+    "cache_read_input_tokens": 11388
+   },
+   "cost_usd": 0.0158742
+  },
+  {
+   "t": 1798292021.9836023,
+   "run_id": "smoke-claude-qa_cachetools_defaults-r1-233ba2",
+   "model": "gemini-4-neon",
+   "call_id": "2965b6bf-1191-45ce-a151-afab77866104",
+   "generationConfig": {
+    "max_output_tokens": 32000,
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 1,
+   "n_model_turns": 0,
+   "n_function_calls": 0,
+   "n_function_calls_with_signature": 0,
+   "n_parts_with_signature": 0,
+   "n_thought_parts": 0,
+   "n_function_decls": 12,
+   "system_chars": 7081,
+   "toolConfig": null,
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798292025.8002286,
+   "run_id": "smoke-claude-qa_cachetools_defaults-r1-233ba2",
+   "model": "gemini-4-neon",
+   "call_id": "b091f0c4-c1e7-45da-99d5-798869e9c87d",
+   "generationConfig": {
+    "max_output_tokens": 32000,
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 3,
+   "n_model_turns": 1,
+   "n_function_calls": 1,
+   "n_function_calls_with_signature": 1,
+   "n_parts_with_signature": 1,
+   "n_thought_parts": 1,
+   "n_function_decls": 12,
+   "system_chars": 7081,
+   "toolConfig": null,
+   "kind": "outgoing"
+  }
+ ],
+ "backend": "proxy",
+ "final_text": "In `src/cachetools/func.py:95`, `cachetools.func.ttl_cache` is defined as:\n\n```python\ndef ttl_cache(maxsize=128, ttl=600, timer=time.monotonic, typed=False):\n```\n\n- **Default `maxsize`:** `128`\n- **Default `ttl`:** `600`\n- **Default timer function:** `time.monotonic`",
+ "harness_usage": {
+  "input_tokens": 17067,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 11388,
+  "output_tokens": 421,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null,
+  "num_turns": 2,
+  "self_reported_cost_usd": 0.101554
+ },
+ "_run": {
+  "harness": "claude",
+  "task": "qa_cachetools_defaults",
+  "rep": 1,
+  "effort": "high"
+ },
+ "_meta": {
+  "git_sha": "54fc025",
+  "time": "2026-12-26T22:33:53+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {}
+ }
+}

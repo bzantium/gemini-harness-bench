@@ -1,0 +1,1399 @@
+{
+ "harness": "claude",
+ "task": "mi_numeric_range",
+ "rep": 2,
+ "effort": "high",
+ "rc": 0,
+ "timeout_s": 1200,
+ "cmd": [
+  "~/.local/bin/claude",
+  "-p",
+  "<prompt>",
+  "--output-format",
+  "stream-json",
+  "--verbose",
+  "--permission-mode",
+  "bypassPermissions",
+  "--model",
+  "gemini-4-neon"
+ ],
+ "wall_s": 303.0,
+ "passed": true,
+ "check_rc": 0,
+ "tampered": [],
+ "check_tail": "........................................... [  6%]\n........................ [ 10%]\n........................................................... [ 20%]\n............................................................................................................. [ 37%]\n............................................................................................................ [ 54%]\n.................................................................................................................................. [ 75%]\n............................ [ 80%]\n.................................................... [ 88%]\n......................................................................... [100%]\n626 passed, 11327 subtests passed in 20.81s\n",
+ "diff_stat": " more_itertools/more.py | 6 +++---\n 1 file changed, 3 insertions(+), 3 deletions(-)\n",
+ "run_dir": "e1-2026-12-26-claude-mi_numeric_range-r2-f5807a",
+ "proxy_calls": [
+  {
+   "t": 1798303630.2279146,
+   "ok": true,
+   "latency_s": 4.81,
+   "run_id": "e1-2026-12-26-claude-mi_numeric_range-r2-f5807a",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7304,
+   "usage": {
+    "completion_tokens": 322,
+    "prompt_tokens": 11629,
+    "total_tokens": 11951,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 220,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 102,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": null,
+     "image_tokens": null,
+     "text_tokens": 11629,
+     "video_tokens": null,
+     "initial_prompt_tokens": null
+    },
+    "cost": 0.039717
+   },
+   "cost_usd": 0.039717
+  },
+  {
+   "t": 1798303634.7599936,
+   "ok": true,
+   "latency_s": 4.509,
+   "run_id": "e1-2026-12-26-claude-mi_numeric_range-r2-f5807a",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7304,
+   "usage": {
+    "completion_tokens": 223,
+    "prompt_tokens": 12341,
+    "total_tokens": 12564,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 54,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 169,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 9572,
+     "image_tokens": null,
+     "text_tokens": 12341,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 9572,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.0130878,
+    "cache_read_input_tokens": 9572
+   },
+   "cost_usd": 0.0130878
+  },
+  {
+   "t": 1798303638.3047986,
+   "ok": true,
+   "latency_s": 3.528,
+   "run_id": "e1-2026-12-26-claude-mi_numeric_range-r2-f5807a",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7304,
+   "usage": {
+    "completion_tokens": 188,
+    "prompt_tokens": 22461,
+    "total_tokens": 22649,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 103,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 85,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 12339,
+     "image_tokens": null,
+     "text_tokens": 22461,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 12339,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.03503685,
+    "cache_read_input_tokens": 12339
+   },
+   "cost_usd": 0.03503685
+  },
+  {
+   "t": 1798303641.2549636,
+   "ok": true,
+   "latency_s": 2.935,
+   "run_id": "e1-2026-12-26-claude-mi_numeric_range-r2-f5807a",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7304,
+   "usage": {
+    "completion_tokens": 65,
+    "prompt_tokens": 26621,
+    "total_tokens": 26686,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 20,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 45,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 22459,
+     "image_tokens": null,
+     "text_tokens": 26621,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 22459,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.01682985,
+    "cache_read_input_tokens": 22459
+   },
+   "cost_usd": 0.01682985
+  },
+  {
+   "t": 1798303654.6208317,
+   "ok": true,
+   "latency_s": 9.235,
+   "run_id": "e1-2026-12-26-claude-mi_numeric_range-r2-f5807a",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7304,
+   "usage": {
+    "completion_tokens": 1173,
+    "prompt_tokens": 30876,
+    "total_tokens": 32049,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 906,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 267,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 26619,
+     "image_tokens": null,
+     "text_tokens": 30876,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 26619,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.034358849999999996,
+    "cache_read_input_tokens": 26619
+   },
+   "cost_usd": 0.034358849999999996
+  },
+  {
+   "t": 1798303663.6744936,
+   "ok": true,
+   "latency_s": 9.012,
+   "run_id": "e1-2026-12-26-claude-mi_numeric_range-r2-f5807a",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7304,
+   "usage": {
+    "completion_tokens": 1026,
+    "prompt_tokens": 32712,
+    "total_tokens": 33738,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 972,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 54,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 28827,
+     "image_tokens": null,
+     "text_tokens": 32712,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 28827,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.03136905,
+    "cache_read_input_tokens": 28827
+   },
+   "cost_usd": 0.03136905
+  },
+  {
+   "t": 1798303684.0496306,
+   "ok": true,
+   "latency_s": 20.354,
+   "run_id": "e1-2026-12-26-claude-mi_numeric_range-r2-f5807a",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7304,
+   "usage": {
+    "completion_tokens": 2304,
+    "prompt_tokens": 34398,
+    "total_tokens": 36702,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1807,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 497,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 30663,
+     "image_tokens": null,
+     "text_tokens": 34398,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 30663,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.05036445,
+    "cache_read_input_tokens": 30663
+   },
+   "cost_usd": 0.05036445
+  },
+  {
+   "t": 1798303697.7533677,
+   "ok": true,
+   "latency_s": 13.66,
+   "run_id": "e1-2026-12-26-claude-mi_numeric_range-r2-f5807a",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7304,
+   "usage": {
+    "completion_tokens": 217,
+    "prompt_tokens": 36724,
+    "total_tokens": 36941,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 83,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 134,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 34396,
+     "image_tokens": null,
+     "text_tokens": 36724,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 34396,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.0153984,
+    "cache_read_input_tokens": 34396
+   },
+   "cost_usd": 0.0153984
+  },
+  {
+   "t": 1798303834.3317196,
+   "ok": true,
+   "latency_s": 4.801,
+   "run_id": "e1-2026-12-26-claude-mi_numeric_range-r2-f5807a",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 12,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7304,
+   "usage": {
+    "completion_tokens": 167,
+    "prompt_tokens": 37193,
+    "total_tokens": 37360,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 146,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 21,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 34675,
+     "image_tokens": null,
+     "text_tokens": 37193,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 34675,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.01526025,
+    "cache_read_input_tokens": 34675
+   },
+   "cost_usd": 0.01526025
+  },
+  {
+   "t": 1798303838.029924,
+   "ok": true,
+   "latency_s": 3.684,
+   "run_id": "e1-2026-12-26-claude-mi_numeric_range-r2-f5807a",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 13,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "TaskStop",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7304,
+   "usage": {
+    "completion_tokens": 47,
+    "prompt_tokens": 37556,
+    "total_tokens": 37603,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 22,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 25,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": null,
+     "image_tokens": null,
+     "text_tokens": 37556,
+     "video_tokens": null,
+     "initial_prompt_tokens": null
+    },
+    "cost": 0.113373
+   },
+   "cost_usd": 0.113373
+  },
+  {
+   "t": 1798303848.9896278,
+   "ok": true,
+   "latency_s": 10.947,
+   "run_id": "e1-2026-12-26-claude-mi_numeric_range-r2-f5807a",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 13,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "TaskStop",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7304,
+   "usage": {
+    "completion_tokens": 1684,
+    "prompt_tokens": 37865,
+    "total_tokens": 39549,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 1251,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 433,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 35507,
+     "image_tokens": null,
+     "text_tokens": 37865,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 35507,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.03766005,
+    "cache_read_input_tokens": 35507
+   },
+   "cost_usd": 0.03766005
+  },
+  {
+   "t": 1798303852.0932088,
+   "ok": true,
+   "latency_s": 3.029,
+   "run_id": "e1-2026-12-26-claude-mi_numeric_range-r2-f5807a",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 13,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "TaskStop",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7304,
+   "usage": {
+    "completion_tokens": 49,
+    "prompt_tokens": 39923,
+    "total_tokens": 39972,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 17,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 32,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 37863,
+     "image_tokens": null,
+     "text_tokens": 39923,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 37863,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.01259445,
+    "cache_read_input_tokens": 37863
+   },
+   "cost_usd": 0.01259445
+  },
+  {
+   "t": 1798303891.4661868,
+   "ok": true,
+   "latency_s": 9.624,
+   "run_id": "e1-2026-12-26-claude-mi_numeric_range-r2-f5807a",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 13,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "TaskStop",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7304,
+   "usage": {
+    "completion_tokens": 762,
+    "prompt_tokens": 40249,
+    "total_tokens": 41011,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 72,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 690,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 37874,
+     "image_tokens": null,
+     "text_tokens": 40249,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 37874,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.0242361,
+    "cache_read_input_tokens": 37874
+   },
+   "cost_usd": 0.0242361
+  },
+  {
+   "t": 1798303928.2314205,
+   "ok": true,
+   "latency_s": 36.718,
+   "run_id": "e1-2026-12-26-claude-mi_numeric_range-r2-f5807a",
+   "route": [
+    "v1",
+    "messages"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 13,
+   "tool_names": [
+    "Agent",
+    "Bash",
+    "Edit",
+    "ListAgents",
+    "Read",
+    "ReportFindings",
+    "ScheduleWakeup",
+    "Skill",
+    "TaskStop",
+    "ToolSearch",
+    "Workflow",
+    "DeferredToolPlaceholder",
+    "Write"
+   ],
+   "n_messages": 1,
+   "client_thinking": {
+    "type": "adaptive",
+    "display": "updates"
+   },
+   "client_output_config": {
+    "effort": "high"
+   },
+   "client_reasoning": null,
+   "client_max_tokens": 32000,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 7304,
+   "usage": {
+    "completion_tokens": 317,
+    "prompt_tokens": 41460,
+    "total_tokens": 41777,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 30,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 287,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 38200,
+     "image_tokens": null,
+     "text_tokens": 41460,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 38200,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.020265,
+    "cache_read_input_tokens": 38200
+   },
+   "cost_usd": 0.020265
+  },
+  {
+   "t": 1798303625.4240882,
+   "run_id": "e1-2026-12-26-claude-mi_numeric_range-r2-f5807a",
+   "model": "gemini-4-neon",
+   "call_id": "44ef3114-7319-4777-b2ea-683ae4ee57b4",
+   "generationConfig": {
+    "max_output_tokens": 32000,
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 1,
+   "n_model_turns": 0,
+   "n_function_calls": 0,
+   "n_function_calls_with_signature": 0,
+   "n_parts_with_signature": 0,
+   "n_thought_parts": 0,
+   "n_function_decls": 12,
+   "system_chars": 7085,
+   "toolConfig": null,
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798303630.2588124,
+   "run_id": "e1-2026-12-26-claude-mi_numeric_range-r2-f5807a",
+   "model": "gemini-4-neon",
+   "call_id": "9284ca9e-3d06-4061-8f2a-1127439bfc96",
+   "generationConfig": {
+    "max_output_tokens": 32000,
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 3,
+   "n_model_turns": 1,
+   "n_function_calls": 2,
+   "n_function_calls_with_signature": 1,
+   "n_parts_with_signature": 1,
+   "n_thought_parts": 1,
+   "n_function_decls": 12,
+   "system_chars": 7085,
+   "toolConfig": null,
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798303634.7824519,
+   "run_id": "e1-2026-12-26-claude-mi_numeric_range-r2-f5807a",
+   "model": "gemini-4-neon",
+   "call_id": "60cf7d32-3371-4f7d-8b18-bc3e7fca921e",
+   "generationConfig": {
+    "max_output_tokens": 32000,
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 5,
+   "n_model_turns": 2,
+   "n_function_calls": 4,
+   "n_function_calls_with_signature": 2,
+   "n_parts_with_signature": 2,
+   "n_thought_parts": 1,
+   "n_function_decls": 12,
+   "system_chars": 7085,
+   "toolConfig": null,
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798303638.328657,
+   "run_id": "e1-2026-12-26-claude-mi_numeric_range-r2-f5807a",
+   "model": "gemini-4-neon",
+   "call_id": "ec90c35c-ecb6-42a1-8ce9-c119863e9d2f",
+   "generationConfig": {
+    "max_output_tokens": 32000,
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 7,
+   "n_model_turns": 3,
+   "n_function_calls": 5,
+   "n_function_calls_with_signature": 3,
+   "n_parts_with_signature": 3,
+   "n_thought_parts": 2,
+   "n_function_decls": 12,
+   "system_chars": 7085,
+   "toolConfig": null,
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798303645.391611,
+   "run_id": "e1-2026-12-26-claude-mi_numeric_range-r2-f5807a",
+   "model": "gemini-4-neon",
+   "call_id": "e3ea6279-92a3-4ccc-a328-ea63bffccaf3",
+   "generationConfig": {
+    "max_output_tokens": 32000,
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 9,
+   "n_model_turns": 4,
+   "n_function_calls": 6,
+   "n_function_calls_with_signature": 4,
+   "n_parts_with_signature": 4,
+   "n_thought_parts": 2,
+   "n_function_decls": 12,
+   "system_chars": 7085,
+   "toolConfig": null,
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798303654.6711876,
+   "run_id": "e1-2026-12-26-claude-mi_numeric_range-r2-f5807a",
+   "model": "gemini-4-neon",
+   "call_id": "377659b3-6676-4c50-b129-2886eeda04f4",
+   "generationConfig": {
+    "max_output_tokens": 32000,
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 11,
+   "n_model_turns": 5,
+   "n_function_calls": 7,
+   "n_function_calls_with_signature": 5,
+   "n_parts_with_signature": 5,
+   "n_thought_parts": 3,
+   "n_function_decls": 12,
+   "system_chars": 7085,
+   "toolConfig": null,
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798303663.7030025,
+   "run_id": "e1-2026-12-26-claude-mi_numeric_range-r2-f5807a",
+   "model": "gemini-4-neon",
+   "call_id": "716b2e84-79ce-4e65-b263-45ff4b20764c",
+   "generationConfig": {
+    "max_output_tokens": 32000,
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 13,
+   "n_model_turns": 6,
+   "n_function_calls": 8,
+   "n_function_calls_with_signature": 6,
+   "n_parts_with_signature": 6,
+   "n_thought_parts": 4,
+   "n_function_decls": 12,
+   "system_chars": 7085,
+   "toolConfig": null,
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798303684.1018038,
+   "run_id": "e1-2026-12-26-claude-mi_numeric_range-r2-f5807a",
+   "model": "gemini-4-neon",
+   "call_id": "7e45aaed-a338-43ce-ac10-8b1da036e44a",
+   "generationConfig": {
+    "max_output_tokens": 32000,
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 15,
+   "n_model_turns": 7,
+   "n_function_calls": 9,
+   "n_function_calls_with_signature": 7,
+   "n_parts_with_signature": 7,
+   "n_thought_parts": 5,
+   "n_function_decls": 12,
+   "system_chars": 7085,
+   "toolConfig": null,
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798303829.5377746,
+   "run_id": "e1-2026-12-26-claude-mi_numeric_range-r2-f5807a",
+   "model": "gemini-4-neon",
+   "call_id": "bc1f533f-f06c-455d-b508-99da8a726acd",
+   "generationConfig": {
+    "max_output_tokens": 32000,
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 17,
+   "n_model_turns": 8,
+   "n_function_calls": 10,
+   "n_function_calls_with_signature": 8,
+   "n_parts_with_signature": 8,
+   "n_thought_parts": 5,
+   "n_function_decls": 12,
+   "system_chars": 7085,
+   "toolConfig": null,
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798303834.3564544,
+   "run_id": "e1-2026-12-26-claude-mi_numeric_range-r2-f5807a",
+   "model": "gemini-4-neon",
+   "call_id": "9e1687a4-52ef-48e9-9d25-67326a394b3c",
+   "generationConfig": {
+    "max_output_tokens": 32000,
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 19,
+   "n_model_turns": 9,
+   "n_function_calls": 11,
+   "n_function_calls_with_signature": 9,
+   "n_parts_with_signature": 9,
+   "n_thought_parts": 5,
+   "n_function_decls": 13,
+   "system_chars": 7085,
+   "toolConfig": null,
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798303838.050141,
+   "run_id": "e1-2026-12-26-claude-mi_numeric_range-r2-f5807a",
+   "model": "gemini-4-neon",
+   "call_id": "9c6e6995-a467-4671-8baf-e45d4ab29e79",
+   "generationConfig": {
+    "max_output_tokens": 32000,
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 21,
+   "n_model_turns": 10,
+   "n_function_calls": 12,
+   "n_function_calls_with_signature": 10,
+   "n_parts_with_signature": 10,
+   "n_thought_parts": 5,
+   "n_function_decls": 13,
+   "system_chars": 7085,
+   "toolConfig": null,
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798303849.071811,
+   "run_id": "e1-2026-12-26-claude-mi_numeric_range-r2-f5807a",
+   "model": "gemini-4-neon",
+   "call_id": "351c72bf-87e0-473a-8ffa-4b55e36e9ac7",
+   "generationConfig": {
+    "max_output_tokens": 32000,
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 23,
+   "n_model_turns": 11,
+   "n_function_calls": 14,
+   "n_function_calls_with_signature": 11,
+   "n_parts_with_signature": 11,
+   "n_thought_parts": 6,
+   "n_function_decls": 13,
+   "system_chars": 7085,
+   "toolConfig": null,
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798303881.8508463,
+   "run_id": "e1-2026-12-26-claude-mi_numeric_range-r2-f5807a",
+   "model": "gemini-4-neon",
+   "call_id": "9790dc97-5672-47f7-ba33-51283e7ebda3",
+   "generationConfig": {
+    "max_output_tokens": 32000,
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 25,
+   "n_model_turns": 12,
+   "n_function_calls": 15,
+   "n_function_calls_with_signature": 12,
+   "n_parts_with_signature": 12,
+   "n_thought_parts": 6,
+   "n_function_decls": 13,
+   "system_chars": 7085,
+   "toolConfig": null,
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798303891.5213747,
+   "run_id": "e1-2026-12-26-claude-mi_numeric_range-r2-f5807a",
+   "model": "gemini-4-neon",
+   "call_id": "26a908da-6203-40f8-9a90-3a5d41006f19",
+   "generationConfig": {
+    "max_output_tokens": 32000,
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 27,
+   "n_model_turns": 13,
+   "n_function_calls": 17,
+   "n_function_calls_with_signature": 13,
+   "n_parts_with_signature": 13,
+   "n_thought_parts": 6,
+   "n_function_decls": 13,
+   "system_chars": 7085,
+   "toolConfig": null,
+   "kind": "outgoing"
+  }
+ ],
+ "backend": "proxy",
+ "final_text": "Fixed equality and hashing for `more_itertools.numeric_range` when the range length exceeds `sys.maxsize`.\n\n### Cause\n`numeric_range.__eq__` and `numeric_range.__hash__` called built-in `len(self)` / `len(other)`, which converts the return value of `__len__` to a C `Py_ssize_t` and raises `OverflowError` whenever the range has more than `sys.maxsize` items, even though `self._len` already computes the exact arbitrary-precision `int` length.\n\n### Change\n- `more_itertools/more.py:2379-2380`: Use `self._len` and `other._len` instead of `len(self)` and `len(other)` in `numeric_range.__eq__`.\n- `more_itertools/more.py:2414`: Use `self._len` instead of `len(self)` in `numeric_range.__hash__`.\n\nOrdinary ranges and `len(r)` (including raising `OverflowError` above `sys.maxsize`) remain unchanged.\n\n### Verification\nRan `python -m pytest`: all 771 tests passed, including `NumericRangeTests.test_eq_above_maxsize` and `NumericRangeTests.test_hash_above_maxsize`.",
+ "harness_usage": {
+  "input_tokens": 93014,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 348994,
+  "output_tokens": 8544,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "",
+  "iterations": [],
+  "speed": "standard",
+  "fallback_credit": null,
+  "num_turns": 18,
+  "self_reported_cost_usd": 0.8531669999999999
+ },
+ "_run": {
+  "harness": "claude",
+  "task": "mi_numeric_range",
+  "rep": 2,
+  "effort": "high"
+ },
+ "_meta": {
+  "git_sha": "54fc025-dirty",
+  "time": "2026-12-27T01:52:32+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {
+   "RUN_TAG": "e1-2026-12-26"
+  }
+ },
+ "diff_added": 3,
+ "diff_deleted": 3,
+ "diff_files": 1
+}

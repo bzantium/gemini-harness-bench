@@ -1,0 +1,241 @@
+{
+ "harness": "codex",
+ "task": "qa_cachetools_defaults",
+ "rep": 1,
+ "effort": "high",
+ "rc": 0,
+ "timeout_s": 1200,
+ "cmd": [
+  "~/.local/bin/codex",
+  "exec",
+  "--json",
+  "--skip-git-repo-check",
+  "--disable",
+  "shell_snapshot",
+  "--dangerously-bypass-approvals-and-sandbox",
+  "-C",
+  "~/.cache/ghb-runs/e1-2026-12-26-codex-qa_cachetools_defaults-r1-b3403d/ws",
+  "<prompt>"
+ ],
+ "wall_s": 9.3,
+ "passed": true,
+ "check_rc": 0,
+ "tampered": [],
+ "missing_patterns": [],
+ "changed_files": "",
+ "check_tail": "",
+ "diff_stat": "",
+ "run_dir": "e1-2026-12-26-codex-qa_cachetools_defaults-r1-b3403d",
+ "proxy_calls": [
+  {
+   "t": 1798301962.9314704,
+   "ok": true,
+   "latency_s": 4.005,
+   "run_id": "e1-2026-12-26-codex-qa_cachetools_defaults-r1-b3403d",
+   "route": [
+    "v1",
+    "responses"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 8,
+   "tool_names": [
+    "exec_command",
+    "write_stdin",
+    "message_user",
+    "view_image",
+    "list_agent_models",
+    "multi_agent_v1",
+    "goals",
+    "web_search"
+   ],
+   "n_messages": 1,
+   "client_thinking": null,
+   "client_output_config": null,
+   "client_reasoning": {
+    "effort": "high",
+    "summary": "auto"
+   },
+   "client_max_tokens": null,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 2,
+   "usage": {
+    "completion_tokens": 212,
+    "prompt_tokens": 10052,
+    "total_tokens": 10264,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 150,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 62,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": null,
+     "image_tokens": null,
+     "text_tokens": 10052,
+     "video_tokens": null,
+     "initial_prompt_tokens": null
+    },
+    "cost": 0.033336000000000005
+   },
+   "cost_usd": 0.033336000000000005
+  },
+  {
+   "t": 1798301967.6222842,
+   "ok": true,
+   "latency_s": 4.664,
+   "run_id": "e1-2026-12-26-codex-qa_cachetools_defaults-r1-b3403d",
+   "route": [
+    "v1",
+    "responses"
+   ],
+   "client_model": "gemini-4-neon",
+   "n_tools": 8,
+   "tool_names": [
+    "exec_command",
+    "write_stdin",
+    "message_user",
+    "view_image",
+    "list_agent_models",
+    "multi_agent_v1",
+    "goals",
+    "web_search"
+   ],
+   "n_messages": 1,
+   "client_thinking": null,
+   "client_output_config": null,
+   "client_reasoning": {
+    "effort": "high",
+    "summary": "auto"
+   },
+   "client_max_tokens": null,
+   "sent_thinking": "high",
+   "gen_thinking": null,
+   "gen_temperature": null,
+   "n_function_decls": 0,
+   "function_names": [],
+   "system_chars": 2,
+   "usage": {
+    "completion_tokens": 304,
+    "prompt_tokens": 13294,
+    "total_tokens": 13598,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 172,
+     "rejected_prediction_tokens": null,
+     "text_tokens": 132,
+     "image_tokens": null,
+     "video_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 10053,
+     "image_tokens": null,
+     "text_tokens": 13294,
+     "video_tokens": null,
+     "initial_prompt_tokens": null,
+     "cached_tokens_details": {
+      "text_tokens": 10053,
+      "audio_tokens": null,
+      "image_tokens": null
+     }
+    },
+    "cost": 0.015790949999999998,
+    "cache_read_input_tokens": 10053
+   },
+   "cost_usd": 0.015790949999999998
+  },
+  {
+   "t": 1798301958.9328222,
+   "run_id": "e1-2026-12-26-codex-qa_cachetools_defaults-r1-b3403d",
+   "model": "gemini-4-neon",
+   "call_id": "55453b54-8986-4b6d-9b35-cb8569b3fb01",
+   "generationConfig": {
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 1,
+   "n_model_turns": 0,
+   "n_function_calls": 0,
+   "n_function_calls_with_signature": 0,
+   "n_parts_with_signature": 0,
+   "n_thought_parts": 0,
+   "n_function_decls": 13,
+   "system_chars": 18535,
+   "toolConfig": {
+    "functionCallingConfig": {
+     "mode": "AUTO"
+    },
+    "includeServerSideToolInvocations": true
+   },
+   "kind": "outgoing"
+  },
+  {
+   "t": 1798301962.9645634,
+   "run_id": "e1-2026-12-26-codex-qa_cachetools_defaults-r1-b3403d",
+   "model": "gemini-4-neon",
+   "call_id": "186caa7d-c600-47bb-8173-0a11f6c98b7b",
+   "generationConfig": {
+    "thinkingConfig": {
+     "thinkingLevel": "high",
+     "includeThoughts": true
+    }
+   },
+   "n_contents": 3,
+   "n_model_turns": 1,
+   "n_function_calls": 1,
+   "n_function_calls_with_signature": 1,
+   "n_parts_with_signature": 1,
+   "n_thought_parts": 1,
+   "n_function_decls": 13,
+   "system_chars": 18535,
+   "toolConfig": {
+    "functionCallingConfig": {
+     "mode": "AUTO"
+    },
+    "includeServerSideToolInvocations": true
+   },
+   "kind": "outgoing"
+  }
+ ],
+ "backend": "proxy",
+ "final_text": "In `src/cachetools/func.py:95`, `cachetools.func.ttl_cache` has the signature:\n\n```python\ndef ttl_cache(maxsize=128, ttl=600, timer=time.monotonic, typed=False):\n```\n\n- **Default `maxsize`**: `128` (also used when applied bare as `@ttl_cache`, see `src/cachetools/func.py:104`).\n- **Default `ttl`**: `600` (seconds with the default timer).\n- **Default `timer`**: `time.monotonic`.",
+ "harness_usage": {
+  "input_tokens": 23346,
+  "cached_input_tokens": 10053,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 516,
+  "reasoning_output_tokens": 322
+ },
+ "_run": {
+  "harness": "codex",
+  "task": "qa_cachetools_defaults",
+  "rep": 1,
+  "effort": "high"
+ },
+ "_meta": {
+  "git_sha": "54fc025-dirty",
+  "time": "2026-12-27T01:19:30+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {
+   "RUN_TAG": "e1-2026-12-26"
+  }
+ },
+ "diff_added": 0,
+ "diff_deleted": 0,
+ "diff_files": 0
+}

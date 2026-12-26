@@ -1,0 +1,69 @@
+{
+ "harness": "agy",
+ "task": "qa_humanize_size",
+ "rep": 3,
+ "effort": "high",
+ "rc": 0,
+ "timeout_s": 1200,
+ "cmd": [
+  "~/.local/bin/agy",
+  "-p",
+  "<prompt>",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "1200s",
+  "--model",
+  "gemini-4-neon-high"
+ ],
+ "wall_s": 25.4,
+ "passed": true,
+ "check_rc": 0,
+ "tampered": [],
+ "missing_patterns": [],
+ "changed_files": "",
+ "check_tail": "",
+ "diff_stat": "",
+ "run_dir": "e1-2026-12-26-agy-qa_humanize_size-r3-894e38",
+ "proxy_calls": [],
+ "backend": "plan",
+ "final_text": "`humanize.naturalsize(3000, binary=True)` returns the exact string `'2.9 KiB'`.\n\n`naturalsize` is defined in [filesize.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-qa_humanize_size-r3-894e38/ws/src/humanize/filesize.py#L39-L111) (`src/humanize/filesize.py`, line 39) and re-exported from [__init__.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-qa_humanize_size-r3-894e38/ws/src/humanize/__init__.py#L14).\n\nWith `binary=True` (and defaults `gnu=False`, `format=\"%.1f\"`):\n- `base` is `1024` and `suffix` is `suffixes[\"binary\"]` (`\"KiB\"`, `\"MiB\"`, ...).\n- `exp = int(min(log(3000.0, 1024), 10))` evaluates to `1`.\n- `\"%.1f\" % (3000.0 / 1024)` formats `2.9296875` as `\"2.9\"`, followed by `\" \"` and `suffix[0]` (`\"KiB\"`), yielding `'2.9 KiB'`.\n",
+ "harness_usage": {
+  "first_step_usage": {
+   "input_tokens": 11635,
+   "output_tokens": 243,
+   "thinking_tokens": 146,
+   "cache_read_tokens": 0,
+   "total_tokens": 11878
+  },
+  "input_tokens": 20040,
+  "output_tokens": 1305,
+  "thinking_tokens": 639,
+  "cache_read_tokens": 30713,
+  "total_tokens": 21345,
+  "num_turns": 1,
+  "status": "SUCCESS"
+ },
+ "_run": {
+  "harness": "agy",
+  "task": "qa_humanize_size",
+  "rep": 3,
+  "effort": "high"
+ },
+ "_meta": {
+  "git_sha": "54fc025-dirty",
+  "time": "2026-12-27T07:00:54+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {
+   "RUN_TAG": "e1-2026-12-26"
+  }
+ },
+ "diff_added": 0,
+ "diff_deleted": 0,
+ "diff_files": 0
+}

@@ -1,0 +1,98 @@
+diff --git a/tomlkit/container.py b/tomlkit/container.py
+index a6d6566..2fcb0f9 100644
+--- a/tomlkit/container.py
++++ b/tomlkit/container.py
+@@ -32,6 +32,19 @@ from tomlkit.items import Whitespace
+ from tomlkit.items import item as _item
+ 
+ 
++def _last_rendered_item(item: Item) -> Item | None:
++    """Return the deepest item whose trailing trivia is emitted last for ``item``."""
++    if isinstance(item, Table) and item.is_super_table():
++        for _, child in reversed(item.value._body):
++            if isinstance(child, Null):
++                continue
++            last = _last_rendered_item(child)
++            if last is not None:
++                return last
++        return None
++    return item
++
++
+ def _is_empty_aot(item: Item) -> bool:
+     """Whether ``item`` is an array of tables with no elements left."""
+     return isinstance(item, AoT) and not item.body
+@@ -435,6 +448,8 @@ class Container(_CustomDict):  # type: ignore[type-arg]
+                             if idx < len(self._body):
+                                 self._insert_at(idx, key, item)
+                             else:
++                                if key.is_dotted() and not self._parsed and self._body:
++                                    self._ensure_trailing_newline()
+                                 self._raw_append(key, item)
+ 
+                             if validate:
+@@ -511,22 +526,7 @@ class Container(_CustomDict):  # type: ignore[type-arg]
+                     after_item.trivia.indent = "\n" + after_item.trivia.indent
+                 return self._insert_at(last_index, key, item)
+             else:
+-                previous_item = self._body[-1][1]
+-                if isinstance(previous_item, Table) and previous_item.is_super_table():
+-                    previous_child = previous_item.value._previous_item()
+-                    if (
+-                        previous_child is not None
+-                        and not isinstance(previous_child, Whitespace)
+-                        and "\n" in previous_item.trivia.trail
+-                        and "\n" not in previous_child.trivia.trail
+-                    ):
+-                        previous_child.trivia.trail += previous_item.trivia.trail
+-                if not (
+-                    isinstance(previous_item, Whitespace)
+-                    or ends_with_whitespace(previous_item)
+-                    or "\n" in previous_item.trivia.trail
+-                ):
+-                    previous_item.trivia.trail += "\n"
++                self._ensure_trailing_newline()
+ 
+         self._raw_append(key, item)
+         if validate and key is not None:
+@@ -645,15 +645,8 @@ class Container(_CustomDict):  # type: ignore[type-arg]
+ 
+         item = _item(item)
+ 
+-        if idx > 0:
+-            previous_item = self._body[idx - 1][1]
+-            if not (
+-                isinstance(previous_item, Whitespace)
+-                or ends_with_whitespace(previous_item)
+-                or isinstance(item, (AoT, Table))
+-                or "\n" in previous_item.trivia.trail
+-            ):
+-                previous_item.trivia.trail += "\n"
++        if idx > 0 and not (isinstance(item, (AoT, Table)) and not key.is_dotted()):
++            self._ensure_trailing_newline(idx)
+ 
+         # Increment indices after the current index
+         for k, v in self._map.items():
+@@ -1163,6 +1156,22 @@ class Container(_CustomDict):  # type: ignore[type-arg]
+ 
+         return c
+ 
++    def _ensure_trailing_newline(self, idx: int | None = None) -> None:
++        """Ensure the last rendered item before ``idx`` ends with a newline."""
++        if idx is None or idx > len(self._body):
++            idx = len(self._body)
++        for i in range(idx - 1, -1, -1):
++            last = _last_rendered_item(self._body[i][1])
++            if last is None or isinstance(last, Null):
++                continue
++            if not (
++                isinstance(last, Whitespace)
++                or ends_with_whitespace(last)
++                or "\n" in last.trivia.trail
++            ):
++                last.trivia.trail += "\n"
++            return
++
+     def _previous_item_with_index(
+         self, idx: int | None = None, ignore: tuple[type, ...] = (Null,)
+     ) -> tuple[int, Item] | None:

@@ -1,0 +1,71 @@
+diff --git a/src/cachetools/__init__.py b/src/cachetools/__init__.py
+index 9ac7f19..c67f3f8 100644
+--- a/src/cachetools/__init__.py
++++ b/src/cachetools/__init__.py
+@@ -599,15 +599,8 @@ class TTLCache(_TimedCache):
+         if not (self.timer() < link.expires):
+             raise KeyError(key)
+ 
+-    def __iter__(self):
+-        root = self.__root
+-        curr = root.next
+-        while curr is not root:
+-            # "freeze" time for iterator access
+-            with self.timer as time:
+-                if time < curr.expires:
+-                    yield curr.key
+-            curr = curr.next
++    def __iter__(self, cache_iter=Cache.__iter__):
++        return self.__iter(list(cache_iter(self)))
+ 
+     def __copy__(self):
+         copy = super().__copy__()
+@@ -683,6 +676,16 @@ class TTLCache(_TimedCache):
+         root.prev = root.next = root
+         self.__links.clear()
+ 
++    def __iter(self, keys):
++        links = self.__links
++        timer = self.timer
++        for key in keys:
++            # "freeze" time for iterator access
++            with timer as time:
++                link = links.get(key)
++                if link is not None and time < link.expires:
++                    yield key
++
+ 
+ class TLRUCache(_TimedCache):
+     """Time-aware Least Recently Used (TLRU) cache implementation."""
+@@ -755,12 +758,8 @@ class TLRUCache(_TimedCache):
+         if not (time < item.expires):
+             raise KeyError(key)
+ 
+-    def __iter__(self):
+-        for curr in self.__order:
+-            # "freeze" time for iterator access
+-            with self.timer as time:
+-                if time < curr.expires and not curr.removed:
+-                    yield curr.key
++    def __iter__(self, cache_iter=Cache.__iter__):
++        return self.__iter(list(cache_iter(self)))
+ 
+     def __copy__(self):
+         copy = super().__copy__()
+@@ -834,6 +833,16 @@ class TLRUCache(_TimedCache):
+         else:
+             cache_delitem(self, key)
+ 
++    def __iter(self, keys):
++        items = self.__items
++        timer = self.timer
++        for key in keys:
++            # "freeze" time for iterator access
++            with timer as time:
++                item = items.get(key)
++                if item is not None and time < item.expires:
++                    yield key
++
+ 
+ class CacheInfo(collections.namedtuple("CacheInfo", "hits misses maxsize currsize")):
+     """Named tuple holding cache statistics."""

@@ -1,0 +1,67 @@
+{
+ "harness": "agy",
+ "task": "tomlkit_dotted_newline",
+ "rep": 1,
+ "effort": "high",
+ "rc": 0,
+ "timeout_s": 1200,
+ "cmd": [
+  "~/.local/bin/agy",
+  "-p",
+  "<prompt>",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "1200s",
+  "--model",
+  "gemini-4-neon-high"
+ ],
+ "wall_s": 269.8,
+ "passed": true,
+ "check_rc": 0,
+ "tampered": [],
+ "check_tail": "........................................................................ [ 43%]\n........................................................................ [ 86%]\n......................                                                   [100%]\n166 passed in 0.15s\n",
+ "diff_stat": " tomlkit/container.py | 59 ++++++++++++++++++++++++++++++----------------------\n 1 file changed, 34 insertions(+), 25 deletions(-)\n",
+ "run_dir": "e1-2026-12-26-agy-tomlkit_dotted_newline-r1-cff9ae",
+ "proxy_calls": [],
+ "backend": "plan",
+ "final_text": "Fixed the bug in [container.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-tomlkit_dotted_newline-r1-cff9ae/ws/tomlkit/container.py).\n\n### Root Cause\nNested dotted keys (such as `a.b.c = 1`) are represented as chained super tables whose intermediate `Table` nodes have default `Trivia(trail=\"\\n\")` that is never rendered, while the leaf item (`1`) carries the actual `trivia.trail` (`\"\"` when the document has no ending newline). Previously, `Container.append` only descended one super-table level when checking for a trailing newline (and `Container._insert_at` did not descend into super tables at all), leaving the leaf item without a trailing newline.\n\n### Changes\n- Added `_last_rendered_item` ([container.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-tomlkit_dotted_newline-r1-cff9ae/ws/tomlkit/container.py#L35-L45)) to recursively locate the deepest rendered child inside nested super tables (skipping `Null` entries and empty super tables).\n- Added `Container._ensure_trailing_newline` ([container.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-tomlkit_dotted_newline-r1-cff9ae/ws/tomlkit/container.py#L1159-L1173)) and used it in `Container.append` and `Container._insert_at` ([container.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-tomlkit_dotted_newline-r1-cff9ae/ws/tomlkit/container.py#L451-L452), [container.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-tomlkit_dotted_newline-r1-cff9ae/ws/tomlkit/container.py#L529), [container.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-tomlkit_dotted_newline-r1-cff9ae/ws/tomlkit/container.py#L648-L649)) so any inline/dotted entry added after a nested dotted key without a trailing newline starts on a new line.\n\n### Verification\n- `python -m pytest tests/test_toml_document.py -k test_add_key_after_nested_dotted_key_without_ending_newline`: 8 passed.\n- `python -m pytest --ignore=tests/test_toml_tests.py`: 885 passed (`tests/test_toml_tests.py` requires the absent `tests/toml-test` submodule).\n- No test files were modified.\n",
+ "harness_usage": {
+  "first_step_usage": {
+   "input_tokens": 12346,
+   "output_tokens": 442,
+   "thinking_tokens": 217,
+   "cache_read_tokens": 0,
+   "total_tokens": 12788
+  },
+  "input_tokens": 110415,
+  "output_tokens": 30192,
+  "thinking_tokens": 23338,
+  "cache_read_tokens": 1307972,
+  "total_tokens": 140607,
+  "num_turns": 1,
+  "status": "SUCCESS"
+ },
+ "_run": {
+  "harness": "agy",
+  "task": "tomlkit_dotted_newline",
+  "rep": 1,
+  "effort": "high"
+ },
+ "_meta": {
+  "git_sha": "54fc025-dirty",
+  "time": "2026-12-26T23:25:11+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {
+   "RUN_TAG": "e1-2026-12-26"
+  }
+ },
+ "diff_added": 34,
+ "diff_deleted": 25,
+ "diff_files": 1
+}

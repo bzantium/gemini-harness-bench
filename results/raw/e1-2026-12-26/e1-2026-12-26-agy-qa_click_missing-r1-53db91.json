@@ -1,0 +1,69 @@
+{
+ "harness": "agy",
+ "task": "qa_click_missing",
+ "rep": 1,
+ "effort": "high",
+ "rc": 0,
+ "timeout_s": 1200,
+ "cmd": [
+  "~/.local/bin/agy",
+  "-p",
+  "<prompt>",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "1200s",
+  "--model",
+  "gemini-4-neon-high"
+ ],
+ "wall_s": 32.0,
+ "passed": true,
+ "check_rc": 0,
+ "tampered": [],
+ "missing_patterns": [],
+ "changed_files": "",
+ "check_tail": "",
+ "diff_stat": "",
+ "run_dir": "e1-2026-12-26-agy-qa_click_missing-r1-53db91",
+ "proxy_calls": [],
+ "backend": "plan",
+ "final_text": "- **Exception class:** `MissingParameter` (`click.exceptions.MissingParameter`), raised in `Parameter.process_value` ([core.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-qa_click_missing-r1-53db91/ws/src/click/core.py#L3231-L3232), called via `Option.process_value` at [core.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-qa_click_missing-r1-53db91/ws/src/click/core.py#L4271-L4282)).\n- **Process exit code:** `2`\n- **File where that exit code is defined:** [src/click/exceptions.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-qa_click_missing-r1-53db91/ws/src/click/exceptions.py#L77), on `UsageError.exit_code: t.ClassVar[int] = 2`.\n\n`MissingParameter` inherits from `BadParameter` \u2192 `UsageError` \u2192 `ClickException` ([exceptions.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-qa_click_missing-r1-53db91/ws/src/click/exceptions.py#L68-L162)), so it inherits `UsageError.exit_code = 2`. In standalone mode, `Command.main` catches `ClickException` and exits with `sys.exit(e.exit_code)` ([core.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-qa_click_missing-r1-53db91/ws/src/click/core.py#L2044-L2059)).\n",
+ "harness_usage": {
+  "first_step_usage": {
+   "input_tokens": 11638,
+   "output_tokens": 249,
+   "thinking_tokens": 174,
+   "cache_read_tokens": 0,
+   "total_tokens": 11887
+  },
+  "input_tokens": 26495,
+  "output_tokens": 1555,
+  "thinking_tokens": 674,
+  "cache_read_tokens": 57201,
+  "total_tokens": 28050,
+  "num_turns": 1,
+  "status": "SUCCESS"
+ },
+ "_run": {
+  "harness": "agy",
+  "task": "qa_click_missing",
+  "rep": 1,
+  "effort": "high"
+ },
+ "_meta": {
+  "git_sha": "54fc025-dirty",
+  "time": "2026-12-27T01:19:18+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {
+   "RUN_TAG": "e1-2026-12-26"
+  }
+ },
+ "diff_added": 0,
+ "diff_deleted": 0,
+ "diff_files": 0
+}

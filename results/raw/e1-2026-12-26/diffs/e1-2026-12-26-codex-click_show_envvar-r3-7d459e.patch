@@ -1,0 +1,53 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index 9cf05a9..8acb671 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -3270,8 +3270,15 @@ class Option(Parameter):
+ 
+     def get_error_hint(self, ctx: Context | None) -> str:
+         result = super().get_error_hint(ctx)
+-        if self.show_envvar and self.envvar is not None:
+-            result += f" (env var: '{self.envvar}')"
++        if self.show_envvar and self.envvar:
++            if isinstance(self.envvar, str):
++                envvars: tuple[str, ...] = (self.envvar,)
++            else:
++                envvars = tuple(str(name) for name in self.envvar if name)
++
++            if envvars:
++                envvar_str = ", ".join(f"'{name}'" for name in envvars)
++                result += f" (env var: {envvar_str})"
+         return result
+ 
+     def _parse_decls(
+@@ -3439,19 +3446,23 @@ class Option(Parameter):
+         if self.show_envvar:
+             envvar = self.envvar
+ 
+-            if envvar is None:
++            if isinstance(envvar, str):
++                envvars: tuple[str, ...] = (envvar,) if envvar else ()
++            elif envvar is not None:
++                envvars = tuple(str(name) for name in envvar if name)
++            else:
++                envvars = ()
++
++            if not envvars:
+                 if (
+                     self.allow_from_autoenv
+                     and ctx.auto_envvar_prefix is not None
+                     and self.name
+                 ):
+-                    envvar = f"{ctx.auto_envvar_prefix}_{self.name.upper()}"
++                    envvars = (f"{ctx.auto_envvar_prefix}_{self.name.upper()}",)
+ 
+-            if envvar is not None:
+-                if isinstance(envvar, str):
+-                    extra["envvars"] = (envvar,)
+-                else:
+-                    extra["envvars"] = tuple(str(d) for d in envvar)
++            if envvars:
++                extra["envvars"] = envvars
+ 
+         # Temporarily enable resilient parsing to avoid type casting
+         # failing for the default. Might be possible to extend this to

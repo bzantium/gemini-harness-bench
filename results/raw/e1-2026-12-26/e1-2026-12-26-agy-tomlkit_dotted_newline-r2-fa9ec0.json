@@ -1,0 +1,67 @@
+{
+ "harness": "agy",
+ "task": "tomlkit_dotted_newline",
+ "rep": 2,
+ "effort": "high",
+ "rc": 0,
+ "timeout_s": 1200,
+ "cmd": [
+  "~/.local/bin/agy",
+  "-p",
+  "<prompt>",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "1200s",
+  "--model",
+  "gemini-4-neon-high"
+ ],
+ "wall_s": 289.2,
+ "passed": true,
+ "check_rc": 0,
+ "tampered": [],
+ "check_tail": "........................................................................ [ 43%]\n........................................................................ [ 86%]\n......................                                                   [100%]\n166 passed in 0.15s\n",
+ "diff_stat": " tomlkit/container.py | 52 +++++++++++++++++++++++++++-------------------------\n 1 file changed, 27 insertions(+), 25 deletions(-)\n",
+ "run_dir": "e1-2026-12-26-agy-tomlkit_dotted_newline-r2-fa9ec0",
+ "proxy_calls": [],
+ "backend": "plan",
+ "final_text": "Fixed the missing trailing newline when appending or inserting a key after a nested dotted key without a final newline.\n\n### Cause\nA nested dotted key like `a.b.c = 1` is represented as nested super-tables (`a` \u2192 `b` \u2192 `c`), where intermediate super-tables carry default `Trivia(trail=\"\\n\")` that is never rendered and only the leaf item (`c`) carries the actual trailing trivia (`\"\"` at EOF). Previously, [Container.append](file://~/.cache/ghb-runs/e1-2026-12-26-agy-tomlkit_dotted_newline-r2-fa9ec0/ws/tomlkit/container.py#L534-L536) only descended one level into a super-table, and [Container._insert_at](file://~/.cache/ghb-runs/e1-2026-12-26-agy-tomlkit_dotted_newline-r2-fa9ec0/ws/tomlkit/container.py#L655-L658) did not descend into super-tables at all.\n\n### Changes\n- Added [`_ensure_trailing_newline`](file://~/.cache/ghb-runs/e1-2026-12-26-agy-tomlkit_dotted_newline-r2-fa9ec0/ws/tomlkit/container.py#L35-L48) in [tomlkit/container.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-tomlkit_dotted_newline-r2-fa9ec0/ws/tomlkit/container.py) to descend through arbitrarily nested super-tables to the last rendered leaf item and append `\"\\n\"` to its `trivia.trail` when missing.\n- Used `_ensure_trailing_newline` in [`Container.append`](file://~/.cache/ghb-runs/e1-2026-12-26-agy-tomlkit_dotted_newline-r2-fa9ec0/ws/tomlkit/container.py#L454-L457) (both for out-of-order dotted super-table appends and regular appends) and [`Container._insert_at`](file://~/.cache/ghb-runs/e1-2026-12-26-agy-tomlkit_dotted_newline-r2-fa9ec0/ws/tomlkit/container.py#L655-L658).\n\n### Verification\n- `python -m pytest tests/test_toml_document.py -k test_add_key_after_nested_dotted_key_without_ending_newline`: **8 passed**\n- `python -m pytest --ignore=tests/test_toml_tests.py`: **885 passed** (`tests/test_toml_tests.py` requires the uninitialized `tests/toml-test` submodule)\n",
+ "harness_usage": {
+  "first_step_usage": {
+   "input_tokens": 12344,
+   "output_tokens": 433,
+   "thinking_tokens": 218,
+   "cache_read_tokens": 0,
+   "total_tokens": 12777
+  },
+  "input_tokens": 134656,
+  "output_tokens": 32874,
+  "thinking_tokens": 24488,
+  "cache_read_tokens": 1859084,
+  "total_tokens": 167530,
+  "num_turns": 1,
+  "status": "SUCCESS"
+ },
+ "_run": {
+  "harness": "agy",
+  "task": "tomlkit_dotted_newline",
+  "rep": 2,
+  "effort": "high"
+ },
+ "_meta": {
+  "git_sha": "54fc025-dirty",
+  "time": "2026-12-27T02:17:30+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {
+   "RUN_TAG": "e1-2026-12-26"
+  }
+ },
+ "diff_added": 27,
+ "diff_deleted": 25,
+ "diff_files": 1
+}

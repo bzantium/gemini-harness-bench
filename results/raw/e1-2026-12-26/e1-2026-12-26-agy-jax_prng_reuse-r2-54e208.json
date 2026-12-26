@@ -1,0 +1,67 @@
+{
+ "harness": "agy",
+ "task": "jax_prng_reuse",
+ "rep": 2,
+ "effort": "high",
+ "rc": 0,
+ "timeout_s": 1200,
+ "cmd": [
+  "~/.local/bin/agy",
+  "-p",
+  "<prompt>",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "1200s",
+  "--model",
+  "gemini-4-neon-high"
+ ],
+ "wall_s": 24.1,
+ "passed": true,
+ "check_rc": 0,
+ "tampered": [],
+ "check_tail": "..                                                                       [100%]\n2 passed in 0.79s\n",
+ "diff_stat": " data.py | 5 +++--\n 1 file changed, 3 insertions(+), 2 deletions(-)\n",
+ "run_dir": "e1-2026-12-26-agy-jax_prng_reuse-r2-54e208",
+ "proxy_calls": [],
+ "backend": "plan",
+ "final_text": "Fixed both bugs in [data.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-jax_prng_reuse-r2-54e208/ws/data.py) and confirmed all tests pass (`python -m pytest -q`: 2 passed):\n\n1. **Duplicate/missing examples in an epoch ([data.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-jax_prng_reuse-r2-54e208/ws/data.py#L6-L12)):** `epoch_batches` generated a new random permutation on every loop iteration (using `jax.random.fold_in(key, start)`), so slicing `[start:start + batch_size]` took slices from independent permutations rather than disjoint slices of one permutation. Moving `perm = jax.random.permutation(key, n)` outside the loop ensures each example is yielded once per epoch.\n2. **Identical dropout masks across steps ([data.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-jax_prng_reuse-r2-54e208/ws/data.py#L20-L26)):** JAX PRNG keys are stateless, so `train_masks` reusing the same `key` on every call to `dropout` produced the exact same Bernoulli mask at every step. Splitting the key each iteration (`key, subkey = jax.random.split(key)`) gives each step a distinct mask.\n",
+ "harness_usage": {
+  "first_step_usage": {
+   "input_tokens": 11668,
+   "output_tokens": 236,
+   "thinking_tokens": 45,
+   "cache_read_tokens": 0,
+   "total_tokens": 11904
+  },
+  "input_tokens": 20476,
+  "output_tokens": 1732,
+  "thinking_tokens": 667,
+  "cache_read_tokens": 32913,
+  "total_tokens": 22208,
+  "num_turns": 1,
+  "status": "SUCCESS"
+ },
+ "_run": {
+  "harness": "agy",
+  "task": "jax_prng_reuse",
+  "rep": 2,
+  "effort": "high"
+ },
+ "_meta": {
+  "git_sha": "54fc025-dirty",
+  "time": "2026-12-27T04:22:40+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {
+   "RUN_TAG": "e1-2026-12-26"
+  }
+ },
+ "diff_added": 3,
+ "diff_deleted": 2,
+ "diff_files": 1
+}

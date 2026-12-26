@@ -1,0 +1,67 @@
+{
+ "harness": "agy",
+ "task": "noop",
+ "rep": 3,
+ "effort": "high",
+ "rc": 0,
+ "timeout_s": 1200,
+ "cmd": [
+  "~/.local/bin/agy",
+  "-p",
+  "<prompt>",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "1200s",
+  "--model",
+  "gemini-4-neon-high"
+ ],
+ "wall_s": 5.7,
+ "passed": true,
+ "check_rc": 0,
+ "tampered": [],
+ "missing_patterns": [],
+ "changed_files": "",
+ "check_tail": "",
+ "diff_stat": "",
+ "run_dir": "e3-2026-12-27-agy-noop-r3-bdc25e",
+ "proxy_calls": [],
+ "backend": "plan",
+ "final_text": "OK\n",
+ "harness_usage": {
+  "first_step_usage": {
+   "input_tokens": 11586,
+   "output_tokens": 30,
+   "thinking_tokens": 28,
+   "cache_read_tokens": 0,
+   "total_tokens": 11616
+  },
+  "input_tokens": 11586,
+  "output_tokens": 30,
+  "thinking_tokens": 28,
+  "cache_read_tokens": 0,
+  "total_tokens": 11616,
+  "num_turns": 1,
+  "status": "SUCCESS"
+ },
+ "_run": {
+  "harness": "agy",
+  "task": "noop",
+  "rep": 3,
+  "effort": "high"
+ },
+ "_meta": {
+  "git_sha": "54fc025-dirty",
+  "time": "2026-12-27T07:08:54+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {}
+ },
+ "diff_added": 0,
+ "diff_deleted": 0,
+ "diff_files": 0
+}

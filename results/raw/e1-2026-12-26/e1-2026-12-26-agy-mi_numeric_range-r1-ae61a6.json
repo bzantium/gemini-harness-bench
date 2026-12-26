@@ -1,0 +1,67 @@
+{
+ "harness": "agy",
+ "task": "mi_numeric_range",
+ "rep": 1,
+ "effort": "high",
+ "rc": 0,
+ "timeout_s": 1200,
+ "cmd": [
+  "~/.local/bin/agy",
+  "-p",
+  "<prompt>",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "1200s",
+  "--model",
+  "gemini-4-neon-high"
+ ],
+ "wall_s": 150.4,
+ "passed": true,
+ "check_rc": 0,
+ "tampered": [],
+ "check_tail": "........................................... [  6%]\n........................ [ 10%]\n........................................................... [ 20%]\n............................................................................................................. [ 37%]\n............................................................................................................ [ 54%]\n.................................................................................................................................. [ 75%]\n............................ [ 80%]\n.................................................... [ 88%]\n......................................................................... [100%]\n626 passed, 11327 subtests passed in 20.98s\n",
+ "diff_stat": " more_itertools/more.py | 6 +++---\n 1 file changed, 3 insertions(+), 3 deletions(-)\n",
+ "run_dir": "e1-2026-12-26-agy-mi_numeric_range-r1-ae61a6",
+ "proxy_calls": [],
+ "backend": "plan",
+ "final_text": "Testing is running in the background; waiting for it to finish.\nFixed `numeric_range.__eq__` and `numeric_range.__hash__` in [more.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-mi_numeric_range-r1-ae61a6/ws/more_itertools/more.py#L2369-L2420).\n\n### Root Cause\n`numeric_range.__eq__` and `numeric_range.__hash__` called `len(self)` / `len(other)`, which enforces CPython's `Py_ssize_t` (`<= sys.maxsize`) limit and raises `OverflowError` for ranges whose length exceeds `sys.maxsize`, even though `numeric_range._len` already computes the exact arbitrary-precision integer length (and is already used by the other methods on `numeric_range`).\n\n### Changes\n- [more.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-mi_numeric_range-r1-ae61a6/ws/more_itertools/more.py#L2379-L2380): Used `self._len` and `other._len` in `numeric_range.__eq__` instead of `len(self)` and `len(other)`.\n- [more.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-mi_numeric_range-r1-ae61a6/ws/more_itertools/more.py#L2414): Used `self._len` in `numeric_range.__hash__` instead of `len(self)`.\n\n### Verification\n- Ran `python -m pytest`: all 771 tests pass, including `test_eq_above_maxsize` and `test_hash_above_maxsize` in [test_more.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-mi_numeric_range-r1-ae61a6/ws/tests/test_more.py#L3017-L3043) (no test files were modified).\n",
+ "harness_usage": {
+  "first_step_usage": {
+   "input_tokens": 11675,
+   "output_tokens": 296,
+   "thinking_tokens": 216,
+   "cache_read_tokens": 0,
+   "total_tokens": 11971
+  },
+  "input_tokens": 51432,
+  "output_tokens": 11141,
+  "thinking_tokens": 8573,
+  "cache_read_tokens": 290992,
+  "total_tokens": 62573,
+  "num_turns": 1,
+  "status": "SUCCESS"
+ },
+ "_run": {
+  "harness": "agy",
+  "task": "mi_numeric_range",
+  "rep": 1,
+  "effort": "high"
+ },
+ "_meta": {
+  "git_sha": "54fc025-dirty",
+  "time": "2026-12-26T22:55:03+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {
+   "RUN_TAG": "e1-2026-12-26"
+  }
+ },
+ "diff_added": 3,
+ "diff_deleted": 3,
+ "diff_files": 1
+}

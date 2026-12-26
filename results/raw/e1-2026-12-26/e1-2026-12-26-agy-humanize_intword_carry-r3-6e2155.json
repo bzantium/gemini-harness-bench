@@ -1,0 +1,67 @@
+{
+ "harness": "agy",
+ "task": "humanize_intword_carry",
+ "rep": 3,
+ "effort": "high",
+ "rc": 0,
+ "timeout_s": 1200,
+ "cmd": [
+  "~/.local/bin/agy",
+  "-p",
+  "<prompt>",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "1200s",
+  "--model",
+  "gemini-4-neon-high"
+ ],
+ "wall_s": 180.4,
+ "passed": true,
+ "check_rc": 0,
+ "tampered": [],
+ "check_tail": "32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m [ 89%]\n\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m                                                [100%]\u001b[0m\n\u001b[32m\u001b[32m\u001b[1m241 passed\u001b[0m\u001b[32m in 0.10s\u001b[0m\u001b[0m\n",
+ "diff_stat": " src/humanize/number.py | 4 ++--\n 1 file changed, 2 insertions(+), 2 deletions(-)\n",
+ "run_dir": "e1-2026-12-26-agy-humanize_intword_carry-r3-6e2155",
+ "proxy_calls": [],
+ "backend": "plan",
+ "final_text": "Fixed the rounding carry check in [`intword()`](file://~/.cache/ghb-runs/e1-2026-12-26-agy-humanize_intword_carry-r3-6e2155/ws/src/humanize/number.py#L285-L288).\n\n### Cause\n`intword()` previously checked `rounded_value * power == powers[ordinal + 1]`. For large powers (`>= 10**24`), multiplying the float `rounded_value` by `power` produces an inexact IEEE 754 float that does not equal the exact integer `powers[ordinal + 1]`, preventing rollover to the next unit (e.g. `10**24 - 1` rendered as `\"1000.0 sextillion\"` instead of `\"1.0 septillion\"`).\n\n### Fix\nChanged the carry comparison in [number.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-humanize_intword_carry-r3-6e2155/ws/src/humanize/number.py#L285-L288) to compare against the unit step ratio directly:\n```python\nif not largest_ordinal and rounded_value >= powers[ordinal + 1] / power:\n```\nExact integer division `powers[ordinal + 1] / power` evaluates to exact `1000.0` for all consecutive 10\u00b3 steps up to `decillion`, and to `1e+67` at the `decillion` \u2192 `googol` boundary (leaving the `decillion`..`googol` gap untouched).\n\n### Verification\n- `python -m pytest tests/test_number.py`: **241 passed** (including `test_intword_rounding_rollover`)\n- `python -m pytest --ignore=tests/test_benchmarks.py`: **724 passed, 112 skipped** (note: `tests/test_benchmarks.py` requires the optional `pytest-benchmark` plugin, which is not installed in this environment)\n- `python -m pytest --doctest-modules src/humanize/number.py`: **8 passed**\n",
+ "harness_usage": {
+  "first_step_usage": {
+   "input_tokens": 11700,
+   "output_tokens": 398,
+   "thinking_tokens": 201,
+   "cache_read_tokens": 0,
+   "total_tokens": 12098
+  },
+  "input_tokens": 90636,
+  "output_tokens": 18709,
+  "thinking_tokens": 15197,
+  "cache_read_tokens": 510763,
+  "total_tokens": 109345,
+  "num_turns": 1,
+  "status": "SUCCESS"
+ },
+ "_run": {
+  "harness": "agy",
+  "task": "humanize_intword_carry",
+  "rep": 3,
+  "effort": "high"
+ },
+ "_meta": {
+  "git_sha": "54fc025-dirty",
+  "time": "2026-12-27T04:54:14+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {
+   "RUN_TAG": "e1-2026-12-26"
+  }
+ },
+ "diff_added": 2,
+ "diff_deleted": 2,
+ "diff_files": 1
+}

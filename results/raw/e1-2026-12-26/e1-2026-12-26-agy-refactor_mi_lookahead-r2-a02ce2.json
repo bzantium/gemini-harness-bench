@@ -1,0 +1,67 @@
+{
+ "harness": "agy",
+ "task": "refactor_mi_lookahead",
+ "rep": 2,
+ "effort": "high",
+ "rc": 0,
+ "timeout_s": 1200,
+ "cmd": [
+  "~/.local/bin/agy",
+  "-p",
+  "<prompt>",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "1200s",
+  "--model",
+  "gemini-4-neon-high"
+ ],
+ "wall_s": 320.9,
+ "passed": true,
+ "check_rc": 0,
+ "tampered": [],
+ "check_tail": "........................................................................................ [ 30%]\n............................................... [ 36%]\n....................................................... [ 43%]\n....................................................................................................................................... [ 60%]\n.................................................................................. [ 71%]\n........................................................ [ 78%]\n................................................................ [ 86%]\n........................................................ [ 93%]\n..................... [ 96%]\n...................... [ 99%]\n.......                                    [100%]\n780 passed, 21217 subtests passed in 28.29s\n",
+ "diff_stat": " more_itertools/more.py  | 365 +-----------------------------------------------\n more_itertools/more.pyi |  36 +----\n 2 files changed, 3 insertions(+), 398 deletions(-)\n",
+ "run_dir": "e1-2026-12-26-agy-refactor_mi_lookahead-r2-a02ce2",
+ "proxy_calls": [],
+ "backend": "plan",
+ "final_text": "Waiting for the full `pytest` run to finish.\nMoved `peekable` and `seekable` out of [more.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-refactor_mi_lookahead-r2-a02ce2/ws/more_itertools/more.py) into [\\_lookahead.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-refactor_mi_lookahead-r2-a02ce2/ws/more_itertools/_lookahead.py) along with their type stubs:\n\n- **Created [more_itertools/_lookahead.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-refactor_mi_lookahead-r2-a02ce2/ws/more_itertools/_lookahead.py)**: Contains `peekable` and `seekable` (with `seekable.elements()` lazily importing `SequenceView` from `.more` to avoid circular imports) and `__all__ = ['peekable', 'seekable']`.\n- **Updated [more_itertools/more.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-refactor_mi_lookahead-r2-a02ce2/ws/more_itertools/more.py)**: Re-exports `peekable` and `seekable` from `._lookahead` (keeping both in `__all__` so `from more_itertools import peekable, seekable` and `more_itertools.more.peekable` / `more_itertools.more.seekable` continue to work) and removed the `types` and `sys.maxsize` imports that were only used by `peekable`.\n- **Created [more_itertools/_lookahead.pyi](file://~/.cache/ghb-runs/e1-2026-12-26-agy-refactor_mi_lookahead-r2-a02ce2/ws/more_itertools/_lookahead.pyi) & updated [more_itertools/more.pyi](file://~/.cache/ghb-runs/e1-2026-12-26-agy-refactor_mi_lookahead-r2-a02ce2/ws/more_itertools/more.pyi)**: Moved the `peekable` and `seekable` stub definitions into `_lookahead.pyi` and re-exported them in `more.pyi`.\n\n### Verification\n- `python -m pytest`: **780 passed** (no test files were modified).\n- Doctests in `more_itertools._lookahead` (71/71) and `more_itertools.more` (514/514) passed, and import identity/re-exports were verified across `more_itertools`, `more_itertools.more`, and `more_itertools._lookahead`.\n",
+ "harness_usage": {
+  "first_step_usage": {
+   "input_tokens": 16423,
+   "output_tokens": 342,
+   "thinking_tokens": 265,
+   "cache_read_tokens": 0,
+   "total_tokens": 16765
+  },
+  "input_tokens": 93286,
+  "output_tokens": 22878,
+  "thinking_tokens": 11242,
+  "cache_read_tokens": 847053,
+  "total_tokens": 116164,
+  "num_turns": 1,
+  "status": "SUCCESS"
+ },
+ "_run": {
+  "harness": "agy",
+  "task": "refactor_mi_lookahead",
+  "rep": 2,
+  "effort": "high"
+ },
+ "_meta": {
+  "git_sha": "54fc025-dirty",
+  "time": "2026-12-27T04:12:44+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {
+   "RUN_TAG": "e1-2026-12-26"
+  }
+ },
+ "diff_added": 425,
+ "diff_deleted": 398,
+ "diff_files": 4
+}

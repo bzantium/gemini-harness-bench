@@ -1,0 +1,20 @@
+diff --git a/src/cachetools/__init__.py b/src/cachetools/__init__.py
+index caada50..31cb608 100644
+--- a/src/cachetools/__init__.py
++++ b/src/cachetools/__init__.py
+@@ -593,8 +593,14 @@ class TTLCache(_TimedCache):
+         else:
+             links.move_to_end(key)
+             link.unlink()
++        # Keep links sorted by expiration time.  A non-monotonic timer
++        # must not let an item expire before one that was set earlier.
++        root = self.__root
++        prev = root.prev
++        if prev is not root and expires < prev.expires:
++            expires = prev.expires
+         link.expires = expires
+-        link.insert(self.__root)
++        link.insert(root)
+ 
+     def __delitem__(self, key, cache_delitem=Cache.__delitem__):
+         cache_delitem(self, key)

@@ -1,0 +1,15 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index 9c56ab3..7b04228 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -455,7 +455,9 @@ class peekable:
+             stop = maxsize if (index.stop is None) else index.stop
+         elif step < 0:
+             start = -1 if (index.start is None) else index.start
+-            stop = (-maxsize - 1) if (index.stop is None) else index.stop
++            # An omitted stop with a negative step slices down to index 0,
++            # so it does not require caching the rest of the iterable.
++            stop = 0 if (index.stop is None) else index.stop
+         else:
+             raise ValueError('slice step cannot be zero')
+ 

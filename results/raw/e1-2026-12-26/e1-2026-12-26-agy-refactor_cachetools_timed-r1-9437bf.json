@@ -1,0 +1,67 @@
+{
+ "harness": "agy",
+ "task": "refactor_cachetools_timed",
+ "rep": 1,
+ "effort": "high",
+ "rc": 0,
+ "timeout_s": 1200,
+ "cmd": [
+  "~/.local/bin/agy",
+  "-p",
+  "<prompt>",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "1200s",
+  "--model",
+  "gemini-4-neon-high"
+ ],
+ "wall_s": 280.2,
+ "passed": true,
+ "check_rc": 0,
+ "tampered": [],
+ "check_tail": "refactor ok\n........................................................ [ 11%]\n...................................................................... [ 25%]\n................................................................ [ 38%]\n........................................................ [ 49%]\n............................................................................................................ [ 70%]\n..................................................................................................................................................                                                               [100%]\n500 passed, 158 subtests passed in 0.52s\n",
+ "diff_stat": " src/cachetools/__init__.py  | 425 +-------------------------------------------\n src/cachetools/__init__.pyi |  63 +------\n 2 files changed, 5 insertions(+), 483 deletions(-)\n",
+ "run_dir": "e1-2026-12-26-agy-refactor_cachetools_timed-r1-9437bf",
+ "proxy_calls": [],
+ "backend": "plan",
+ "final_text": "Moved `_TimedCache`, `TTLCache`, and `TLRUCache` (along with their nested helpers `_Timer`, `_Link`, and `_Item`, and their timed-only imports `functools`, `heapq`, and `time`) out of [src/cachetools/\\_\\_init\\_\\_.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-refactor_cachetools_timed-r1-9437bf/ws/src/cachetools/__init__.py) into [src/cachetools/\\_timed.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-refactor_cachetools_timed-r1-9437bf/ws/src/cachetools/_timed.py), and updated the corresponding type stubs.\n\n### Changes\n- Created [src/cachetools/\\_timed.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-refactor_cachetools_timed-r1-9437bf/ws/src/cachetools/_timed.py) containing `_TimedCache`, `TTLCache`, and `TLRUCache` (importing `Cache` from `.`, plus `collections`, `functools`, `heapq`, and `time`).\n- Updated [src/cachetools/\\_\\_init\\_\\_.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-refactor_cachetools_timed-r1-9437bf/ws/src/cachetools/__init__.py) to remove `_TimedCache`, `TTLCache`, `TLRUCache`, and the now-unused `functools`, `heapq`, and `time` imports, and re-export `TLRUCache` and `TTLCache` from `._timed` (after `Cache` is defined to avoid circular imports).\n- Created [src/cachetools/\\_timed.pyi](file://~/.cache/ghb-runs/e1-2026-12-26-agy-refactor_cachetools_timed-r1-9437bf/ws/src/cachetools/_timed.pyi) and updated [src/cachetools/\\_\\_init\\_\\_.pyi](file://~/.cache/ghb-runs/e1-2026-12-26-agy-refactor_cachetools_timed-r1-9437bf/ws/src/cachetools/__init__.pyi) to mirror the split and re-export `TLRUCache` and `TTLCache`.\n\n### Verification\n- Ran `python -m pytest`: **500 passed**.\n- Verified both `from cachetools import TTLCache, TLRUCache` and direct `from cachetools._timed import _TimedCache, TTLCache, TLRUCache` imports, as well as pure-Python `pickle._Pickler` round-trips across protocols 2\u20135. No test files were modified.\n",
+ "harness_usage": {
+  "first_step_usage": {
+   "input_tokens": 13646,
+   "output_tokens": 495,
+   "thinking_tokens": 233,
+   "cache_read_tokens": 0,
+   "total_tokens": 14141
+  },
+  "input_tokens": 173713,
+  "output_tokens": 30394,
+  "thinking_tokens": 16954,
+  "cache_read_tokens": 1026613,
+  "total_tokens": 204107,
+  "num_turns": 1,
+  "status": "SUCCESS"
+ },
+ "_run": {
+  "harness": "agy",
+  "task": "refactor_cachetools_timed",
+  "rep": 1,
+  "effort": "high"
+ },
+ "_meta": {
+  "git_sha": "54fc025-dirty",
+  "time": "2026-12-27T00:53:15+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {
+   "RUN_TAG": "e1-2026-12-26"
+  }
+ },
+ "diff_added": 504,
+ "diff_deleted": 483,
+ "diff_files": 4
+}

@@ -1,0 +1,69 @@
+{
+ "harness": "agy",
+ "task": "qa_click_missing",
+ "rep": 2,
+ "effort": "high",
+ "rc": 0,
+ "timeout_s": 1200,
+ "cmd": [
+  "~/.local/bin/agy",
+  "-p",
+  "<prompt>",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "1200s",
+  "--model",
+  "gemini-4-neon-high"
+ ],
+ "wall_s": 24.4,
+ "passed": true,
+ "check_rc": 0,
+ "tampered": [],
+ "missing_patterns": [],
+ "changed_files": "",
+ "check_tail": "",
+ "diff_stat": "",
+ "run_dir": "e1-2026-12-26-agy-qa_click_missing-r2-ee9c55",
+ "proxy_calls": [],
+ "backend": "plan",
+ "final_text": "When a Click command is invoked without a required option:\n\n- **Exception class:** `MissingParameter` (specifically `click.exceptions.MissingParameter`), raised by `Parameter.process_value()` in [core.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-qa_click_missing-r2-ee9c55/ws/src/click/core.py#L3231-L3232).\n- **Process exit code:** `2`\n- **File where the exit code is defined:** [src/click/exceptions.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-qa_click_missing-r2-ee9c55/ws/src/click/exceptions.py#L78), where `UsageError.exit_code = 2` is defined and inherited by `MissingParameter` via `MissingParameter -> BadParameter -> UsageError` ([exceptions.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-qa_click_missing-r2-ee9c55/ws/src/click/exceptions.py#L69-L170)). `Command.main()` catches `ClickException` and passes `e.exit_code` to `sys.exit()` ([core.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-qa_click_missing-r2-ee9c55/ws/src/click/core.py#L2044-L2059)).\n",
+ "harness_usage": {
+  "first_step_usage": {
+   "input_tokens": 11638,
+   "output_tokens": 159,
+   "thinking_tokens": 108,
+   "cache_read_tokens": 0,
+   "total_tokens": 11797
+  },
+  "input_tokens": 23377,
+  "output_tokens": 1278,
+  "thinking_tokens": 517,
+  "cache_read_tokens": 37896,
+  "total_tokens": 24655,
+  "num_turns": 1,
+  "status": "SUCCESS"
+ },
+ "_run": {
+  "harness": "agy",
+  "task": "qa_click_missing",
+  "rep": 2,
+  "effort": "high"
+ },
+ "_meta": {
+  "git_sha": "54fc025-dirty",
+  "time": "2026-12-27T04:13:35+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {
+   "RUN_TAG": "e1-2026-12-26"
+  }
+ },
+ "diff_added": 0,
+ "diff_deleted": 0,
+ "diff_files": 0
+}

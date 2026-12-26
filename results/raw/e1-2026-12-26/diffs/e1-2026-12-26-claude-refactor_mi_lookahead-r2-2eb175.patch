@@ -1,0 +1,893 @@
+diff --git a/more_itertools/_lookahead.py b/more_itertools/_lookahead.py
+new file mode 100644
+index 0000000..ca5d32e
+--- /dev/null
++++ b/more_itertools/_lookahead.py
+@@ -0,0 +1,373 @@
++import types
++
++from collections import deque
++from itertools import islice
++from sys import maxsize
++
++from .recipes import _marker, consume
++
++__all__ = ['peekable', 'seekable']
++
++
++class peekable:
++    """Wrap an iterator to allow lookahead and prepending elements.
++
++    Call :meth:`peek` on the result to get the value that will be returned
++    by :func:`next`. This won't advance the iterator:
++
++        >>> p = peekable(['a', 'b'])
++        >>> p.peek()
++        'a'
++        >>> next(p)
++        'a'
++
++    Pass :meth:`peek` a default value to return that instead of raising
++    ``StopIteration`` when the iterator is exhausted.
++
++        >>> p = peekable([])
++        >>> p.peek('hi')
++        'hi'
++
++    peekables also offer a :meth:`prepend` method, which "inserts" items
++    at the head of the iterable:
++
++        >>> p = peekable([1, 2, 3])
++        >>> p.prepend(10, 11, 12)
++        >>> next(p)
++        10
++        >>> p.peek()
++        11
++        >>> list(p)
++        [11, 12, 1, 2, 3]
++
++    peekables can be indexed. Index 0 is the item that will be returned by
++    :func:`next`, index 1 is the item after that, and so on:
++    The values up to the given index will be cached.
++
++        >>> p = peekable(['a', 'b', 'c', 'd'])
++        >>> p[0]
++        'a'
++        >>> p[1]
++        'b'
++        >>> next(p)
++        'a'
++
++    Negative indexes are supported, but be aware that they will cache the
++    remaining items in the source iterator, which may require significant
++    storage.
++
++    To check whether a peekable is exhausted, check its truth value:
++
++        >>> p = peekable(['a', 'b'])
++        >>> if p:  # peekable has items
++        ...     list(p)
++        ['a', 'b']
++        >>> if not p:  # peekable is exhausted
++        ...     list(p)
++        []
++
++    """
++
++    def __init__(self, iterable):
++        self._it = iter(iterable)
++        self._cache = deque()
++
++    def __iter__(self):
++        return self
++
++    def __bool__(self):
++        try:
++            self.peek()
++        except StopIteration:
++            return False
++        return True
++
++    def peek(self, default=_marker):
++        """Return the item that will be next returned from ``next()``.
++
++        Return ``default`` if there are no items left. If ``default`` is not
++        provided, raise ``StopIteration``.
++
++        """
++        if not self._cache:
++            try:
++                self._cache.append(next(self._it))
++            except StopIteration:
++                if default is _marker:
++                    raise
++                return default
++        return self._cache[0]
++
++    def prepend(self, *items):
++        """Stack up items to be the next ones returned from ``next()`` or
++        ``self.peek()``. The items will be returned in
++        first in, first out order::
++
++            >>> p = peekable([1, 2, 3])
++            >>> p.prepend(10, 11, 12)
++            >>> next(p)
++            10
++            >>> list(p)
++            [11, 12, 1, 2, 3]
++
++        It is possible, by prepending items, to "resurrect" a peekable that
++        previously raised ``StopIteration``.
++
++            >>> p = peekable([])
++            >>> next(p)
++            Traceback (most recent call last):
++              ...
++            StopIteration
++            >>> p.prepend(1)
++            >>> next(p)
++            1
++            >>> next(p)
++            Traceback (most recent call last):
++              ...
++            StopIteration
++
++        """
++        self._cache.extendleft(reversed(items))
++
++    __class_getitem__ = classmethod(types.GenericAlias)
++
++    def __next__(self):
++        if self._cache:
++            return self._cache.popleft()
++
++        return next(self._it)
++
++    def _get_slice(self, index):
++        # Normalize the slice's arguments
++        step = 1 if (index.step is None) else index.step
++        if step > 0:
++            start = 0 if (index.start is None) else index.start
++            stop = maxsize if (index.stop is None) else index.stop
++        elif step < 0:
++            start = -1 if (index.start is None) else index.start
++            stop = (-maxsize - 1) if (index.stop is None) else index.stop
++        else:
++            raise ValueError('slice step cannot be zero')
++
++        # If either the start or stop index is negative, we'll need to cache
++        # the rest of the iterable in order to slice from the right side.
++        # When step < 0 and stop is None, the slice stops at index 0 rather than
++        # indexing from the right, so only items up to start must be cached.
++        has_negative_index = (
++            (index.start is not None and index.start < 0)
++            or (index.stop is not None and index.stop < 0)
++            or (step < 0 and index.start is None)
++        )
++        if has_negative_index:
++            self._cache.extend(self._it)
++        # Otherwise we'll need to find the rightmost index and cache to that
++        # point.
++        else:
++            rightmost = (
++                start
++                if (step < 0 and index.stop is None)
++                else max(start, stop)
++            )
++            n = min(rightmost + 1, maxsize)
++            cache_len = len(self._cache)
++            if n >= cache_len:
++                self._cache.extend(islice(self._it, n - cache_len))
++
++        return list(self._cache)[index]
++
++    def __getitem__(self, index):
++        if isinstance(index, slice):
++            return self._get_slice(index)
++
++        cache_len = len(self._cache)
++        if index < 0:
++            self._cache.extend(self._it)
++        elif index >= cache_len:
++            self._cache.extend(islice(self._it, index + 1 - cache_len))
++
++        return self._cache[index]
++
++
++class seekable:
++    """Wrap an iterator to allow for seeking backward and forward. This
++    progressively caches the items in the source iterable so they can be
++    re-visited.
++
++    Call :meth:`seek` with an index to seek to that position in the source
++    iterable.
++
++    To "reset" an iterator, seek to ``0``:
++
++        >>> from itertools import count
++        >>> it = seekable((str(n) for n in count()))
++        >>> next(it), next(it), next(it)
++        ('0', '1', '2')
++        >>> it.seek(0)
++        >>> next(it), next(it), next(it)
++        ('0', '1', '2')
++
++    You can also seek forward:
++
++        >>> it = seekable((str(n) for n in range(20)))
++        >>> it.seek(10)
++        >>> next(it)
++        '10'
++        >>> it.seek(20)  # Seeking past the end of the source isn't a problem
++        >>> list(it)
++        []
++        >>> it.seek(0)  # Resetting works even after hitting the end
++        >>> next(it)
++        '0'
++
++    Call :meth:`relative_seek` to seek relative to the source iterator's
++    current position.
++
++        >>> it = seekable((str(n) for n in range(20)))
++        >>> next(it), next(it), next(it)
++        ('0', '1', '2')
++        >>> it.relative_seek(2)
++        >>> next(it)
++        '5'
++        >>> it.relative_seek(-3)  # Source is at '6', we move back to '3'
++        >>> next(it)
++        '3'
++        >>> it.relative_seek(-3)  # Source is at '4', we move back to '1'
++        >>> next(it)
++        '1'
++
++
++    Call :meth:`peek` to look ahead one item without advancing the iterator:
++
++        >>> it = seekable('1234')
++        >>> it.peek()
++        '1'
++        >>> list(it)
++        ['1', '2', '3', '4']
++        >>> it.peek(default='empty')
++        'empty'
++
++    Before the iterator is at its end, calling :func:`bool` on it will return
++    ``True``. After it will return ``False``:
++
++        >>> it = seekable('5678')
++        >>> bool(it)
++        True
++        >>> list(it)
++        ['5', '6', '7', '8']
++        >>> bool(it)
++        False
++
++    You may view the contents of the cache with the :meth:`elements` method.
++    That returns a :class:`SequenceView`, a view that updates automatically:
++
++        >>> it = seekable((str(n) for n in range(10)))
++        >>> next(it), next(it), next(it)
++        ('0', '1', '2')
++        >>> elements = it.elements()
++        >>> elements
++        SequenceView(['0', '1', '2'])
++        >>> next(it)
++        '3'
++        >>> elements
++        SequenceView(['0', '1', '2', '3'])
++
++    Indexing the :class:`seekable` directly returns items from the cache:
++
++        >>> it = seekable((str(n) for n in range(10)))
++        >>> next(it), next(it), next(it)
++        ('0', '1', '2')
++        >>> it[-1]
++        '2'
++        >>> it[0]
++        '0'
++
++    By default, the cache grows as the source iterable progresses, so beware of
++    wrapping very large or infinite iterables. Supply *maxlen* to limit the
++    size of the cache (this of course limits how far back you can seek).
++
++        >>> from itertools import count
++        >>> it = seekable((str(n) for n in count()), maxlen=2)
++        >>> next(it), next(it), next(it), next(it)
++        ('0', '1', '2', '3')
++        >>> list(it.elements())
++        ['2', '3']
++        >>> it.seek(0)
++        >>> next(it), next(it), next(it), next(it)
++        ('2', '3', '4', '5')
++        >>> next(it)
++        '6'
++
++    """
++
++    def __init__(self, iterable, maxlen=None):
++        self._maxlen_zero = maxlen == 0
++        self._source = (
++            peekable(iterable) if self._maxlen_zero else iter(iterable)
++        )
++        if maxlen is None:
++            self._cache = []
++        else:
++            self._cache = deque([], maxlen)
++        self._index = None
++
++    def __iter__(self):
++        return self
++
++    def __next__(self):
++        if self._index is not None:
++            try:
++                item = self._cache[self._index]
++            except IndexError:
++                self._index = None
++            else:
++                self._index += 1
++                return item
++
++        item = next(self._source)
++        self._cache.append(item)
++        return item
++
++    def __bool__(self):
++        try:
++            self.peek()
++        except StopIteration:
++            return False
++        return True
++
++    def peek(self, default=_marker):
++        if self._maxlen_zero:
++            return self._source.peek(default)
++        try:
++            peeked = next(self)
++        except StopIteration:
++            if default is _marker:
++                raise
++            return default
++        if self._index is None:
++            self._index = len(self._cache)
++        self._index -= 1
++        return peeked
++
++    def elements(self):
++        from .more import SequenceView
++
++        return SequenceView(self._cache)
++
++    def seek(self, index):
++        self._index = index
++        remainder = index - len(self._cache)
++        if remainder > 0:
++            consume(self, remainder)
++            # Keep the requested position when the source is exhausted before
++            # reaching it. This lets relative_seek() remain relative to the
++            # position requested by the caller.
++            self._index = index
++
++    def relative_seek(self, count):
++        if self._index is None:
++            self._index = len(self._cache)
++
++        self.seek(max(self._index + count, 0))
++
++    def __getitem__(self, index):
++        return self._cache[index]
+diff --git a/more_itertools/_lookahead.pyi b/more_itertools/_lookahead.pyi
+new file mode 100644
+index 0000000..e0134ab
+--- /dev/null
++++ b/more_itertools/_lookahead.pyi
+@@ -0,0 +1,47 @@
++"""Stubs for more_itertools._lookahead"""
++
++import types
++
++from collections.abc import Iterable, Iterator
++from typing import Any, Generic, Self, TypeVar, overload
++
++from .more import SequenceView
++
++__all__ = ['peekable', 'seekable']
++
++_T = TypeVar('_T')
++_U = TypeVar('_U')
++_T_co = TypeVar('_T_co', covariant=True)
++
++class peekable(Generic[_T], Iterator[_T]):
++    def __init__(self, iterable: Iterable[_T]) -> None: ...
++    def __iter__(self) -> Self: ...
++    def __bool__(self) -> bool: ...
++    @overload
++    def peek(self) -> _T: ...
++    @overload
++    def peek(self, default: _U) -> _T | _U: ...
++    def prepend(self, *items: _T) -> None: ...
++    def __next__(self) -> _T: ...
++    @overload
++    def __getitem__(self, index: int) -> _T: ...
++    @overload
++    def __getitem__(self, index: slice) -> list[_T]: ...
++    @classmethod
++    def __class_getitem__(cls, item: Any, /) -> types.GenericAlias: ...
++
++class seekable(Generic[_T_co], Iterator[_T_co]):
++    def __init__(
++        self, iterable: Iterable[_T_co], maxlen: int | None = ...
++    ) -> None: ...
++    def __iter__(self) -> Self: ...
++    def __next__(self) -> _T_co: ...
++    def __bool__(self) -> bool: ...
++    @overload
++    def peek(self) -> _T_co: ...
++    @overload
++    def peek(self, default: _U) -> _T_co | _U: ...
++    def elements(self) -> SequenceView[_T_co]: ...
++    def seek(self, index: int) -> None: ...
++    def relative_seek(self, count: int) -> None: ...
++    def __getitem__(self, index: int) -> _T_co: ...
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index 392a01b..aa31eb2 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -1,7 +1,6 @@
+ __lazy_modules__ = frozenset({'queue', 'threading'})
+ 
+ import math
+-import types
+ 
+ from collections import Counter, defaultdict, deque
+ from collections.abc import Sequence
+@@ -39,10 +38,10 @@ from operator import (
+     sub,
+     gt,
+ )
+-from sys import maxsize
+ from time import monotonic
+ from threading import Lock
+ 
++from ._lookahead import peekable, seekable
+ from .recipes import (
+     _marker,
+     consume,
+@@ -319,185 +318,6 @@ def nth_or_last(iterable, n, default=_marker):
+     return last(islice(iterable, n + 1), default=default)
+ 
+ 
+-class peekable:
+-    """Wrap an iterator to allow lookahead and prepending elements.
+-
+-    Call :meth:`peek` on the result to get the value that will be returned
+-    by :func:`next`. This won't advance the iterator:
+-
+-        >>> p = peekable(['a', 'b'])
+-        >>> p.peek()
+-        'a'
+-        >>> next(p)
+-        'a'
+-
+-    Pass :meth:`peek` a default value to return that instead of raising
+-    ``StopIteration`` when the iterator is exhausted.
+-
+-        >>> p = peekable([])
+-        >>> p.peek('hi')
+-        'hi'
+-
+-    peekables also offer a :meth:`prepend` method, which "inserts" items
+-    at the head of the iterable:
+-
+-        >>> p = peekable([1, 2, 3])
+-        >>> p.prepend(10, 11, 12)
+-        >>> next(p)
+-        10
+-        >>> p.peek()
+-        11
+-        >>> list(p)
+-        [11, 12, 1, 2, 3]
+-
+-    peekables can be indexed. Index 0 is the item that will be returned by
+-    :func:`next`, index 1 is the item after that, and so on:
+-    The values up to the given index will be cached.
+-
+-        >>> p = peekable(['a', 'b', 'c', 'd'])
+-        >>> p[0]
+-        'a'
+-        >>> p[1]
+-        'b'
+-        >>> next(p)
+-        'a'
+-
+-    Negative indexes are supported, but be aware that they will cache the
+-    remaining items in the source iterator, which may require significant
+-    storage.
+-
+-    To check whether a peekable is exhausted, check its truth value:
+-
+-        >>> p = peekable(['a', 'b'])
+-        >>> if p:  # peekable has items
+-        ...     list(p)
+-        ['a', 'b']
+-        >>> if not p:  # peekable is exhausted
+-        ...     list(p)
+-        []
+-
+-    """
+-
+-    def __init__(self, iterable):
+-        self._it = iter(iterable)
+-        self._cache = deque()
+-
+-    def __iter__(self):
+-        return self
+-
+-    def __bool__(self):
+-        try:
+-            self.peek()
+-        except StopIteration:
+-            return False
+-        return True
+-
+-    def peek(self, default=_marker):
+-        """Return the item that will be next returned from ``next()``.
+-
+-        Return ``default`` if there are no items left. If ``default`` is not
+-        provided, raise ``StopIteration``.
+-
+-        """
+-        if not self._cache:
+-            try:
+-                self._cache.append(next(self._it))
+-            except StopIteration:
+-                if default is _marker:
+-                    raise
+-                return default
+-        return self._cache[0]
+-
+-    def prepend(self, *items):
+-        """Stack up items to be the next ones returned from ``next()`` or
+-        ``self.peek()``. The items will be returned in
+-        first in, first out order::
+-
+-            >>> p = peekable([1, 2, 3])
+-            >>> p.prepend(10, 11, 12)
+-            >>> next(p)
+-            10
+-            >>> list(p)
+-            [11, 12, 1, 2, 3]
+-
+-        It is possible, by prepending items, to "resurrect" a peekable that
+-        previously raised ``StopIteration``.
+-
+-            >>> p = peekable([])
+-            >>> next(p)
+-            Traceback (most recent call last):
+-              ...
+-            StopIteration
+-            >>> p.prepend(1)
+-            >>> next(p)
+-            1
+-            >>> next(p)
+-            Traceback (most recent call last):
+-              ...
+-            StopIteration
+-
+-        """
+-        self._cache.extendleft(reversed(items))
+-
+-    __class_getitem__ = classmethod(types.GenericAlias)
+-
+-    def __next__(self):
+-        if self._cache:
+-            return self._cache.popleft()
+-
+-        return next(self._it)
+-
+-    def _get_slice(self, index):
+-        # Normalize the slice's arguments
+-        step = 1 if (index.step is None) else index.step
+-        if step > 0:
+-            start = 0 if (index.start is None) else index.start
+-            stop = maxsize if (index.stop is None) else index.stop
+-        elif step < 0:
+-            start = -1 if (index.start is None) else index.start
+-            stop = (-maxsize - 1) if (index.stop is None) else index.stop
+-        else:
+-            raise ValueError('slice step cannot be zero')
+-
+-        # If either the start or stop index is negative, we'll need to cache
+-        # the rest of the iterable in order to slice from the right side.
+-        # When step < 0 and stop is None, the slice stops at index 0 rather than
+-        # indexing from the right, so only items up to start must be cached.
+-        has_negative_index = (
+-            (index.start is not None and index.start < 0)
+-            or (index.stop is not None and index.stop < 0)
+-            or (step < 0 and index.start is None)
+-        )
+-        if has_negative_index:
+-            self._cache.extend(self._it)
+-        # Otherwise we'll need to find the rightmost index and cache to that
+-        # point.
+-        else:
+-            rightmost = (
+-                start
+-                if (step < 0 and index.stop is None)
+-                else max(start, stop)
+-            )
+-            n = min(rightmost + 1, maxsize)
+-            cache_len = len(self._cache)
+-            if n >= cache_len:
+-                self._cache.extend(islice(self._it, n - cache_len))
+-
+-        return list(self._cache)[index]
+-
+-    def __getitem__(self, index):
+-        if isinstance(index, slice):
+-            return self._get_slice(index)
+-
+-        cache_len = len(self._cache)
+-        if index < 0:
+-            self._cache.extend(self._it)
+-        elif index >= cache_len:
+-            self._cache.extend(islice(self._it, index + 1 - cache_len))
+-
+-        return self._cache[index]
+-
+-
+ def consumer(func):
+     """Decorator that automatically advances a PEP-342-style "reverse iterator"
+     to its first yield point so you don't have to call ``next()`` on it
+@@ -3011,189 +2831,6 @@ class SequenceView(Sequence):
+         return f'{self.__class__.__name__}({self._target!r})'
+ 
+ 
+-class seekable:
+-    """Wrap an iterator to allow for seeking backward and forward. This
+-    progressively caches the items in the source iterable so they can be
+-    re-visited.
+-
+-    Call :meth:`seek` with an index to seek to that position in the source
+-    iterable.
+-
+-    To "reset" an iterator, seek to ``0``:
+-
+-        >>> from itertools import count
+-        >>> it = seekable((str(n) for n in count()))
+-        >>> next(it), next(it), next(it)
+-        ('0', '1', '2')
+-        >>> it.seek(0)
+-        >>> next(it), next(it), next(it)
+-        ('0', '1', '2')
+-
+-    You can also seek forward:
+-
+-        >>> it = seekable((str(n) for n in range(20)))
+-        >>> it.seek(10)
+-        >>> next(it)
+-        '10'
+-        >>> it.seek(20)  # Seeking past the end of the source isn't a problem
+-        >>> list(it)
+-        []
+-        >>> it.seek(0)  # Resetting works even after hitting the end
+-        >>> next(it)
+-        '0'
+-
+-    Call :meth:`relative_seek` to seek relative to the source iterator's
+-    current position.
+-
+-        >>> it = seekable((str(n) for n in range(20)))
+-        >>> next(it), next(it), next(it)
+-        ('0', '1', '2')
+-        >>> it.relative_seek(2)
+-        >>> next(it)
+-        '5'
+-        >>> it.relative_seek(-3)  # Source is at '6', we move back to '3'
+-        >>> next(it)
+-        '3'
+-        >>> it.relative_seek(-3)  # Source is at '4', we move back to '1'
+-        >>> next(it)
+-        '1'
+-
+-
+-    Call :meth:`peek` to look ahead one item without advancing the iterator:
+-
+-        >>> it = seekable('1234')
+-        >>> it.peek()
+-        '1'
+-        >>> list(it)
+-        ['1', '2', '3', '4']
+-        >>> it.peek(default='empty')
+-        'empty'
+-
+-    Before the iterator is at its end, calling :func:`bool` on it will return
+-    ``True``. After it will return ``False``:
+-
+-        >>> it = seekable('5678')
+-        >>> bool(it)
+-        True
+-        >>> list(it)
+-        ['5', '6', '7', '8']
+-        >>> bool(it)
+-        False
+-
+-    You may view the contents of the cache with the :meth:`elements` method.
+-    That returns a :class:`SequenceView`, a view that updates automatically:
+-
+-        >>> it = seekable((str(n) for n in range(10)))
+-        >>> next(it), next(it), next(it)
+-        ('0', '1', '2')
+-        >>> elements = it.elements()
+-        >>> elements
+-        SequenceView(['0', '1', '2'])
+-        >>> next(it)
+-        '3'
+-        >>> elements
+-        SequenceView(['0', '1', '2', '3'])
+-
+-    Indexing the :class:`seekable` directly returns items from the cache:
+-
+-        >>> it = seekable((str(n) for n in range(10)))
+-        >>> next(it), next(it), next(it)
+-        ('0', '1', '2')
+-        >>> it[-1]
+-        '2'
+-        >>> it[0]
+-        '0'
+-
+-    By default, the cache grows as the source iterable progresses, so beware of
+-    wrapping very large or infinite iterables. Supply *maxlen* to limit the
+-    size of the cache (this of course limits how far back you can seek).
+-
+-        >>> from itertools import count
+-        >>> it = seekable((str(n) for n in count()), maxlen=2)
+-        >>> next(it), next(it), next(it), next(it)
+-        ('0', '1', '2', '3')
+-        >>> list(it.elements())
+-        ['2', '3']
+-        >>> it.seek(0)
+-        >>> next(it), next(it), next(it), next(it)
+-        ('2', '3', '4', '5')
+-        >>> next(it)
+-        '6'
+-
+-    """
+-
+-    def __init__(self, iterable, maxlen=None):
+-        self._maxlen_zero = maxlen == 0
+-        self._source = (
+-            peekable(iterable) if self._maxlen_zero else iter(iterable)
+-        )
+-        if maxlen is None:
+-            self._cache = []
+-        else:
+-            self._cache = deque([], maxlen)
+-        self._index = None
+-
+-    def __iter__(self):
+-        return self
+-
+-    def __next__(self):
+-        if self._index is not None:
+-            try:
+-                item = self._cache[self._index]
+-            except IndexError:
+-                self._index = None
+-            else:
+-                self._index += 1
+-                return item
+-
+-        item = next(self._source)
+-        self._cache.append(item)
+-        return item
+-
+-    def __bool__(self):
+-        try:
+-            self.peek()
+-        except StopIteration:
+-            return False
+-        return True
+-
+-    def peek(self, default=_marker):
+-        if self._maxlen_zero:
+-            return self._source.peek(default)
+-        try:
+-            peeked = next(self)
+-        except StopIteration:
+-            if default is _marker:
+-                raise
+-            return default
+-        if self._index is None:
+-            self._index = len(self._cache)
+-        self._index -= 1
+-        return peeked
+-
+-    def elements(self):
+-        return SequenceView(self._cache)
+-
+-    def seek(self, index):
+-        self._index = index
+-        remainder = index - len(self._cache)
+-        if remainder > 0:
+-            consume(self, remainder)
+-            # Keep the requested position when the source is exhausted before
+-            # reaching it. This lets relative_seek() remain relative to the
+-            # position requested by the caller.
+-            self._index = index
+-
+-    def relative_seek(self, count):
+-        if self._index is None:
+-            self._index = len(self._cache)
+-
+-        self.seek(max(self._index + count, 0))
+-
+-    def __getitem__(self, index):
+-        return self._cache[index]
+-
+-
+ class run_length:
+     """
+     :func:`run_length.encode` compresses an iterable with run-length encoding.
+diff --git a/more_itertools/more.pyi b/more_itertools/more.pyi
+index 91340d9..8c3a8a4 100644
+--- a/more_itertools/more.pyi
++++ b/more_itertools/more.pyi
+@@ -31,6 +31,8 @@ from _typeshed import (
+     Viewable as _SizedIterable,
+ )
+ 
++from ._lookahead import peekable as peekable, seekable as seekable
++
+ __all__ = [
+     'AbortThread',
+     'SequenceView',
+@@ -189,24 +191,6 @@ def last(iterable: Iterable[_T], default: _U) -> _T | _U: ...
+ def nth_or_last(iterable: Iterable[_T], n: int) -> _T: ...
+ @overload
+ def nth_or_last(iterable: Iterable[_T], n: int, default: _U) -> _T | _U: ...
+-
+-class peekable(Generic[_T], Iterator[_T]):
+-    def __init__(self, iterable: Iterable[_T]) -> None: ...
+-    def __iter__(self) -> Self: ...
+-    def __bool__(self) -> bool: ...
+-    @overload
+-    def peek(self) -> _T: ...
+-    @overload
+-    def peek(self, default: _U) -> _T | _U: ...
+-    def prepend(self, *items: _T) -> None: ...
+-    def __next__(self) -> _T: ...
+-    @overload
+-    def __getitem__(self, index: int) -> _T: ...
+-    @overload
+-    def __getitem__(self, index: slice) -> list[_T]: ...
+-    @classmethod
+-    def __class_getitem__(cls, item: Any, /) -> types.GenericAlias: ...
+-
+ def consumer(func: _GenFn) -> _GenFn: ...
+ def ilen(iterable: Iterable[_T]) -> int: ...
+ def iterate(func: Callable[[_T], _T], start: _T) -> Iterator[_T]: ...
+@@ -631,22 +615,6 @@ class SequenceView(Generic[_T_co], Sequence[_T_co]):
+     def __getitem__(self, index: slice) -> Sequence[_T_co]: ...
+     def __len__(self) -> int: ...
+ 
+-class seekable(Generic[_T_co], Iterator[_T_co]):
+-    def __init__(
+-        self, iterable: Iterable[_T_co], maxlen: int | None = ...
+-    ) -> None: ...
+-    def __iter__(self) -> Self: ...
+-    def __next__(self) -> _T_co: ...
+-    def __bool__(self) -> bool: ...
+-    @overload
+-    def peek(self) -> _T_co: ...
+-    @overload
+-    def peek(self, default: _U) -> _T_co | _U: ...
+-    def elements(self) -> SequenceView[_T_co]: ...
+-    def seek(self, index: int) -> None: ...
+-    def relative_seek(self, count: int) -> None: ...
+-    def __getitem__(self, index: int) -> _T_co: ...
+-
+ class run_length:
+     @staticmethod
+     def encode(iterable: Iterable[_T]) -> Iterator[tuple[_T, int]]: ...

@@ -1,0 +1,22 @@
+diff --git a/data.py b/data.py
+index 0f0cc37..43332cb 100644
+--- a/data.py
++++ b/data.py
+@@ -6,8 +6,8 @@ import jax.numpy as jnp
+ def epoch_batches(key, x, batch_size):
+     """Yield the batches of one epoch in a random order."""
+     n = x.shape[0]
++    perm = jax.random.permutation(key, n)
+     for start in range(0, n, batch_size):
+-        perm = jax.random.permutation(jax.random.fold_in(key, start), n)
+         idx = perm[start:start + batch_size]
+         yield x[idx]
+ 
+@@ -21,5 +21,6 @@ def train_masks(key, x, steps, rate=0.5):
+     """The dropout pattern applied at each training step (for inspection)."""
+     masks = []
+     for _ in range(steps):
+-        masks.append(dropout(key, jnp.ones_like(x), rate) > 0)
++        key, step_key = jax.random.split(key)
++        masks.append(dropout(step_key, jnp.ones_like(x), rate) > 0)
+     return masks

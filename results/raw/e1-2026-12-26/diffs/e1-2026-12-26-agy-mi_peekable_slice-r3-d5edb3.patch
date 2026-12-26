@@ -1,0 +1,59 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index 9c56ab3..0f46f40 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -450,25 +450,43 @@ class peekable:
+     def _get_slice(self, index):
+         # Normalize the slice's arguments
+         step = 1 if (index.step is None) else index.step
++        start = index.start
++        stop = index.stop
++
++        # If a slice depends on the end of the iterable (negative index, or
++        # omitted stop with positive step, or omitted start with negative
++        # step), we need to cache the rest of the iterable.
+         if step > 0:
+-            start = 0 if (index.start is None) else index.start
+-            stop = maxsize if (index.stop is None) else index.stop
++            if (
++                (start is not None and start < 0)
++                or (stop is None)
++                or (stop < 0)
++            ):
++                n = None
++            else:
++                start = 0 if (start is None) else start
++                n = min(stop, maxsize) if start < stop else 0
+         elif step < 0:
+-            start = -1 if (index.start is None) else index.start
+-            stop = (-maxsize - 1) if (index.stop is None) else index.stop
++            if (
++                (start is None)
++                or (start < 0)
++                or (stop is not None and stop < 0)
++            ):
++                n = None
++            else:
++                n = (
++                    min(start + 1, maxsize)
++                    if (stop is None or start > stop)
++                    else 0
++                )
+         else:
+             raise ValueError('slice step cannot be zero')
+ 
+-        # If either the start or stop index is negative, we'll need to cache
+-        # the rest of the iterable in order to slice from the right side.
+-        if (start < 0) or (stop < 0):
++        if n is None:
+             self._cache.extend(self._it)
+-        # Otherwise we'll need to find the rightmost index and cache to that
+-        # point.
+         else:
+-            n = min(max(start, stop) + 1, maxsize)
+             cache_len = len(self._cache)
+-            if n >= cache_len:
++            if n > cache_len:
+                 self._cache.extend(islice(self._it, n - cache_len))
+ 
+         return list(self._cache)[index]

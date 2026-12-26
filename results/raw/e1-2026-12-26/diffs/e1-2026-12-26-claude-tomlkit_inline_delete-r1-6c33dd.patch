@@ -1,0 +1,108 @@
+diff --git a/tomlkit/container.py b/tomlkit/container.py
+index 924091a..d26fe28 100644
+--- a/tomlkit/container.py
++++ b/tomlkit/container.py
+@@ -567,9 +567,13 @@ class Container(_CustomDict):  # type: ignore[type-arg]
+             index_list = list(index)
+             index_list.remove(idx)
+             if len(index_list) == 1:
+-                self._map[key] = index_list.pop()
++                remaining_idx = index_list.pop()
++                self._map[key] = remaining_idx
++                self._out_of_order_keys.discard(key)
++                dict.__setitem__(self, key.key, self._body[remaining_idx][1].value)
+             else:
+                 self._map[key] = tuple(index_list)
++                dict.__setitem__(self, key.key, self._body[index_list[-1]][1].value)
+         else:
+             dict.__delitem__(self, key.key)
+             self._map.pop(key)
+@@ -1151,8 +1155,14 @@ class OutOfOrderTableProxy(_CustomDict):  # type: ignore[type-arg]
+         temp_container._validate_out_of_order_table()
+         return temp_container
+ 
+-    def __init__(self, container: Container, indices: tuple[int, ...]) -> None:
++    def __init__(
++        self,
++        container: Container,
++        indices: tuple[int, ...],
++        parent: OutOfOrderTableProxy | None = None,
++    ) -> None:
+         self._container = container
++        self._parent = parent
+         self._internal_container = Container(True)
+         self._tables: list[Table] = []
+         self._tables_map: dict[Key, list[int]] = {}
+@@ -1236,7 +1246,10 @@ class OutOfOrderTableProxy(_CustomDict):  # type: ignore[type-arg]
+         if key not in self._internal_container:
+             raise NonExistentKey(key)
+ 
+-        return self._internal_container[key]
++        item = self._internal_container[key]
++        if isinstance(item, OutOfOrderTableProxy):
++            item._parent = self
++        return item
+ 
+     def __setitem__(self, key: Key | str, value: Any) -> None:
+         from .items import item as _item_fn
+@@ -1292,18 +1305,58 @@ class OutOfOrderTableProxy(_CustomDict):  # type: ignore[type-arg]
+ 
+     def _remove_table(self, table: Table) -> None:
+         """Remove table from the parent container"""
+-        self._tables.remove(table)
++        table_idx = next(i for i, t in enumerate(self._tables) if t is table)
++        del self._tables[table_idx]
++        for indices in self._tables_map.values():
++            indices[:] = [
++                idx - 1 if idx > table_idx else idx
++                for idx in indices
++                if idx != table_idx
++            ]
+         for idx, body_item in enumerate(self._container._body):
+             if body_item[1] is table:
+                 self._container._remove_at(idx)
+                 break
++        if self._parent is not None:
++            self._parent._remove_child_table(table)
++
++    def _remove_child_table(self, child: Table) -> None:
++        """Remove an emptied child table from whichever part owns it."""
++        for table_idx, table in enumerate(self._tables):
++            for idx, (k, v) in enumerate(table.value._body):
++                if v is child:
++                    table.value._remove_at(idx)
++                    if k is not None:
++                        if k not in table.value:
++                            if k.key in dict.keys(table):
++                                dict.__delitem__(table, k.key)
++                            if (
++                                k in self._tables_map
++                                and table_idx in self._tables_map[k]
++                            ):
++                                self._tables_map[k].remove(table_idx)
++                        remaining = self._internal_container._map.get(k)
++                        if remaining is not None:
++                            last_idx = (
++                                remaining[-1]
++                                if isinstance(remaining, tuple)
++                                else remaining
++                            )
++                            dict.__setitem__(
++                                self,
++                                k.key,
++                                self._internal_container._body[last_idx][1],
++                            )
++                    if not table and len(self._tables) > 1:
++                        self._remove_table(table)
++                    return
+ 
+     def __delitem__(self, key: Key | str) -> None:
+         _key: Key = key if isinstance(key, Key) else SingleKey(key)
+         if _key not in self._tables_map:
+             raise NonExistentKey(key)
+ 
+-        for i in reversed(self._tables_map[_key]):
++        for i in reversed(list(self._tables_map[_key])):
+             table = self._tables[i]
+             del table[key]
+             if not table and len(self._tables) > 1:

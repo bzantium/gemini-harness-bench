@@ -1,0 +1,67 @@
+{
+ "harness": "agy",
+ "task": "refactor_mi_lookahead",
+ "rep": 3,
+ "effort": "high",
+ "rc": 0,
+ "timeout_s": 1200,
+ "cmd": [
+  "~/.local/bin/agy",
+  "-p",
+  "<prompt>",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "1200s",
+  "--model",
+  "gemini-4-neon-high"
+ ],
+ "wall_s": 202.8,
+ "passed": true,
+ "check_rc": 0,
+ "tampered": [],
+ "check_tail": "........................................................................................ [ 30%]\n............................................... [ 36%]\n....................................................... [ 43%]\n....................................................................................................................................... [ 60%]\n.................................................................................. [ 71%]\n........................................................ [ 78%]\n................................................................ [ 86%]\n........................................................ [ 93%]\n..................... [ 96%]\n...................... [ 99%]\n.......                                    [100%]\n780 passed, 21217 subtests passed in 31.29s\n",
+ "diff_stat": " more_itertools/more.py  | 365 +-----------------------------------------------\n more_itertools/more.pyi |  36 +----\n 2 files changed, 3 insertions(+), 398 deletions(-)\n",
+ "run_dir": "e1-2026-12-26-agy-refactor_mi_lookahead-r3-bec19f",
+ "proxy_calls": [],
+ "backend": "plan",
+ "final_text": "Moved `peekable` and `seekable` out of [more.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-refactor_mi_lookahead-r3-bec19f/ws/more_itertools/more.py) into a new module [more_itertools/_lookahead.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-refactor_mi_lookahead-r3-bec19f/ws/more_itertools/_lookahead.py), with corresponding type stubs.\n\n### Summary of Changes\n- Created [more_itertools/_lookahead.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-refactor_mi_lookahead-r3-bec19f/ws/more_itertools/_lookahead.py) containing `peekable` and `seekable` (with `SequenceView` imported lazily inside `seekable.elements()` to avoid circular imports with `more_itertools.more`).\n- Updated [more_itertools/more.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-refactor_mi_lookahead-r3-bec19f/ws/more_itertools/more.py) to re-export `peekable` and `seekable` from `._lookahead`, keep them in `__all__`, and remove the now-unused `types` and `sys.maxsize` imports.\n- Created [more_itertools/_lookahead.pyi](file://~/.cache/ghb-runs/e1-2026-12-26-agy-refactor_mi_lookahead-r3-bec19f/ws/more_itertools/_lookahead.pyi) and updated [more_itertools/more.pyi](file://~/.cache/ghb-runs/e1-2026-12-26-agy-refactor_mi_lookahead-r3-bec19f/ws/more_itertools/more.pyi) to re-export `peekable` and `seekable` from `._lookahead`.\n- Left all test files unmodified.\n\n### Verification\n- `python -m pytest`: **780 passed** (0 failed).\n- Verified `from more_itertools import peekable, seekable`, `more_itertools.more.peekable`, `more_itertools.more.seekable`, and direct `from more_itertools._lookahead import peekable, seekable` all resolve to the same classes.\n- Ran doctests for both `more_itertools._lookahead` (71/71 passed) and `more_itertools.more` (514/514 passed).\n",
+ "harness_usage": {
+  "first_step_usage": {
+   "input_tokens": 16417,
+   "output_tokens": 460,
+   "thinking_tokens": 202,
+   "cache_read_tokens": 0,
+   "total_tokens": 16877
+  },
+  "input_tokens": 88408,
+  "output_tokens": 20295,
+  "thinking_tokens": 8684,
+  "cache_read_tokens": 837944,
+  "total_tokens": 108703,
+  "num_turns": 1,
+  "status": "SUCCESS"
+ },
+ "_run": {
+  "harness": "agy",
+  "task": "refactor_mi_lookahead",
+  "rep": 3,
+  "effort": "high"
+ },
+ "_meta": {
+  "git_sha": "54fc025-dirty",
+  "time": "2026-12-27T06:49:32+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {
+   "RUN_TAG": "e1-2026-12-26"
+  }
+ },
+ "diff_added": 430,
+ "diff_deleted": 398,
+ "diff_files": 4
+}

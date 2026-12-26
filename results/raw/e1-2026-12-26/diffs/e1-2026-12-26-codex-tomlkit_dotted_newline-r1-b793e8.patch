@@ -1,0 +1,72 @@
+diff --git a/tomlkit/container.py b/tomlkit/container.py
+index a6d6566..9bc741f 100644
+--- a/tomlkit/container.py
++++ b/tomlkit/container.py
+@@ -512,21 +512,7 @@ class Container(_CustomDict):  # type: ignore[type-arg]
+                 return self._insert_at(last_index, key, item)
+             else:
+                 previous_item = self._body[-1][1]
+-                if isinstance(previous_item, Table) and previous_item.is_super_table():
+-                    previous_child = previous_item.value._previous_item()
+-                    if (
+-                        previous_child is not None
+-                        and not isinstance(previous_child, Whitespace)
+-                        and "\n" in previous_item.trivia.trail
+-                        and "\n" not in previous_child.trivia.trail
+-                    ):
+-                        previous_child.trivia.trail += previous_item.trivia.trail
+-                if not (
+-                    isinstance(previous_item, Whitespace)
+-                    or ends_with_whitespace(previous_item)
+-                    or "\n" in previous_item.trivia.trail
+-                ):
+-                    previous_item.trivia.trail += "\n"
++                _ensure_trailing_newline(previous_item)
+ 
+         self._raw_append(key, item)
+         if validate and key is not None:
+@@ -645,15 +631,10 @@ class Container(_CustomDict):  # type: ignore[type-arg]
+ 
+         item = _item(item)
+ 
+-        if idx > 0:
+-            previous_item = self._body[idx - 1][1]
+-            if not (
+-                isinstance(previous_item, Whitespace)
+-                or ends_with_whitespace(previous_item)
+-                or isinstance(item, (AoT, Table))
+-                or "\n" in previous_item.trivia.trail
+-            ):
+-                previous_item.trivia.trail += "\n"
++        if idx > 0 and not isinstance(item, (AoT, Table)):
++            previous_item = self._previous_item(idx)
++            if previous_item is not None:
++                _ensure_trailing_newline(previous_item)
+ 
+         # Increment indices after the current index
+         for k, v in self._map.items():
+@@ -1424,6 +1405,24 @@ def ends_with_whitespace(it: Any) -> bool:
+     return isinstance(it, AoT) and len(it) > 0 and ends_with_whitespace(it[-1])
+ 
+ 
++def _ensure_trailing_newline(item: Item) -> None:
++    trail = "\n"
++    while isinstance(item, Table) and item.is_super_table():
++        if "\n" in item.trivia.trail:
++            trail = item.trivia.trail
++        child = item.value._previous_item()
++        if child is None:
++            break
++        item = child
++
++    if not (
++        isinstance(item, Whitespace)
++        or ends_with_whitespace(item)
++        or "\n" in item.trivia.trail
++    ):
++        item.trivia.trail += trail
++
++
+ def _equal_with_nan(left: Any, right: Any) -> bool:
+     if isinstance(left, dict) and isinstance(right, dict):
+         if left.keys() != right.keys():

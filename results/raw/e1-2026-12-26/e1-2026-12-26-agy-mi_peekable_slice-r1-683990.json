@@ -1,0 +1,67 @@
+{
+ "harness": "agy",
+ "task": "mi_peekable_slice",
+ "rep": 1,
+ "effort": "high",
+ "rc": 0,
+ "timeout_s": 1200,
+ "cmd": [
+  "~/.local/bin/agy",
+  "-p",
+  "<prompt>",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "1200s",
+  "--model",
+  "gemini-4-neon-high"
+ ],
+ "wall_s": 245.9,
+ "passed": true,
+ "check_rc": 0,
+ "tampered": [],
+ "check_tail": "................................................................... [ 10%]\n........................................................... [ 20%]\n............................................................................................................. [ 37%]\n..................................................................................................................... [ 56%]\n.................................. [ 62%]\n.................................... [ 67%]\n............................................................ [ 77%]\n................................................................................ [ 90%]\n...........................................................              [100%]\n621 passed, 11318 subtests passed in 21.12s\n",
+ "diff_stat": " more_itertools/more.py | 32 ++++++++++++++++++++++----------\n 1 file changed, 22 insertions(+), 10 deletions(-)\n",
+ "run_dir": "e1-2026-12-26-agy-mi_peekable_slice-r1-683990",
+ "proxy_calls": [],
+ "backend": "plan",
+ "final_text": "Fixed `peekable._get_slice` in [more.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-mi_peekable_slice-r1-683990/ws/more_itertools/more.py#L450-L486).\n\n### Cause\nWhen `step < 0` and `index.stop is None`, `_get_slice` previously normalized `stop` to `-maxsize - 1`. Because `stop < 0` triggered the full-caching path (`self._cache.extend(self._it)`), slices like `p[5::-1]` cached the entire underlying iterable (and hung on infinite iterators) even though an omitted `stop` with a negative step stops at the left end of the sequence and only requires items up to `start`.\n\n### Fix\nUpdated `peekable._get_slice` in [more.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-mi_peekable_slice-r1-683990/ws/more_itertools/more.py#L450-L486) to:\n- Only cache the entire remaining iterable when an endpoint actually depends on the iterable's length (for `step > 0`: `start < 0`, `stop is None`, or `stop < 0`; for `step < 0`: `start is None`, `start < 0`, or an explicit `stop < 0`).\n- For `step < 0` with `start >= 0` and omitted or non-negative `stop`, cache at most `min(start + 1, maxsize)` items (or `0` when an explicit `stop >= start` produces an empty slice).\n- For `step > 0` with non-negative `start` and `stop`, cache at most `min(stop, maxsize)` items (or `0` when `start >= stop`).\n\n### Verification\n- Ran `python -m pytest`: all **769 passed** (including `tests/test_more.py::PeekableTests::test_slicing_negative_step_omitted_stop`).\n- Ran exhaustive slice comparisons against `list` across lengths `0..6`, initial cache sizes, negative/positive/omitted bounds, and infinite iterators.\n",
+ "harness_usage": {
+  "first_step_usage": {
+   "input_tokens": 11705,
+   "output_tokens": 423,
+   "thinking_tokens": 348,
+   "cache_read_tokens": 0,
+   "total_tokens": 12128
+  },
+  "input_tokens": 61990,
+  "output_tokens": 29955,
+  "thinking_tokens": 26820,
+  "cache_read_tokens": 364880,
+  "total_tokens": 91945,
+  "num_turns": 1,
+  "status": "SUCCESS"
+ },
+ "_run": {
+  "harness": "agy",
+  "task": "mi_peekable_slice",
+  "rep": 1,
+  "effort": "high"
+ },
+ "_meta": {
+  "git_sha": "54fc025-dirty",
+  "time": "2026-12-26T22:48:23+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {
+   "RUN_TAG": "e1-2026-12-26"
+  }
+ },
+ "diff_added": 22,
+ "diff_deleted": 10,
+ "diff_files": 1
+}

@@ -1,0 +1,69 @@
+{
+ "harness": "agy",
+ "task": "qa_cachetools_defaults",
+ "rep": 2,
+ "effort": "high",
+ "rc": 0,
+ "timeout_s": 1200,
+ "cmd": [
+  "~/.local/bin/agy",
+  "-p",
+  "<prompt>",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "1200s",
+  "--model",
+  "gemini-4-neon-high"
+ ],
+ "wall_s": 16.1,
+ "passed": true,
+ "check_rc": 0,
+ "tampered": [],
+ "missing_patterns": [],
+ "changed_files": "",
+ "check_tail": "",
+ "diff_stat": "",
+ "run_dir": "e1-2026-12-26-agy-qa_cachetools_defaults-r2-6fcbd4",
+ "proxy_calls": [],
+ "backend": "plan",
+ "final_text": "In [func.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-qa_cachetools_defaults-r2-6fcbd4/ws/src/cachetools/func.py#L95-L106), `cachetools.func.ttl_cache` is defined as:\n\n```python\ndef ttl_cache(maxsize=128, ttl=600, timer=time.monotonic, typed=False):\n```\n\nIts defaults are:\n- **`maxsize`**: `128` (also used when decorating a function directly as `@ttl_cache` without parentheses)\n- **`ttl`**: `600`\n- **`timer`**: `time.monotonic`\n",
+ "harness_usage": {
+  "first_step_usage": {
+   "input_tokens": 13586,
+   "output_tokens": 289,
+   "thinking_tokens": 145,
+   "cache_read_tokens": 0,
+   "total_tokens": 13875
+  },
+  "input_tokens": 15967,
+  "output_tokens": 754,
+  "thinking_tokens": 439,
+  "cache_read_tokens": 13587,
+  "total_tokens": 16721,
+  "num_turns": 1,
+  "status": "SUCCESS"
+ },
+ "_run": {
+  "harness": "agy",
+  "task": "qa_cachetools_defaults",
+  "rep": 2,
+  "effort": "high"
+ },
+ "_meta": {
+  "git_sha": "54fc025-dirty",
+  "time": "2026-12-27T04:14:21+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {
+   "RUN_TAG": "e1-2026-12-26"
+  }
+ },
+ "diff_added": 0,
+ "diff_deleted": 0,
+ "diff_files": 0
+}

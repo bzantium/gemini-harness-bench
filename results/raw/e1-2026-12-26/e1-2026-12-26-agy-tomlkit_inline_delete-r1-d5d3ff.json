@@ -1,0 +1,67 @@
+{
+ "harness": "agy",
+ "task": "tomlkit_inline_delete",
+ "rep": 1,
+ "effort": "high",
+ "rc": 0,
+ "timeout_s": 1200,
+ "cmd": [
+  "~/.local/bin/agy",
+  "-p",
+  "<prompt>",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "1200s",
+  "--model",
+  "gemini-4-neon-high"
+ ],
+ "wall_s": 442.5,
+ "passed": true,
+ "check_rc": 0,
+ "tampered": [],
+ "check_tail": "........................................................................ [ 37%]\n........................................................................ [ 75%]\n...............................................                          [100%]\n191 passed in 0.12s\n",
+ "diff_stat": " tomlkit/container.py | 54 ++++++++++++++++++++++++++++++++++++++++++++++++----\n 1 file changed, 50 insertions(+), 4 deletions(-)\n",
+ "run_dir": "e1-2026-12-26-agy-tomlkit_inline_delete-r1-d5d3ff",
+ "proxy_calls": [],
+ "backend": "plan",
+ "final_text": "Fixed nested out-of-order table removal in [container.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-tomlkit_inline_delete-r1-d5d3ff/ws/tomlkit/container.py).\n\n### Root Cause\nWhen multiple dotted keys share a multi-level prefix inside an inline table (e.g., `t = {a.b.c = 1, a.b.d = 2, e = 3}`), traversing `doc[\"t\"][\"a\"][\"b\"]` produces a nested `OutOfOrderTableProxy` whose `_container` is the parent proxy's temporary `_internal_container` rather than the actual table parts in the document. When deleting a key emptied one of the nested parts, `OutOfOrderTableProxy._remove_table` only removed it from `_internal_container`, leaving an empty child `Table` inside the real parent table part, which rendered as `a.b = {}` next to the remaining `a.b.*` keys.\n\n### Changes in [container.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-tomlkit_inline_delete-r1-d5d3ff/ws/tomlkit/container.py#L1155-L1357)\n- Tracked `self._parent: OutOfOrderTableProxy | None` on `OutOfOrderTableProxy` and wired it up in `__getitem__` when returning a nested `OutOfOrderTableProxy`.\n- Updated `_remove_table` to match tables by identity (`is`), keep `_tables_map` indices updated after removal, and propagate removals to `self._parent._remove_child_table(table)`.\n- Added `_remove_child_table` to remove the emptied child table from its owning parent `Table` part and recursively remove that parent part if it becomes empty while other parts remain.\n- Updated `__delitem__` to iterate over a snapshot of `_tables_map[_key]` and updated `__setitem__` to also remove an emptied part when replacing a table/AoT with a non-table value.\n\n### Verification\n- `python -m pytest --ignore=tests/test_toml_tests.py`: **809 passed** (including all 5 cases of `test_deleting_one_of_several_nested_dotted_keys_inside_inline_table`).\n  - Note: plain `python -m pytest` fails collection only on `tests/test_toml_tests.py` because the `tests/toml-test` directory in this workspace is empty (missing `files-toml-1.1.0`).\n- Verified additional edge cases via Python (2-, 3-, and 4-level dotted prefixes, multiline inline tables with comments, quoted/spaced dotted keys, saved proxy references, `clear()`/`pop()`, and subtable replacement). No test files were modified.\n",
+ "harness_usage": {
+  "first_step_usage": {
+   "input_tokens": 12366,
+   "output_tokens": 493,
+   "thinking_tokens": 275,
+   "cache_read_tokens": 0,
+   "total_tokens": 12859
+  },
+  "input_tokens": 128184,
+  "output_tokens": 57523,
+  "thinking_tokens": 49188,
+  "cache_read_tokens": 1760256,
+  "total_tokens": 185707,
+  "num_turns": 1,
+  "status": "SUCCESS"
+ },
+ "_run": {
+  "harness": "agy",
+  "task": "tomlkit_inline_delete",
+  "rep": 1,
+  "effort": "high"
+ },
+ "_meta": {
+  "git_sha": "54fc025-dirty",
+  "time": "2026-12-27T00:44:14+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {
+   "RUN_TAG": "e1-2026-12-26"
+  }
+ },
+ "diff_added": 50,
+ "diff_deleted": 4,
+ "diff_files": 1
+}

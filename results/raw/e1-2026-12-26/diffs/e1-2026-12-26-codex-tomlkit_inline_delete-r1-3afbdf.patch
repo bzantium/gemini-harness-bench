@@ -1,0 +1,93 @@
+diff --git a/tomlkit/container.py b/tomlkit/container.py
+index 924091a..f469585 100644
+--- a/tomlkit/container.py
++++ b/tomlkit/container.py
+@@ -567,7 +567,9 @@ class Container(_CustomDict):  # type: ignore[type-arg]
+             index_list = list(index)
+             index_list.remove(idx)
+             if len(index_list) == 1:
+-                self._map[key] = index_list.pop()
++                remaining = index_list.pop()
++                self._map[key] = remaining
++                dict.__setitem__(self, key.key, self._body[remaining][1].value)
+             else:
+                 self._map[key] = tuple(index_list)
+         else:
+@@ -1153,6 +1155,7 @@ class OutOfOrderTableProxy(_CustomDict):  # type: ignore[type-arg]
+ 
+     def __init__(self, container: Container, indices: tuple[int, ...]) -> None:
+         self._container = container
++        self._parent_proxy: OutOfOrderTableProxy | None = None
+         self._internal_container = Container(True)
+         self._tables: list[Table] = []
+         self._tables_map: dict[Key, list[int]] = {}
+@@ -1236,7 +1239,10 @@ class OutOfOrderTableProxy(_CustomDict):  # type: ignore[type-arg]
+         if key not in self._internal_container:
+             raise NonExistentKey(key)
+ 
+-        return self._internal_container[key]
++        item = self._internal_container[key]
++        if isinstance(item, OutOfOrderTableProxy):
++            item._parent_proxy = self
++        return item
+ 
+     def __setitem__(self, key: Key | str, value: Any) -> None:
+         from .items import item as _item_fn
+@@ -1292,24 +1298,54 @@ class OutOfOrderTableProxy(_CustomDict):  # type: ignore[type-arg]
+ 
+     def _remove_table(self, table: Table) -> None:
+         """Remove table from the parent container"""
+-        self._tables.remove(table)
++        removed_idx = self._tables.index(table)
++        self._tables.pop(removed_idx)
++        for map_key, indices in list(self._tables_map.items()):
++            indices[:] = [
++                index - 1 if index > removed_idx else index
++                for index in indices
++                if index != removed_idx
++            ]
++            if not indices:
++                del self._tables_map[map_key]
++
+         for idx, body_item in enumerate(self._container._body):
+             if body_item[1] is table:
+                 self._container._remove_at(idx)
+                 break
+ 
++        if self._parent_proxy is not None:
++            self._parent_proxy._remove_child_table(table)
++
++    def _remove_child_table(self, child: Table) -> None:
++        for table_idx, parent_table in enumerate(self._tables):
++            for idx, (key, item) in enumerate(parent_table.value._body):
++                if item is child:
++                    parent_table.value._remove_at(idx)
++                    if key is not None and key not in parent_table.value._map:
++                        dict.pop(parent_table, key.key, None)
++                        if key in self._tables_map:
++                            indices = self._tables_map[key]
++                            if table_idx in indices:
++                                indices.remove(table_idx)
++                            if not indices:
++                                del self._tables_map[key]
++                    if not parent_table and len(self._tables) > 1:
++                        self._remove_table(parent_table)
++                    return
++
+     def __delitem__(self, key: Key | str) -> None:
+         _key: Key = key if isinstance(key, Key) else SingleKey(key)
+         if _key not in self._tables_map:
+             raise NonExistentKey(key)
+ 
+-        for i in reversed(self._tables_map[_key]):
++        for i in reversed(list(self._tables_map[_key])):
+             table = self._tables[i]
+             del table[key]
+             if not table and len(self._tables) > 1:
+                 self._remove_table(table)
+ 
+-        del self._tables_map[_key]
++        self._tables_map.pop(_key, None)
+         del self._internal_container[key]
+         if key is not None:
+             dict.__delitem__(self, key)

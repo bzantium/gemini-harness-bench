@@ -1,0 +1,67 @@
+{
+ "harness": "agy",
+ "task": "refactor_cachetools_timed",
+ "rep": 3,
+ "effort": "high",
+ "rc": 0,
+ "timeout_s": 1200,
+ "cmd": [
+  "~/.local/bin/agy",
+  "-p",
+  "<prompt>",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "1200s",
+  "--model",
+  "gemini-4-neon-high"
+ ],
+ "wall_s": 204.5,
+ "passed": true,
+ "check_rc": 0,
+ "tampered": [],
+ "check_tail": "refactor ok\n........................................................ [ 11%]\n...................................................................... [ 25%]\n................................................................ [ 38%]\n........................................................ [ 49%]\n............................................................................................................ [ 70%]\n..................................................................................................................................................                                                               [100%]\n500 passed, 158 subtests passed in 0.50s\n",
+ "diff_stat": " src/cachetools/__init__.py | 425 +--------------------------------------------\n 1 file changed, 3 insertions(+), 422 deletions(-)\n",
+ "run_dir": "e1-2026-12-26-agy-refactor_cachetools_timed-r3-5fcf0e",
+ "proxy_calls": [],
+ "backend": "plan",
+ "final_text": "Moved the timed caches (`_TimedCache`, `TTLCache`, `TLRUCache`, and their nested helper classes `_Timer`, `_Link`, `_Item`) and their exclusive stdlib imports (`functools`, `heapq`, `time`) out of [src/cachetools/__init__.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-refactor_cachetools_timed-r3-5fcf0e/ws/src/cachetools/__init__.py) into [src/cachetools/_timed.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-refactor_cachetools_timed-r3-5fcf0e/ws/src/cachetools/_timed.py):\n\n- Created [src/cachetools/_timed.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-refactor_cachetools_timed-r3-5fcf0e/ws/src/cachetools/_timed.py) importing `Cache` from `.` and defining `_TimedCache`, `TTLCache`, and `TLRUCache` unchanged.\n- Updated [src/cachetools/__init__.py](file://~/.cache/ghb-runs/e1-2026-12-26-agy-refactor_cachetools_timed-r3-5fcf0e/ws/src/cachetools/__init__.py) to remove the moved classes and unused imports (`functools`, `heapq`, `time`), and re-export `TLRUCache` and `TTLCache` from `._timed` after `Cache` is defined (keeping `__all__` and `from cachetools import TTLCache, TLRUCache` intact).\n- Left all tests untouched.\n\n**Verification**\n- Ran `python -m pytest`: `500 passed in 0.54s`.\n- Verified imports (`from cachetools import TTLCache, TLRUCache`, `from cachetools._timed import _TimedCache, TTLCache, TLRUCache`, `from cachetools.func import ttl_cache`) and pickling across protocols 2\u20135.\n",
+ "harness_usage": {
+  "first_step_usage": {
+   "input_tokens": 13636,
+   "output_tokens": 455,
+   "thinking_tokens": 262,
+   "cache_read_tokens": 0,
+   "total_tokens": 14091
+  },
+  "input_tokens": 173737,
+  "output_tokens": 23816,
+  "thinking_tokens": 12853,
+  "cache_read_tokens": 893186,
+  "total_tokens": 197553,
+  "num_turns": 1,
+  "status": "SUCCESS"
+ },
+ "_run": {
+  "harness": "agy",
+  "task": "refactor_cachetools_timed",
+  "rep": 3,
+  "effort": "high"
+ },
+ "_meta": {
+  "git_sha": "54fc025-dirty",
+  "time": "2026-12-27T06:39:42+0900",
+  "platform": "Linux-x86_64",
+  "python": "3.15.2",
+  "versions": {
+   "numpy": "2.5.5"
+  },
+  "env": {
+   "RUN_TAG": "e1-2026-12-26"
+  }
+ },
+ "diff_added": 434,
+ "diff_deleted": 422,
+ "diff_files": 2
+}
