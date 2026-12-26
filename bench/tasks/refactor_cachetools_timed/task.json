@@ -1,0 +1,22 @@
+{
+ "id": "refactor_cachetools_timed",
+ "family": "C",
+ "kind": "refactor",
+ "venv": "py",
+ "env": {
+  "PYTHONPATH": "src"
+ },
+ "upstream": {
+  "name": "cachetools",
+  "url": "https://github.com/tkem/cachetools.git",
+  "commit": "e1d6511",
+  "base": "self",
+  "tests": [],
+  "license": "MIT"
+ },
+ "prompt": "Refactor: move the timed caches (`TTLCache`, `TLRUCache` and their private base class `_TimedCache`, plus any helpers only they use) out of `src/cachetools/__init__.py` into a new module `src/cachetools/_timed.py`. `from cachetools import TTLCache, TLRUCache` must keep working, behavior must not change, and the whole test suite must still pass. Do not edit the tests. Run the tests with `python -m pytest`.",
+ "check": "timeout 600 python {TASK}/check_refactor.py && timeout 600 python -m pytest -q -p no:cacheprovider tests",
+ "protected": [
+  "tests"
+ ]
+}

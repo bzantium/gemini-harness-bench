@@ -1,0 +1,3 @@
+{"id": "jax_prng_reuse", "family": "E", "kind": "jax-fix", "venv": "jax",
+ "prompt": "data.py has two bugs reported by users of this small JAX training loop: some examples appear several times in an epoch while others never appear, and the dropout pattern is the same at every training step. tests/test_data.py fails. Fix data.py (do not edit the tests) and run `python -m pytest -q` to confirm. Reply with a short explanation of the cause.",
+ "check": "timeout 600 python -m pytest -q -p no:cacheprovider tests", "protected": ["tests/test_data.py"]}

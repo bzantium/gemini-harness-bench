@@ -1,0 +1,23 @@
+{
+ "id": "click_show_envvar",
+ "family": "B",
+ "kind": "real-bugfix",
+ "venv": "py",
+ "env": {
+  "PYTHONPATH": "src"
+ },
+ "upstream": {
+  "name": "click",
+  "url": "https://github.com/pallets/click.git",
+  "commit": "c53d3732",
+  "tests": [
+   "tests/test_options.py"
+  ],
+  "license": "BSD-3-Clause"
+ },
+ "prompt": "Bug report: `show_envvar=True` mishandles two `envvar` values on options. (1) When `envvar` is a list or tuple of names, the error for a missing required option prints the Python repr of the sequence, e.g. `(env var: '['WEATHER_UNITS', 'UNITS']')`, instead of each name quoted and comma-separated. (2) An empty `envvar` (`[]` or `\"\"`) should behave exactly like no `envvar`: today the help screen shows `[env var: ]` and the automatic prefix-based name is not used. Fix click; do not edit tests. Run the tests with `python -m pytest`.",
+ "check": "timeout 600 python -m pytest -q -p no:cacheprovider tests/test_options.py",
+ "protected": [
+  "tests/test_options.py"
+ ]
+}

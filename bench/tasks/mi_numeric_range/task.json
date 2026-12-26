@@ -1,0 +1,21 @@
+{
+ "id": "mi_numeric_range",
+ "family": "A",
+ "kind": "real-bugfix",
+ "venv": "py",
+ "env": {},
+ "upstream": {
+  "name": "more-itertools",
+  "url": "https://github.com/more-itertools/more-itertools.git",
+  "commit": "c629214",
+  "tests": [
+   "tests/test_more.py"
+  ],
+  "license": "MIT"
+ },
+ "prompt": "Bug report: equality and hashing of `more_itertools.numeric_range` are wrong when the range's values go above `sys.maxsize`: two ranges that contain the same values can compare unequal or hash differently. Fix it without changing behavior for ordinary ranges. Regression tests: test_eq_above_maxsize and test_hash_above_maxsize in tests/test_more.py; do not edit tests. Run the tests with `python -m pytest`.",
+ "check": "timeout 600 python -m pytest -q -p no:cacheprovider tests/test_more.py",
+ "protected": [
+  "tests/test_more.py"
+ ]
+}

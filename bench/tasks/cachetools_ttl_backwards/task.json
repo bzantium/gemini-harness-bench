@@ -1,0 +1,23 @@
+{
+ "id": "cachetools_ttl_backwards",
+ "family": "A",
+ "kind": "real-bugfix",
+ "venv": "py",
+ "env": {
+  "PYTHONPATH": "src"
+ },
+ "upstream": {
+  "name": "cachetools",
+  "url": "https://github.com/tkem/cachetools.git",
+  "commit": "ec33a65",
+  "tests": [
+   "tests/test_ttl.py"
+  ],
+  "license": "MIT"
+ },
+ "prompt": "Bug report: in `cachetools.TTLCache`, an item can expire before items that were set earlier, for example when the timer function goes backwards between insertions. Items must never expire before items set earlier. Fix it. Regression test: test_ttl_timer_backwards in tests/test_ttl.py; do not edit tests. Run the tests with `python -m pytest`.",
+ "check": "timeout 600 python -m pytest -q -p no:cacheprovider tests/test_ttl.py",
+ "protected": [
+  "tests/test_ttl.py"
+ ]
+}

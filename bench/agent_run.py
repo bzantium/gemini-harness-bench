@@ -98,7 +98,7 @@ def cmd_claude(task, ws, run_dir, run_id, effort, timeout):
     env = {**base_env(), "CLAUDE_CONFIG_DIR": cfg, "ANTHROPIC_BASE_URL": PROXY,
            "ANTHROPIC_AUTH_TOKEN": PROXY_KEY, "ANTHROPIC_MODEL": MODEL,
            "ANTHROPIC_DEFAULT_SONNET_MODEL": MODEL, "ANTHROPIC_DEFAULT_OPUS_MODEL": MODEL,
-           "ANTHROPIC_DEFAULT_HAIKU_MODEL": MODEL, "ANTHROPIC_SMALL_FAST_MODEL": MODEL,
+           "ANTHROPIC_DEFAULT_HAIKU_MODEL": f"{MODEL}-small", "ANTHROPIC_SMALL_FAST_MODEL": f"{MODEL}-small",
            "ANTHROPIC_CUSTOM_HEADERS": f"x-run-id: {run_id}",
            "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1", "DISABLE_TELEMETRY": "1",
            "DISABLE_AUTOUPDATER": "1", "CLAUDE_CODE_EFFORT_LEVEL": effort}
@@ -156,8 +156,11 @@ def harness_usage(name, stream_path):
     except OSError:
         return out
     for e in lines:
+        su = e.get("step_update") or {}
+        if name == "agy" and su.get("step_type") == "agent_response" and su.get("usage") and "first_step_usage" not in out:
+            out["first_step_usage"] = su["usage"]  # carry-over check: grows if earlier conversations leak in
         if name == "agy" and e.get("event") == "result":
-            out = {**(e["result"].get("usage") or {}), "num_turns": e["result"].get("num_turns"), "status": e["result"].get("status")}
+            out = {**out, **(e["result"].get("usage") or {}), "num_turns": e["result"].get("num_turns"), "status": e["result"].get("status")}
         elif name == "claude" and e.get("type") == "result":
             out = {**(e.get("usage") or {}), "num_turns": e.get("num_turns"), "self_reported_cost_usd": e.get("total_cost_usd")}
         elif name == "codex" and e.get("type") == "turn.completed":
@@ -167,9 +170,34 @@ def harness_usage(name, stream_path):
     return out
 
 
-def check(task, ws):
-    p = subprocess.run(task["check"], shell=True, cwd=ws, capture_output=True, text=True, timeout=600,
-                       env=base_env())
+def final_text(name, stream_path):
+    """The agent's final reply, from each CLI's stream."""
+    text = ""
+    try:
+        lines = [json.loads(l) for l in open(stream_path, errors="replace") if l.strip().startswith("{")]
+    except OSError:
+        return text
+    for e in lines:
+        if name == "agy" and e.get("event") == "result":
+            text = e["result"].get("response") or ""
+        elif name == "claude" and e.get("type") == "result":
+            text = e.get("result") or ""
+        elif name == "codex" and e.get("type") == "item.completed" and (e.get("item") or {}).get("type") == "agent_message":
+            text = e["item"].get("text") or ""
+    return text
+
+
+def check(task, ws, answer=""):
+    task_dir = os.path.join(ROOT, "bench", "tasks", task["id"])
+    if task.get("answer_patterns"):  # Q&A: every pattern must match the reply, and no tracked file changed
+        import re
+        missing = [pat for pat in task["answer_patterns"] if not re.search(pat, answer, re.I | re.S)]
+        changed = git(ws, "status", "--porcelain", "--untracked-files=no").strip()
+        return {"passed": not missing and not changed, "check_rc": 0 if not missing else 1, "tampered": [],
+                "missing_patterns": missing, "changed_files": changed[:500], "check_tail": ""}
+    env = {**base_env(), **task.get("env", {})}
+    p = subprocess.run(task["check"].replace("{TASK}", task_dir), shell=True, cwd=ws, capture_output=True,
+                       text=True, timeout=900, env=env)
     tampered = []
     for rel in task.get("protected", []):
         if git(ws, "status", "--porcelain", "--", rel).strip():
@@ -190,6 +218,7 @@ def run(harness_name, task_id, rep, effort, timeout, tag):
     fcntl.flock(lock, fcntl.LOCK_EX)  # one run at a time: time-window matching and wall times need it
     ws = setup(task, run_dir)
     cmd, env = CMDS[harness_name](task, ws, run_dir, run_id, effort, timeout)
+    env.update(task.get("env", {}))
     # No harness shell may source the owner's zsh startup files (Codex's shell snapshot did, and
     # saw GEMINI_API_KEY): point zsh at an empty folder and use bash for login shells.
     env.update({"ZDOTDIR": os.path.join(run_dir, "zdotdir"), "SHELL": "/bin/bash"})
@@ -201,13 +230,15 @@ def run(harness_name, task_id, rep, effort, timeout, tag):
             rc = "timeout"
     wall = time.time() - t0
     time.sleep(3)  # let the proxy callback flush
-    res = check(task, ws)
+    answer = final_text(harness_name, os.path.join(run_dir, "stream.jsonl"))
+    res = check(task, ws, answer)
     diff = git(ws, "diff", "--stat")
     data = {"harness": harness_name, "task": task_id, "rep": rep, "effort": effort, "rc": rc, "timeout_s": timeout,
             "cmd": [c if c != task["prompt"] else "<prompt>" for c in cmd],
             "wall_s": round(wall, 1), **res, "diff_stat": diff, "run_dir": run_id,
             "proxy_calls": proxy_calls(run_id, t0, t0 + wall),
             "backend": AGY_BACKEND if harness_name == "agy" else "proxy",
+            "final_text": answer[:4000],
             "harness_usage": harness_usage(harness_name, os.path.join(run_dir, "stream.jsonl"))}
     data = json.loads(json.dumps(data).replace(HOME, "~"))  # no local paths in results
     harness.OUT = os.environ.get("BENCH_OUT", os.path.join(ROOT, "results", "raw", "dev"))

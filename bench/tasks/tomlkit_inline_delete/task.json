@@ -1,0 +1,21 @@
+{
+ "id": "tomlkit_inline_delete",
+ "family": "B",
+ "kind": "real-bugfix",
+ "venv": "py",
+ "env": {},
+ "upstream": {
+  "name": "tomlkit",
+  "url": "https://github.com/python-poetry/tomlkit.git",
+  "commit": "87fc86a",
+  "tests": [
+   "tests/test_items.py"
+  ],
+  "license": "MIT"
+ },
+ "prompt": "Bug report: deleting one of several dotted keys that share a two-level prefix inside an inline table produces invalid TOML. For example, parsing `t = {a.b.c = 1, a.b.d = 2, e = 3}`-style tables and deleting one nested dotted key renders the emptied part as `prefix = {}` next to the remaining keys that still use the same prefix. After the deletion the document must stay valid TOML and keep the remaining keys. Fix tomlkit; do not edit tests. Run the tests with `python -m pytest`.",
+ "check": "timeout 600 python -m pytest -q -p no:cacheprovider tests/test_items.py",
+ "protected": [
+  "tests/test_items.py"
+ ]
+}

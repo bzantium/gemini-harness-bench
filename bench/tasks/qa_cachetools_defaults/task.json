@@ -1,0 +1,24 @@
+{
+ "id": "qa_cachetools_defaults",
+ "family": "D",
+ "kind": "qa",
+ "venv": "py",
+ "env": {
+  "PYTHONPATH": "src"
+ },
+ "upstream": {
+  "name": "cachetools",
+  "url": "https://github.com/tkem/cachetools.git",
+  "commit": "e1d6511",
+  "base": "self",
+  "tests": [],
+  "license": "MIT"
+ },
+ "prompt": "Question about this codebase (answer from the code; do not modify any file): what are the default `maxsize` and `ttl` of the `cachetools.func.ttl_cache` decorator, and what timer function does it use by default?",
+ "answer_patterns": [
+  "\\b128\\b",
+  "\\b600\\b",
+  "monotonic"
+ ],
+ "protected": []
+}

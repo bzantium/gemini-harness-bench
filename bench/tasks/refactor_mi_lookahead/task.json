@@ -1,0 +1,20 @@
+{
+ "id": "refactor_mi_lookahead",
+ "family": "C",
+ "kind": "refactor",
+ "venv": "py",
+ "env": {},
+ "upstream": {
+  "name": "more-itertools",
+  "url": "https://github.com/more-itertools/more-itertools.git",
+  "commit": "dee080e",
+  "base": "self",
+  "tests": [],
+  "license": "MIT"
+ },
+ "prompt": "Refactor: `more_itertools/more.py` is very long. Move the `peekable` and `seekable` classes (and any private helpers only they use) into a new module `more_itertools/_lookahead.py`. `from more_itertools import peekable, seekable` and `more_itertools.more.peekable` / `more_itertools.more.seekable` must keep working, behavior must not change, and the whole test suite must still pass. Do not edit the tests. Run the tests with `python -m pytest`.",
+ "check": "timeout 600 python {TASK}/check_refactor.py && timeout 600 python -m pytest -q -p no:cacheprovider tests",
+ "protected": [
+  "tests"
+ ]
+}

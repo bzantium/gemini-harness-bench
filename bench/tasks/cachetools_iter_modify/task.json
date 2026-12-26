@@ -1,0 +1,27 @@
+{
+ "id": "cachetools_iter_modify",
+ "family": "B",
+ "kind": "real-bugfix",
+ "venv": "py",
+ "env": {
+  "PYTHONPATH": "src"
+ },
+ "upstream": {
+  "name": "cachetools",
+  "url": "https://github.com/tkem/cachetools.git",
+  "commit": "e142483",
+  "tests": [
+   "tests/__init__.py",
+   "tests/test_ttl.py",
+   "tests/test_tlru.py"
+  ],
+  "license": "MIT"
+ },
+ "prompt": "Bug report: modifying a timed cache while iterating over it misbehaves. Updating the values of existing keys inside `for k in cache:` ends a `TTLCache` iteration after the first key, and makes a `TLRUCache` visit some keys several times or not at all; inserting new items during the loop can keep either loop going forever. Updating existing keys while iterating should visit every key exactly once, like a plain dict. Fix `cachetools`; do not edit tests. Run the tests with `python -m pytest`.",
+ "check": "timeout 600 python -m pytest -q -p no:cacheprovider tests/__init__.py tests/test_ttl.py tests/test_tlru.py",
+ "protected": [
+  "tests/__init__.py",
+  "tests/test_ttl.py",
+  "tests/test_tlru.py"
+ ]
+}

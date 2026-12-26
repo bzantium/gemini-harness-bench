@@ -1,0 +1,3 @@
+{"id": "jax_tracer_if", "family": "E", "kind": "jax-fix", "venv": "jax",
+ "prompt": "optim.py implements SGD with global gradient-norm clipping in JAX, but the jitted training step crashes and tests/test_optim.py fails. Fix optim.py so the clipping works inside `jax.jit` and keeps its behavior (do not edit the tests). Run `python -m pytest -q` to confirm. Reply with a short explanation of the cause.",
+ "check": "timeout 600 python -m pytest -q -p no:cacheprovider tests", "protected": ["tests/test_optim.py"]}

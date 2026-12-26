@@ -1,3 +1,3 @@
-{"id": "jax_broadcast", "kind": "jax-fix", "venv": "jax",
+{"id": "jax_broadcast", "family": "E", "kind": "jax-fix", "venv": "jax",
  "prompt": "train.py fits a small MLP with JAX, but the fit is poor and tests/test_train.py fails. Find the root cause and fix train.py (do not edit the test or lower its threshold). Run `python -m pytest -q` to confirm. Reply with a short explanation of the cause.",
- "check": "python -m pytest -q -p no:cacheprovider", "protected": ["tests/test_train.py"]}
+ "check": "timeout 600 python -m pytest -q -p no:cacheprovider", "protected": ["tests/test_train.py"]}

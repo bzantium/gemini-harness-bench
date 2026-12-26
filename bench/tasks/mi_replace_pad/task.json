@@ -1,0 +1,21 @@
+{
+ "id": "mi_replace_pad",
+ "family": "A",
+ "kind": "real-bugfix",
+ "venv": "py",
+ "env": {},
+ "upstream": {
+  "name": "more-itertools",
+  "url": "https://github.com/more-itertools/more-itertools.git",
+  "commit": "af341af",
+  "tests": [
+   "tests/test_more.py"
+  ],
+  "license": "MIT"
+ },
+ "prompt": "Bug report: `more_itertools.replace(iterable, pred, substitutes, window_size=2)` on an empty iterable yields a stray `None` instead of yielding nothing. Fix it. Regression tests: test_empty_iterable_window_size and test_empty_iterable_window_size_match in tests/test_more.py; do not edit tests. Run the tests with `python -m pytest`.",
+ "check": "timeout 600 python -m pytest -q -p no:cacheprovider tests/test_more.py",
+ "protected": [
+  "tests/test_more.py"
+ ]
+}

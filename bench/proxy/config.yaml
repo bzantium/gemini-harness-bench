@@ -6,6 +6,12 @@ model_list:
     litellm_params:
       model: gemini/gemini-4-neon
       api_key: os.environ/GEMINI_API_KEY
+  # Claude Code's small/fast slot gets its own alias (same model) so its background calls can be
+  # counted separately (plan review P1-12).
+  - model_name: gemini-4-neon-small
+    litellm_params:
+      model: gemini/gemini-4-neon
+      api_key: os.environ/GEMINI_API_KEY
   # Claude Code asks for its own model ids for side calls (titles, summaries); route them too,
   # so every token goes to the same model and shows up in the usage log.
   - model_name: "claude-*"

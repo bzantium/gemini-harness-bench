@@ -1,0 +1,21 @@
+{
+ "id": "tomlkit_dotted_newline",
+ "family": "A",
+ "kind": "real-bugfix",
+ "venv": "py",
+ "env": {},
+ "upstream": {
+  "name": "tomlkit",
+  "url": "https://github.com/python-poetry/tomlkit.git",
+  "commit": "a1d1c7e",
+  "tests": [
+   "tests/test_toml_document.py"
+  ],
+  "license": "MIT"
+ },
+ "prompt": "Bug report: when a TOML document has no final newline and ends with a nested dotted key such as `a.b.c = 1`, appending a new top-level key with tomlkit puts it on the same line as the dotted key, which produces invalid TOML. Fix it. Regression test: test_add_key_after_nested_dotted_key_without_ending_newline in tests/test_toml_document.py; do not edit tests. Run the tests with `python -m pytest`.",
+ "check": "timeout 600 python -m pytest -q -p no:cacheprovider tests/test_toml_document.py",
+ "protected": [
+  "tests/test_toml_document.py"
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "id": "attrs_disabled_nested",
+ "family": "A",
+ "kind": "real-bugfix",
+ "venv": "py",
+ "env": {
+  "PYTHONPATH": "src"
+ },
+ "upstream": {
+  "name": "attrs",
+  "url": "https://github.com/python-attrs/attrs.git",
+  "commit": "af9c510",
+  "tests": [
+   "tests/test_validators.py"
+  ],
+  "license": "MIT"
+ },
+ "prompt": "Bug report: nesting `attrs.validators.disabled()` context managers is broken: when the inner block exits, validators are re-enabled even though the outer `disabled()` block is still active. Leaving a `disabled()` block should restore whatever state was in effect before it. Fix it. Regression test: test_disabled_ctx_nested in tests/test_validators.py; do not edit tests. Run the tests with `python -m pytest`.",
+ "check": "timeout 600 python -m pytest -q -p no:cacheprovider tests/test_validators.py",
+ "protected": [
+  "tests/test_validators.py"
+ ]
+}
