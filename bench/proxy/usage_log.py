@@ -63,6 +63,18 @@ def _outgoing(body):
     }
 
 
+BODY_DIR = os.environ.get("BODY_DIR")  # capture proxy only (port 4001): full request bodies, local, gitignored
+
+
+def _dump_body(run_id, call_id, body):
+    if not BODY_DIR or not run_id:
+        return
+    d = os.path.join(BODY_DIR, run_id)
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, f"{time.time():.3f}-{call_id}.json"), "w") as f:
+        json.dump(body, f, default=str)
+
+
 class UsageLogger(CustomLogger):
     def log_pre_api_call(self, model, messages, kwargs):
         try:
@@ -71,6 +83,7 @@ class UsageLogger(CustomLogger):
             headers = ((lp.get("proxy_server_request") or {}).get("headers") or {})
             rec = {"t": time.time(), "run_id": headers.get("x-run-id"), "model": model,
                    "call_id": kwargs.get("litellm_call_id"), **_outgoing(add.get("complete_input_dict"))}
+            _dump_body(headers.get("x-run-id"), kwargs.get("litellm_call_id"), add.get("complete_input_dict"))
         except Exception as e:
             rec = {"t": time.time(), "err": repr(e)[:200]}
         os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)

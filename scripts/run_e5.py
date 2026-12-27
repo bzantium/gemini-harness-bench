@@ -30,15 +30,15 @@ def up(url):
         return False
 
 
-def run_spend(prefix):
-    """USD spent so far by proxied calls whose run id starts with prefix."""
+def run_spend(prefix, since=0.0):
+    """USD spent by proxied calls whose run id starts with prefix, logged after `since` (this trial only)."""
     from trace import cost
     tot = 0.0
     path = os.path.join(ROOT, ".cache", "proxy", "usage.jsonl")
     if os.path.exists(path):
         for l in open(path):
             d = json.loads(l)
-            if (d.get("run_id") or "").startswith(prefix):
+            if (d.get("run_id") or "").startswith(prefix) and d.get("t", 0) >= since:
                 u = d.get("usage") or {}
                 tot += cost(u.get("prompt_tokens") or 0, u.get("completion_tokens") or 0,
                             (u.get("prompt_tokens_details") or {}).get("cached_tokens") or 0)
@@ -117,7 +117,7 @@ def main():
                 killed = False
                 while proc.poll() is None:
                     time.sleep(20)
-                    c = run_spend(f"{a.tag}-{arm}-{task}__")
+                    c = run_spend(f"{a.tag}-{arm}-{task}__", since=t0)
                     if c > a.run_cap and not killed:
                         # per-run spend cap: stop the CLI; Harbor then verifies what is there
                         names = subprocess.run(["docker", "ps", "--format", "{{.Names}}"], env=env,

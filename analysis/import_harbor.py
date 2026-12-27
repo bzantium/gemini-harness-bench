@@ -64,6 +64,16 @@ def main(tag):
         if os.path.exists(sp):
             with open(sp, errors="replace") as fi, gzip.open(os.path.join(out, "streams", f"{run_id}.jsonl.gz"), "wt") as fo:
                 fo.write(fi.read().replace(HOME, "~"))
+        # Harbor's own records next to the stream, so the analysis traces to committed files
+        hdir = os.path.join(out, "harbor", run_id)
+        os.makedirs(hdir, exist_ok=True)
+        for src, name in [(res, "result.json"), (os.path.join(trial, "verifier", "reward-details.json"), "reward-details.json"),
+                          (os.path.join(trial, "verifier", "ctrf.json"), "ctrf.json"),
+                          (os.path.join(trial, "verifier", "test-stdout.txt"), "test-stdout.txt"),
+                          (os.path.join(agent_dir, "stderr.txt"), "agent-stderr.txt")]:
+            if os.path.exists(src):
+                with open(src, errors="replace") as fi, open(os.path.join(hdir, name), "w") as fo:
+                    fo.write(fi.read().replace(HOME, "~"))
         harness.OUT = out
         harness.save(run_id, data, run={"harness": arm, "task": task, "rep": rep, "effort": meta["effort"]})
         n += 1

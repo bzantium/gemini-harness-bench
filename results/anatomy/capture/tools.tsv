@@ -1,0 +1,41 @@
+harness	tool	schema_chars	description_chars	params
+agy	read_file	8660	503	AudioOptions,ByteOffset,DocumentOptions,EndLine,ImageOptions,Path,SpreadsheetOptions,StartLine,VideoOptions
+agy	run_command	2164	502	CommandLine,IsDaemon,NotificationTimeoutSeconds,WaitMsBeforeAsync,toolSummary
+agy	manage_task	923	281	Action,Input,TaskId
+agy	update_steps	2463	1700	steps
+agy	send_message	515	87	Message,Recipient
+agy	schedule	2140	617	CronExpression,DurationSeconds,ExactTiming,IsDaemon,MaxIterations,Prompt,TimerCondition
+agy	invoke_subagent	1677	365	Model,Prompt,Role,TypeName,Workspace
+agy	define_subagent	1042	154	Description,EnableMCPTools,EnableSubagentTools,EnableWriteTools,Name,SystemPrompt
+agy	manage_subagents	787	232	Action,ConversationIds
+agy	write_file	1798	321	Append,ArtifactMetadata,Content,Overwrite,Path
+agy	edit_file	2983	823	ArtifactMetadata,Edits,Path,Replacement,Target
+agy	search_web	450	108	domain,query
+agy	run_workflow	1835	626	Args,Cwd,Description,Script,ScriptPath,WaitMsBeforeAsync
+agy	swarm	5156	2939	action,all,brief,fork,model,n,name,tasks,title,workspace
+agy	ask_question	1039	175	questions
+claude	Agent	4959	3225	description,prompt,subagent_type,model,run_in_background,isolation
+claude	Bash	3990	2119	command,timeout,description,run_in_background,dangerouslyDisableSandbox
+claude	Edit	914	360	file_path,old_string,new_string,replace_all
+claude	ListAgents	1928	1433	channel,q,cursor
+claude	Read	1975	905	file_path,offset,limit,pages,allow_large
+claude	ReportFindings	2507	574	level,findings
+claude	ScheduleWakeup	4707	3396	delaySeconds,reason,prompt,stop,noop
+claude	Skill	1754	1417	skill,args
+claude	ToolSearch	1383	952	query,max_results
+claude	Workflow	5789	3554	script,name,description,title,args,scriptPath,resumeFromRunId
+claude	DeferredToolPlaceholder	171	83	
+claude	Write	571	240	file_path,content
+codex	exec_command	1532	82	cmd,justification,login,max_output_tokens,prefix_rule,sandbox_permissions,shell,tty,workdir,yield_time_ms
+codex	write_stdin	751	80	chars,max_output_tokens,session_id,yield_time_ms
+codex	message_user__request_user_input	1336	145	questions
+codex	view_image	323	124	path
+codex	list_agent_models	227	145	
+codex	multi_agent_v1__close_agent	563	343	target
+codex	multi_agent_v1__resume_agent	329	134	id
+codex	multi_agent_v1__send_input	1629	260	interrupt,items,message,target
+codex	multi_agent_v1__spawn_agent	5669	4101	fork_context,items,message,model,reasoning_effort
+codex	multi_agent_v1__wait_agent	759	297	targets,timeout_ms
+codex	goals__create_goal	757	296	objective,token_budget
+codex	goals__get_goal	235	153	
+codex	goals__update_goal	2168	1572	status
