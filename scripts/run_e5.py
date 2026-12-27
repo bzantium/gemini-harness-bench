@@ -46,7 +46,28 @@ def run_spend(prefix):
 
 
 def done(job):
-    return any(os.path.exists(p) for p in glob.glob(os.path.join(JOBS, job, "*", "result.json")))
+    """A trial counts once the verifier scored it. A trial with no score (cancelled, or the image
+    build failed before the agent started) is rerun."""
+    for p in glob.glob(os.path.join(JOBS, job, "*", "result.json")):
+        if ((json.load(open(p)).get("verifier_result") or {}).get("rewards")) is not None:
+            return True
+    return False
+
+
+def cleanup(task, env):
+    """Remove this task's Harbor containers and images (task-named or hb__*, both made by Harbor for
+    our trials) and prune the build cache. Never touches other images."""
+    d = lambda *c: subprocess.run(["docker", *c], env=env, capture_output=True, text=True).stdout.split()
+    ctrs = [n for n in d("ps", "-a", "--format", "{{.Names}}") if n.startswith(f"{task}__")]
+    if ctrs:
+        d("rm", "-f", *ctrs)
+    imgs = [i for i in d("images", "--format", "{{.Repository}}:{{.Tag}}")
+            if i.startswith(f"{task}__") or i.startswith("hb__")]
+    if imgs:
+        d("rmi", "-f", *imgs)
+    d("builder", "prune", "-f")
+    print(f"  cleanup {task}: {len(ctrs)} containers, {len(imgs)} images removed, build cache pruned; "
+          f"free {shutil.disk_usage('/mnt/c').free/1e9:.1f} GB", flush=True)
 
 
 def main():
@@ -60,6 +81,8 @@ def main():
     ap.add_argument("--agent-timeout", type=int, default=1800)
     ap.add_argument("--run-cap", type=float, default=6.0, help="USD per proxied run before the agent is stopped")
     ap.add_argument("--tag", default="e5-2026-12-27")
+    ap.add_argument("--final", action="store_true",
+                    help="last repeat: after each task, remove its containers and images and prune the build cache")
     a = ap.parse_args()
     tasks, arms = a.tasks.split(","), a.arms.split(",")
     env = {**os.environ, "DOCKER_CONFIG": os.path.join(ROOT, ".cache", "docker"), "PYTHONPATH": ROOT,
@@ -107,6 +130,8 @@ def main():
                         print(f"  run cap: {arm} {task} r{a.rep} reached USD {c:.2f}; agent stopped", flush=True)
             print(f"[{time.strftime('%H:%M:%S')}] {arm} {task} r{a.rep} done in {time.time()-t0:.0f}s; "
                   f"API spend {api_spend():.2f}; free {shutil.disk_usage('/mnt/c').free/1e9:.1f} GB", flush=True)
+        if a.final and all(done(f"{a.tag}-{x}-{task}-r{a.rep}") for x in arms):
+            cleanup(task, env)
 
 
 if __name__ == "__main__":
