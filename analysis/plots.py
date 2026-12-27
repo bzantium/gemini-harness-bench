@@ -95,11 +95,43 @@ def tool_mix(size="blog"):
     return fig
 
 
+def long_thought(size="blog"):
+    """Output tokens per model call in one run of session-window-debug (E5, repeat 1) per harness,
+    with the call that hit an output cap marked."""
+    rows = [r for r in csv.DictReader(open(os.path.join(ROOT, "results", "anatomy", "calls.tsv")), delimiter="\t")
+            if r["exp"] == "E5" and r["task"] == "session-window-debug" and r["rep"] == "1"]
+    t = pk.current()
+    col = {"agy": t.blue, "claude": t.orange, "codex": t.aqua}
+    ending = {"agy": "finished, passed", "claude": "cut at 32k, resumed; finished, failed a test",
+              "codex": "cut at 65,536; run ended"}
+    fig, axes = pk.figure(size, height=4.6, nrows=3, sharex=True, hspace=0.75,
+                          title="The same long thought, three endings",
+                          subtitle="Output tokens per model call on session-window-debug, repeat 1 (thinking included)",
+                          note="Source: results/anatomy/calls.tsv", left=1.0, right=0.4, top=1.3, bottom=0.55)  # fmt: skip
+    ymax = max(int(r["out"] or 0) for r in rows) * 1.15
+    for ax, a in zip(axes, ARMS):
+        rs = sorted((r for r in rows if r["harness"] == a), key=lambda r: int(r["idx"]))
+        xs = [int(r["idx"]) + 1 for r in rs]
+        ys = [int(r["out"] or 0) / 1000 for r in rs]
+        pk.style_axes(ax)
+        ax.bar(xs, ys, width=0.7, color=col[a])
+        for r, x, y in zip(rs, xs, ys):
+            if r["truncated"] == "True":
+                ax.bar([x], [y], width=0.7, color=t.ink)
+        ax.set_ylim(0, ymax / 1000)
+        ax.set_ylabel("k tokens", fontsize=pk.fs(8.5), color=t.ink2)
+        pk.panel_title(ax, f"{LABEL[a]}: {ending[a]}")
+    axes[-1].set_xlabel("model call", fontsize=pk.fs(9), color=t.ink2)
+    return fig
+
+
 if __name__ == "__main__":
     out = []
     out.append(pk.render_both(cost_by_task, "cost_by_task", FIG,
                               alt="Cost per run for each of the 18 tasks and three harnesses; no harness is cheapest on every task."))
     out.append(pk.render_both(tool_mix, "tool_mix", FIG,
                               alt="Tool calls per repeat of the 18 tasks by kind for each harness."))
+    out.append(pk.render_both(long_thought, "long_thought", FIG,
+                              alt="On session-window-debug, each harness hit one very long model call; dark bars mark the call that hit an output cap."))
     for r in out:
         print(r.picture("docs/figures/"))
