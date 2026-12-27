@@ -42,7 +42,15 @@ def main(tag):
         t0, t1, rc = num("t0"), num("t1"), num("rc")
         rewards = (r.get("verifier_result") or {}).get("rewards") or {}
         reward = rewards.get("reward", next(iter(rewards.values()), None)) if rewards else None
-        data = {"harness": arm, "task": task, "rep": rep, "effort": meta["effort"],
+        tests = {}
+        try:
+            summ = json.load(open(os.path.join(trial, "verifier", "ctrf.json")))["results"]["summary"]
+            tests = {"tests": summ.get("tests"), "tests_passed": summ.get("passed"), "tests_failed": summ.get("failed")}
+            tests["failed_tests"] = sorted(t["name"] for t in json.load(open(os.path.join(trial, "verifier", "ctrf.json")))["results"]["tests"]
+                                           if t.get("status") == "failed")
+        except (OSError, KeyError, ValueError):
+            pass
+        data = {**tests, "harness": arm, "task": task, "rep": rep, "effort": meta["effort"],
                 "rc": "timeout" if rc == 124 else (int(rc) if rc is not None else None), "timeout_s": meta["timeout_s"],
                 "cmd": meta["cmd"], "wall_s": round(t1 - t0, 1) if t0 and t1 else None,
                 "passed": reward is not None and float(reward) >= 1.0, "reward": reward, "rewards": rewards,
