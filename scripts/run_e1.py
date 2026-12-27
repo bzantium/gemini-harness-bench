@@ -7,7 +7,7 @@ the proxy is up; Gemini API spend so far (proxy log, list price) stays under --b
 the plan backend, the weekly Gemini bucket stays above --agy-floor remaining, else the remaining
 agy runs use the API backend (journaled by the caller from the run records).
 """
-import argparse, glob, json, os, subprocess, sys, time, urllib.request
+import argparse, glob, json, os, shutil, subprocess, sys, time, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "analysis"))
@@ -63,6 +63,8 @@ def main():
     ap.add_argument("--budget", type=float, default=170.0)
     ap.add_argument("--agy-floor", type=float, default=0.22)
     ap.add_argument("--tag", default=os.environ.get("RUN_TAG", "e1"))
+    ap.add_argument("--tb2", action="store_true", help="tasks are Terminal-Bench 2 task names (bench/tb2_run.py)")
+    ap.add_argument("--min-free-gb", type=float, default=20.0, help="stop if /mnt/c has less free space (TB2 images)")
     ap.add_argument("--extra-env", default="", help="KEY=VAL,... added to every run (e.g. CODEX_CATALOG)")
     a = ap.parse_args()
     tasks, arms = a.tasks.split(","), a.arms.split(",")
@@ -91,8 +93,15 @@ def main():
                 k2, v2 = kv.split("=", 1)
                 env[k2] = v2
             t0 = time.time()
-            subprocess.run([sys.executable, os.path.join(ROOT, "bench", "agent_run.py"), "--harness", arm, "--task", task,
-                            "--rep", str(a.rep), "--tag", a.tag, "--timeout", "1200"], env=env, cwd=ROOT)
+            if a.tb2:
+                free = shutil.disk_usage("/mnt/c").free / 1e9
+                if free < a.min_free_gb:
+                    sys.exit(f"/mnt/c has {free:.1f} GB free, under {a.min_free_gb}; stopping")
+                subprocess.run([sys.executable, os.path.join(ROOT, "bench", "tb2_run.py"), "--harness", arm, "--task", task,
+                                "--rep", str(a.rep), "--tag", a.tag], env=env, cwd=ROOT)
+            else:
+                subprocess.run([sys.executable, os.path.join(ROOT, "bench", "agent_run.py"), "--harness", arm, "--task", task,
+                                "--rep", str(a.rep), "--tag", a.tag, "--timeout", "1200"], env=env, cwd=ROOT)
             print(f"[{time.strftime('%H:%M:%S')}] {arm} {task} r{a.rep} done in {time.time()-t0:.0f}s; API spend {api_spend():.2f}", flush=True)
 
 

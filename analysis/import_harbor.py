@@ -1,0 +1,66 @@
+"""Harbor trial dirs (E5) -> run JSON in results/raw/<tag>/ in the same shape as E1's, plus the
+CLI stream (gzipped, home path scrubbed) in results/raw/<tag>/streams/.
+
+    .venv/bin/python analysis/import_harbor.py e5-2026-12-27
+
+`passed` is Harbor's verifier reward of 1 (the task's full score); `reward` keeps the raw value.
+"""
+import glob, gzip, json, os, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "bench"))
+import agent_run as ar  # noqa: E402
+import harness  # noqa: E402
+
+HOME = os.path.expanduser("~")
+JOBS = os.path.join(ROOT, ".cache", "harbor-jobs")
+
+
+def main(tag):
+    out = os.path.join(ROOT, "results", "raw", tag)
+    os.makedirs(os.path.join(out, "streams"), exist_ok=True)
+    n = 0
+    for res in sorted(glob.glob(os.path.join(JOBS, f"{tag}-*", "*", "result.json"))):
+        trial = os.path.dirname(res)
+        job = os.path.basename(os.path.dirname(trial))
+        r = json.load(open(res))
+        meta_p = os.path.join(trial, "agent", "ghb_meta.json")
+        if not os.path.exists(meta_p):
+            continue
+        meta = json.load(open(meta_p))
+        arm = meta["harness"]
+        rep = int(job.rsplit("-r", 1)[1])
+        task = r["task_name"].split("/")[-1]
+        run_id = meta["run_id"]
+        agent_dir = os.path.join(trial, "agent")
+        sp = os.path.join(agent_dir, "stream.jsonl")
+        def num(name):
+            try:
+                return float(open(os.path.join(agent_dir, name)).read().strip())
+            except (OSError, ValueError):
+                return None
+        t0, t1, rc = num("t0"), num("t1"), num("rc")
+        rewards = (r.get("verifier_result") or {}).get("rewards") or {}
+        reward = rewards.get("reward", next(iter(rewards.values()), None)) if rewards else None
+        data = {"harness": arm, "task": task, "rep": rep, "effort": meta["effort"],
+                "rc": "timeout" if rc == 124 else (int(rc) if rc is not None else None), "timeout_s": meta["timeout_s"],
+                "cmd": meta["cmd"], "wall_s": round(t1 - t0, 1) if t0 and t1 else None,
+                "passed": reward is not None and float(reward) >= 1.0, "reward": reward, "rewards": rewards,
+                "exception": (r.get("exception_info") or {}).get("exception_type"),
+                "run_dir": run_id, "harbor_trial": f"{job}/{os.path.basename(trial)}",
+                "proxy_calls": ar.proxy_calls(run_id) if arm != "agy" else [],
+                "backend": "plan" if arm == "agy" else "proxy",
+                "final_text": ar.final_text(arm, sp)[:4000] if os.path.exists(sp) else "",
+                "harness_usage": ar.harness_usage(arm, sp) if os.path.exists(sp) else {}}
+        data = json.loads(json.dumps(data).replace(HOME, "~"))
+        if os.path.exists(sp):
+            with open(sp, errors="replace") as fi, gzip.open(os.path.join(out, "streams", f"{run_id}.jsonl.gz"), "wt") as fo:
+                fo.write(fi.read().replace(HOME, "~"))
+        harness.OUT = out
+        harness.save(run_id, data, run={"harness": arm, "task": task, "rep": rep, "effort": meta["effort"]})
+        n += 1
+    print("imported", n, "trials")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])
