@@ -249,8 +249,8 @@ def loop_policy(size="blog"):
         ("claude", "Claude Code", [("cut off", "drop it, tell the model the limit was hit,\nretry with a 128k budget"),
                                    ("blocked", "tell the model it was a safety stop,\nnot an error; don't repeat it")],
          "run continues", False),
-        ("codex", "Codex CLI", [("cut off", "fail the turn at once"), ("blocked", "treat as a dropped stream,\nresend the same request 5x")],
-         "run ends", True),
+        ("codex", "Codex CLI", [("cut off", "fail the turn at once"), ("blocked", "treat as a dropped stream, resend the\nsame request up to 5x; end if all blocked")],
+         "run usually ends", True),
     ]
     ys = [7.2, 3.9, 0.6]
     hh = 2.6
@@ -329,7 +329,7 @@ if __name__ == "__main__":
     out.append(pk.render_both(harness_share, "harness_share", FIG,
                               alt="The harness explains 3% of pass or fail on Terminal-Bench, 10% of cost and 37% of tool calls; on the small tasks 0% of cost and 28% of tools per call."))
     out.append(pk.render_both(loop_policy, "loop_policy", FIG,
-                              alt="When a response came back cut off or blocked, Codex failed the turn or resent the same request and the run ended; Claude Code told the model and retried; agy retried silently."))
+                              alt="When a response came back cut off or blocked, Codex failed the turn or resent the same request, and the run usually ended; Claude Code told the model and retried; agy retried silently."))
     out.append(pk.render_both(work_timeline, "work_timeline", FIG,
                               alt="On the same task agy and Claude Code asked for 10 to 15 file reads in one call and edited after three or four calls; Codex ran one command per call and spent seven calls reading before its first edit."))
     for r in out:
