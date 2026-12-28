@@ -239,3 +239,17 @@ Variance shares (two-way sum-of-squares decomposition; harness p from 2,000 with
 | E5 tool calls (log) | 0.216 | 0.372 | 0.175 | 0.238 | 0.0005 |
 
 Request capture (results/anatomy/capture, one mi_replace_pad run per harness): system prompt 15,164 / 6,942 / 17,900 characters, 15 / 12 / 13 tools, tool definitions 33,632 / 30,648 / 16,278 characters, output cap 65,536 / 32,000 / not set (agy / Claude Code / Codex).
+
+## Numbers moved out of the post (revision 2026-12-28)
+
+The post now shows these as figures or leaves them out. Every value is from the tables named.
+
+- E1 small tasks, total cost at list price (results/cost_paired.tsv): agy USD 27.70, Claude Code 29.23, Codex 28.38. Per-task dearest/cheapest ratio: median 1.31, against 1.17 with shuffled labels (results/ratio_vs_noise.tsv).
+- Terminal-Bench failure causes (results/anatomy/e5_failures.tsv): wrong or incomplete fix (model) agy 7, Claude Code 9, Codex 7; harness ended the run 0 / 0 / 4.
+- Request capture (results/anatomy/capture/surface.tsv): system prompt 15,164 / 6,942 / 17,900 characters; tool definitions 33,632 / 30,648 / 16,278 characters; agy `read_file` schema alone 8,660 characters; Claude Code first-turn environment block 9,433 characters.
+- Claude Code output-limit handling (results/anatomy/loop_events.tsv): 9 of 18 Terminal-Bench runs had a call cut at 32,000. 8 cut calls were dropped and retried at 128,000 (retries on session-window-debug reached 74,816 / 108,449 / 81,389 tokens). The ninth (cargo r2) already held three complete tool calls, which ran.
+- agy on session-window-debug (results/anatomy/calls.tsv): single steps of 77,393 / 71,764 / 82,513 output tokens, no cut.
+- Phase shares of output tokens on Terminal-Bench (results/anatomy/phases.tsv), explore / edit loop / verify: agy 0.435 / 0.53 / 0.024; Claude Code 0.395 / 0.416 / 0.038; Codex 0.578 / 0.185 / 0.076.
+- Median tool calls per Terminal-Bench run on matched cells (session-window-debug and vigenere r2 left out for all): agy 28, Claude Code 31, Codex 21.5. Median cost on the same cells: USD 1.73 / 2.16 / 2.05.
+- Counterfactual used in the post: on the cells where Codex's harness ended the run (session-window-debug r1 to r3, interleaved-vigenere r2), agy and Claude Code passed 6 of 8. At that rate Codex's 4 runs give 3 passes, so about 10 of 18 instead of 7 (16.7 points).
+- Largest single prompt per harness: 141,098 / 192,492 / 184,235 tokens; no compaction.
