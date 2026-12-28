@@ -106,7 +106,7 @@ def long_thought(size="blog"):
               "codex": "cut at 65,536; run ended"}
     fig, axes = pk.figure(size, height=4.6, nrows=3, sharex=True, hspace=0.75,
                           title="The same long thought, three endings",
-                          subtitle="Output tokens per model call on session-window-debug, repeat 1 (thinking included)",
+                          subtitle="Output tokens per model call, stream-processor task, run 1; hatched = cut at the output limit",
                           note="Source: results/anatomy/calls.tsv", left=1.0, right=0.4, top=1.3, bottom=0.55)  # fmt: skip
     ymax = max(int(r["out"] or 0) for r in rows) * 1.15
     for ax, a in zip(axes, ARMS):
@@ -117,7 +117,7 @@ def long_thought(size="blog"):
         ax.bar(xs, ys, width=0.7, color=col[a])
         for r, x, y in zip(rs, xs, ys):
             if r["truncated"] == "True":
-                ax.bar([x], [y], width=0.7, color=t.ink)
+                ax.bar([x], [y], width=0.7, color=col[a], edgecolor=t.ink, linewidth=1.6, hatch="////")
         ax.set_ylim(0, ymax / 1000)
         ax.set_ylabel("k tokens", fontsize=pk.fs(8.5), color=t.ink2)
         pk.panel_title(ax, f"{LABEL[a]}: {ending[a]}")
@@ -128,7 +128,7 @@ def long_thought(size="blog"):
 
 TB_TASKS = [("html-js-filter", "XSS filter"), ("cargo-flight-dispatch", "cargo flight planner"),
             ("wal-recovery-ordering", "write-ahead-log recovery"), ("session-window-debug", "stream processor"),
-            ("interleaved-vigenere", "Vigenere cracker"), ("mvcc-lsm-compaction", "LSM tree (C++)")]
+            ("interleaved-vigenere", "cipher cracker"), ("mvcc-lsm-compaction", "LSM tree (C++)")]
 
 
 def anat(name):
@@ -173,7 +173,7 @@ def outcome_grid(size="blog"):
     from matplotlib.lines import Line2D
     handles = [Line2D([], [], marker="o", ls="", color=t.ink2, markersize=9, label="passed"),
                Line2D([], [], marker="o", ls="", markerfacecolor="none", markeredgecolor=t.ink2, markersize=9,
-                      markeredgewidth=1.6, label="fix failed the hidden tests (model)"),
+                      markeredgewidth=1.6, label="fix failed the hidden tests"),
                Line2D([], [], marker="x", ls="", color=t.ink, markersize=9, markeredgewidth=2, label="harness ended the run")]
     leg = ax.legend(handles=handles, loc="lower left", bbox_to_anchor=(0, 1.02), ncol=3, frameon=False,
                     fontsize=pk.fs(9), handletextpad=0.4, columnspacing=1.6)  # fmt: skip
@@ -190,8 +190,8 @@ def harness_share(size="blog"):
             ("E5", "n_tool_calls (log)", "tool calls per run"), ("E1", "cost_usd_list (log)", "cost per run"),
             ("E1", "tools_per_call", "tools per model call")]
     t = pk.current()
-    parts = [("task", t.gray, 0.55), ("harness", t.blue, 1.0), ("task x harness", t.gray, 0.3), ("repeats", t.grid, 1.0)]
-    fig, ax = pk.figure(size, height=4.4, title="The harness moved how and how much, not whether",
+    parts = [("task", t.ink2, 0.55), ("harness", t.blue, 1.0), ("task x harness", t.gray, 0.45), ("repeats", t.grid, 1.0)]
+    fig, ax = pk.figure(size, height=4.4, title="The harness changed how runs worked, not whether they passed",
                         subtitle="Share of run-to-run variation explained by each factor; p from 2,000 label shuffles within task",
                         note="Source: results/anatomy/variance.tsv", left=2.6, right=1.5, top=1.5, bottom=0.55)  # fmt: skip
     pk.bare_axes(ax)
@@ -245,12 +245,12 @@ def loop_policy(size="blog"):
                         bottom=0.35)  # fmt: skip
     ax.set_ylim(-0.4, 10.4)
     lanes = [
-        ("codex", "Codex CLI", [("cut off", "fail the turn at once"), ("blocked", "treat as a dropped stream,\nresend the same request 5x")],
-         "run ends", True),
+        ("agy", "Antigravity CLI", [("step failed,\ncause not shown", "retry the step")], "run continues", False),
         ("claude", "Claude Code", [("cut off", "drop it, tell the model the limit was hit,\nretry with a 128k budget"),
                                    ("blocked", "tell the model it was a safety stop,\nnot an error; don't repeat it")],
          "run continues", False),
-        ("agy", "Antigravity CLI", [("failed step", "retry the step,\nno reason shown")], "run continues", False),
+        ("codex", "Codex CLI", [("cut off", "fail the turn at once"), ("blocked", "treat as a dropped stream,\nresend the same request 5x")],
+         "run ends", True),
     ]
     ys = [7.2, 3.9, 0.6]
     hh = 2.6
