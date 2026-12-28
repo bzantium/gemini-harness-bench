@@ -83,4 +83,8 @@ def main(tag):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) != 2 or sys.argv[1].startswith("-"):
+        sys.exit(__doc__)
+    if not glob.glob(os.path.join(JOBS, f"{sys.argv[1]}-*")):
+        sys.exit(f"no Harbor jobs named {sys.argv[1]}-* in {os.path.relpath(JOBS, ROOT)}")
     main(sys.argv[1])

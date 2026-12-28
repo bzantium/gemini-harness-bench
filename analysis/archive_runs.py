@@ -60,4 +60,6 @@ def main(dirs):
 
 
 if __name__ == "__main__":
+    if not sys.argv[1:] or any(a.startswith("-") or not os.path.isdir(a) for a in sys.argv[1:]):
+        sys.exit(__doc__)
     main(sys.argv[1:])

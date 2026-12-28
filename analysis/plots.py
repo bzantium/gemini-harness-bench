@@ -254,7 +254,7 @@ def loop_policy(size="blog"):
                         bottom=0.35)  # fmt: skip
     ax.set_ylim(-0.4, 10.4)
     lanes = [
-        ("agy", "Antigravity CLI", [("step failed,\ncause not shown", "retry the step")], "run continues", False),
+        ("agy", "Antigravity CLI", [("step failed,\nno reason shown", "retry the step (on the API-key route\nagy tells the model why, with retries left)")], "run continues", False),
         ("claude", "Claude Code", [("cut off", "drop it, tell the model the limit was hit,\nretry with a 128k budget"),
                                    ("blocked", "tell the model it was a safety stop,\nnot an error; don't repeat it")],
          "run continues", False),
@@ -352,7 +352,7 @@ if __name__ == "__main__":
         (long_thought, "On session-window-debug, each harness hit one very long model call; dark bars mark the call that hit an output cap."),
         (outcome_grid, "Terminal-Bench runs per task and harness: the cargo planner failed under every harness; Codex's four harness-ended runs are on the stream processor and the cipher."),
         (harness_share, "The harness explains 3% of pass or fail on Terminal-Bench, 10% of cost and 37% of tool calls; on the small tasks 0% of cost and 28% of tools per call."),
-        (loop_policy, "When a response came back cut off or blocked, Codex failed the turn or resent the same request, and the run usually ended; Claude Code told the model and retried; agy retried silently."),
+        (loop_policy, "When a response came back cut off or blocked, Codex failed the turn or resent the same request, and the run usually ended; Claude Code told the model and retried; agy retried, showing no reason in its output (on the API-key route it tells the model why)."),
         (work_timeline, "On the same task agy and Claude Code asked for 10 to 15 file reads in one call and edited after three or four calls; Codex ran one command per call and spent seven calls reading before its first edit."),
     ]
     out = []

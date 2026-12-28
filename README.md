@@ -19,13 +19,14 @@ Docker on an x86-64 Linux desktop (WSL2).
 | | agy | Claude Code | Codex CLI |
 |---|---:|---:|---:|
 | Small tasks passed (of 54) | **54** | **54** | **54** |
-| Small tasks, total cost at list price (USD) | **27.70** | 29.23 | 28.38 |
+| Small tasks, total cost at list price (USD) | 27.70 | 29.23 | 28.38 |
 | Terminal-Bench passed (of 18) | **11** | 9 | 7 |
 | Terminal-Bench runs the harness ended | **0** | **0** | 4 |
 | Tool calls per model call (Terminal-Bench) | 1.55 | 1.44 | 0.94 |
 
-Bold marks the best value in a row where one is better. Costs are recomputed from each call's
-token counts at the gemini-4-neon list price. Every number,
+Bold marks the best value in a row where one is better; the cost gap is within noise (harness
+p 0.45). Costs are at the gemini-4-neon list price: Claude Code and Codex from the proxy's per-call
+token counts, agy (on its sign-in route) from the token counts it reports. Every number,
 with the runs it came from, is in [docs/results.md](docs/results.md); the per-call and per-run
 tables are in [results/anatomy/](results/anatomy/), and the setup in [docs/method.md](docs/method.md).
 
@@ -52,7 +53,7 @@ bash scripts/setup_task_venvs.sh                          # .cache/task-venvs/{p
 uv venv .cache/proxy-venv && uv pip install --python .cache/proxy-venv 'litellm[proxy]==1.115.1'
 export GEMINI_API_KEY=...                                 # read by the proxy only, never by an agent
 (cd bench/proxy && setsid ./run_proxy.sh &)               # 127.0.0.1:4000
-uv run python bench/build_tasks.py --check                # builds the small tasks, checks fail-then-pass
+uv run python bench/build_tasks.py --check                # about 11 min; one unfixed baseline (cachetools_iter_modify) grows in memory until its 600 s timeout or a memory cap
 T1=e1-$(date +%F); for r in 1 2 3; do uv run python scripts/run_e1.py --rep $r --tag $T1; done
 uv run python analysis/archive_runs.py results/raw/$T1    # streams and diffs into the repo, redacted
 
@@ -74,7 +75,8 @@ E1=results/raw/$T1 E5=results/raw/$T5 bash scripts/run_all.sh
 
 ## Layout
 
-- `bench/tasks/`: the 18 small tasks, built from upstream commits by `bench/build_tasks.py`.
+- `bench/tasks/`: the 18 graded small tasks plus the no-op and probe tasks. `bench/build_tasks.py`
+  builds the 15 upstream-based ones and checks fail-then-pass for the 10 bug fixes.
 - `bench/agent_run.py` (small tasks) and `bench/harbor_agent.py` (Terminal-Bench): run one harness
   on one task with a fresh config dir and a sealed shell. `bench/clis.py` finds the CLIs.
 - `bench/proxy/`: the LiteLLM config, the per-call metadata logger, and the docker0 relay.
