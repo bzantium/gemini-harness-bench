@@ -74,7 +74,7 @@ uv run python analysis/anatomy.py && uv run python analysis/variance.py && uv ru
 
 The task source for E5 is a sparse clone of
 [harbor-framework/terminal-bench](https://github.com/harbor-framework/terminal-bench) at tag
-v4.1.0, in `.cache/src/tb4`. [archive/research-post/journal.md](archive/research-post/journal.md) lists every deviation from the
+v4.1.0, in `.cache/src/tb4`. [docs/method.md](docs/method.md) lists every deviation from the
 official protocol (30-minute wall clock, our own Harbor agent, the CA bundle for agy). Run
 `bash scripts/check_secrets.sh` before you publish anything.
 

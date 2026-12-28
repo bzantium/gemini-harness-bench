@@ -15,7 +15,7 @@ permissions bypassed, a fresh config dir per run, a clean environment and a one-
 workspace outside any other repo. agy runs on the owner's Antigravity plan quota (it has no
 proxy route there); its own reported tokens are priced at the same API list price, which the
 probe showed is within 1% of the same run on the API key (`results/probe/README.md`). 18 tasks in
-five families (`archive/research-post/plan.md`, "Task set"), 3 repeats per arm and task, interleaved order.
+five families ([method.md](method.md), "Task sets"), 3 repeats per arm and task, interleaved order.
 
 ## E1. Does the harness change pass rate and cost on the same model?
 
