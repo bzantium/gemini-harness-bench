@@ -12,18 +12,20 @@ Home paths become ~, the probe workspace becomes <ws>. Fails if a key-like strin
 
     .venv/bin/python analysis/capture_extract.py
 """
-import csv, glob, json, os, re
+import csv, glob, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 B = os.path.join(ROOT, ".cache", "proxy", "bodies")
 OUT = os.path.join(ROOT, "results", "anatomy", "capture")
 HOME = os.path.expanduser("~")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from redact import redact_text  # noqa: E402
 KEYLIKE = re.compile(r"AIza[0-9A-Za-z_\-]{20,}|sk-(?!local-bench)[A-Za-z0-9]{20,}|ya29\.[0-9A-Za-z_\-]+")
 
 
 def scrub(s):
-    s = re.sub(r"[^\s\"']*/(ghb-capture|capture-runs)/[^\s\"'/]+(/ws)?", "<ws>", s)
-    return s.replace(HOME, "~")
+    """Home path out, also when a truncation cut it short (see analysis/redact.py)."""
+    return redact_text(s)
 
 
 def agy_bodies():

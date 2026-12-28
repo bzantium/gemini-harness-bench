@@ -6,6 +6,7 @@ from pathlib import Path
 import csv
 import os
 import statistics as st
+import sys
 
 import plotkit as pk
 
@@ -26,9 +27,18 @@ SHORT = {
 }
 
 
+def _rows(path):
+    if not os.path.exists(path):
+        sys.exit(f"missing input {os.path.relpath(path, ROOT)}: run analysis/summary.py and analysis/anatomy.py first")
+    with open(path) as f:
+        rows = list(csv.DictReader(f, delimiter="\t"))
+    if not rows:
+        sys.exit(f"empty input {os.path.relpath(path, ROOT)}")
+    return rows
+
+
 def tsv(name):
-    with open(os.path.join(ROOT, "results", f"{name}.tsv")) as f:
-        return list(csv.DictReader(f, delimiter="\t"))
+    return _rows(os.path.join(ROOT, "results", f"{name}.tsv"))
 
 
 def colors():
@@ -97,8 +107,9 @@ def tool_mix(size="blog"):
 def long_thought(size="blog"):
     """Output tokens per model call in one run of session-window-debug (E5, repeat 1) per harness,
     with the call that hit an output cap marked."""
-    rows = [r for r in csv.DictReader(open(os.path.join(ROOT, "results", "anatomy", "calls.tsv")), delimiter="\t")
-            if r["exp"] == "E5" and r["task"] == "session-window-debug" and r["rep"] == "1"]
+    rows = [r for r in anat("calls") if r["exp"] == "E5" and r["task"] == "session-window-debug" and r["rep"] == "1"]
+    if not rows:
+        sys.exit("long_thought: no E5 session-window-debug calls in results/anatomy/calls.tsv")
     t = pk.current()
     col = {"agy": t.blue, "claude": t.orange, "codex": t.aqua}
     ending = {"agy": "finished, passed", "claude": "cut at 32k, resumed; finished, failed a test",
@@ -130,8 +141,7 @@ TB_TASKS = [("html-js-filter", "XSS filter"), ("cargo-flight-dispatch", "cargo f
 
 
 def anat(name):
-    with open(os.path.join(ROOT, "results", "anatomy", f"{name}.tsv")) as f:
-        return list(csv.DictReader(f, delimiter="\t"))
+    return _rows(os.path.join(ROOT, "results", "anatomy", f"{name}.tsv"))
 
 
 def outcome_grid(size="blog"):

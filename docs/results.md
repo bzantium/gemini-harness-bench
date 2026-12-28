@@ -158,7 +158,25 @@ ratio is indistinguishable from shuffled labels (p = 0.35 above): no effect dete
 No-op prompt ("Reply with the single word OK. Do not use any tools.", 3 runs per arm,
 results/raw/e3-2026-12-27): the fixed prompt overhead before any work is about 11,590 input
 tokens for agy, 11,530 for Claude Code and 8,140 for Codex CLI, the same as the first call of
-every E1 run (table above), each answered in about 30 output tokens.
+every E1 run (table above), each answered in about 30 output tokens (rows from
+analysis/side_experiments.py; the post rounds the means to tens).
+
+<!-- AUTO:noop -->
+| harness | rep | input_tokens | output_tokens |
+|---|---|---:|---:|
+| agy | 1 | 11,588 | 30 |
+| agy | 2 | 11,584 | 29 |
+| agy | 3 | 11,586 | 30 |
+| claude | 1 | 11,530 | 29 |
+| claude | 2 | 11,536 | 29 |
+| claude | 3 | 11,527 | 29 |
+| codex | 1 | 8,140 | 29 |
+| codex | 2 | 8,134 | 29 |
+| codex | 3 | 8,134 | 30 |
+| agy | mean | 11,586 | 30 |
+| claude | mean | 11,531 | 29 |
+| codex | mean | 8,136 | 29 |
+<!-- /AUTO:noop -->
 
 ## E4. Settings you never see
 
@@ -169,7 +187,15 @@ With the catalog, all 21 edits went through the `apply_patch` tool; by default 1
 were Python scripts run in the shell that rewrite the file, and 9 went through Codex's
 `apply_patch` shell command. Median cost per run is the same (USD 0.594 vs 0.596); total
 USD 11.13 vs 9.61, most of the gap from one refactor task. The setting changes how Codex edits,
-not whether or what it costs.
+not whether or what it costs. Without the catalog, the 9 apply_patch edits are Codex's
+`apply_patch` shell command, which Codex intercepts and reports like the tool.
+
+<!-- AUTO:e4_catalog -->
+| setting | runs | passed | median_cost_usd | total_cost_usd | edits | edits_apply_patch | edits_python_script | edits_other_shell |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| catalog | 18 | 18 | 0.594 | 11.13 | 21 | 21 | 0 | 0 |
+| default | 18 | 18 | 0.596 | 9.61 | 21 | 9 | 12 | 0 |
+<!-- /AUTO:e4_catalog -->
 
 Shell environment (`probe_env`, results/raw/e4-env-2026-12-27): with the sealed environment no
 arm's shell sees GEMINI_API_KEY (0 bytes). Each harness puts its own directory first on the

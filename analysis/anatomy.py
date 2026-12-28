@@ -1,13 +1,14 @@
 """Harness anatomy: how agy, Claude Code and Codex drive the same model (gemini-4-neon, thinking high).
 
-    .venv/bin/python analysis/anatomy.py
+    .venv/bin/python analysis/anatomy.py [--e1 results/raw/e1-2026-12-26] [--e5 results/raw/e5-2026-12-27]
+                                         [--proxy results/raw/proxy] [--out results/anatomy]
 
-Reads E1 (results/raw/e1-2026-12-26: run JSONs + streams/*.jsonl.gz) and E5 (Harbor trials under
-.cache/harbor-jobs/e5-2026-12-27-*/<trial>/, only trials whose result.json has verifier_result.rewards),
-joins the proxy logs (.cache/proxy/usage.jsonl, outgoing.jsonl) on run_id for Claude Code and Codex,
-and takes agy's per-step usage from its own stream (agy runs on the plan route, not through the proxy).
-Writes TSV tables to results/anatomy/. Safe to rerun while E5 is still adding trials: every table is
-rebuilt from scratch from whatever finished trials exist.
+Reads only committed files: E1 (run JSONs + streams/*.jsonl.gz), E5 (run JSONs, streams/*.jsonl.gz,
+harbor/<run>/ctrf.json and run_caps.tsv; only trials with verifier rewards), and the proxy's per-call
+metadata (results/raw/proxy/{usage,outgoing}.jsonl.gz, see analysis/extract_proxy_log.py) joined on
+run_id for Claude Code and Codex. agy's per-step usage comes from its own stream (agy ran on its
+sign-in route, not through the proxy). Writes TSV tables to --out. A missing input stops the script
+instead of writing partial tables.
 
 Tables
   runs.tsv          one row per run: calls, tools, context, loop events, ending
@@ -35,10 +36,8 @@ import agent_run as AR  # noqa: E402
 
 HOME = os.path.expanduser("~")
 E1_DIR = os.path.join(ROOT, "results", "raw", "e1-2026-12-26")
-E5_GLOB = os.path.join(ROOT, ".cache", "harbor-jobs", "e5-2026-12-27-*", "*", "result.json")
-USAGE = os.path.join(ROOT, ".cache", "proxy", "usage.jsonl")
-OUTGOING = os.path.join(ROOT, ".cache", "proxy", "outgoing.jsonl")
-LOGS = os.path.join(ROOT, ".cache", "logs")
+E5_DIR = os.path.join(ROOT, "results", "raw", "e5-2026-12-27")
+PROXY = os.path.join(ROOT, "results", "raw", "proxy")
 OUT = os.path.join(ROOT, "results", "anatomy")
 E5_CAP_S = 1800
 MODEL_MAX_OUT = 65536  # gemini-4-neon output limit; Codex sends no max_output_tokens
@@ -91,7 +90,7 @@ def e1_runs():
         d = json.load(open(f))
         s = os.path.join(E1_DIR, "streams", d["run_dir"] + ".jsonl.gz")
         if not os.path.exists(s):
-            continue
+            sys.exit(f"missing input {rel(s)}")
         runs.append({"exp": "E1", "harness": d["harness"], "task": d["task"], "rep": d["rep"], "run_id": d["run_dir"],
                      "stream": s, "wall_s": d.get("wall_s"), "rc": d.get("rc"), "reward": 1.0 if d.get("passed") else 0.0,
                      "trial_dir": None})
@@ -100,47 +99,46 @@ def e1_runs():
 
 def e5_runs():
     runs = []
-    for f in sorted(glob.glob(E5_GLOB)):
+    for f in sorted(glob.glob(os.path.join(E5_DIR, "*.json"))):
         d = json.load(open(f))
-        rw = (d.get("verifier_result") or {}).get("rewards")
-        if not rw:
+        rw = d.get("rewards")
+        if not isinstance(d, dict) or not d.get("harbor_trial") or not rw:
             continue
-        tdir = os.path.dirname(f)
-        job = os.path.basename(os.path.dirname(tdir))
-        m = re.match(r"e5-2026-12-27-(agy|claude|codex)-(.+)-r(\d+)$", job)
-        if not m:
-            continue
-        a = os.path.join(tdir, "agent")
-        rd = lambda n: open(os.path.join(a, n)).read().strip() if os.path.exists(os.path.join(a, n)) else None
-        meta = json.load(open(os.path.join(a, "ghb_meta.json"))) if os.path.exists(os.path.join(a, "ghb_meta.json")) else {}
-        t0, t1 = rd("t0"), rd("t1")
-        runs.append({"exp": "E5", "harness": m.group(1), "task": m.group(2), "rep": int(m.group(3)),
-                     "run_id": meta.get("run_id", ""), "stream": os.path.join(a, "stream.jsonl"),
-                     "wall_s": round(float(t1) - float(t0), 1) if t0 and t1 else None,
-                     "rc": int(rd("rc")) if (rd("rc") or "").lstrip("-").isdigit() else rd("rc"),
-                     "reward": float(rw.get("reward", 0)), "trial_dir": tdir, "trial": os.path.basename(tdir)})
-    return runs
+        run_id = d["run_dir"]
+        stream = os.path.join(E5_DIR, "streams", run_id + ".jsonl.gz")
+        tdir = os.path.join(E5_DIR, "harbor", run_id)
+        for p in (stream, os.path.join(tdir, "ctrf.json")):
+            if not os.path.exists(p):
+                sys.exit(f"missing input {rel(p)}")
+        runs.append({"exp": "E5", "harness": d["harness"], "task": d["task"], "rep": int(d["rep"]),
+                     "run_id": run_id, "stream": stream, "wall_s": d.get("wall_s"),
+                     "rc": 124 if d.get("rc") == "timeout" else d.get("rc"),
+                     "reward": float(rw.get("reward", 0)), "trial_dir": tdir,
+                     "trial": d["harbor_trial"].split("/")[-1]})
+    return sorted(runs, key=lambda r: (r["harness"], r["task"], r["rep"]))
 
 
 def run_caps():
-    """Driver 'run cap' lines: (arm, task, rep) -> line."""
-    caps = {}
-    for f in glob.glob(os.path.join(LOGS, "e5-rep*.log")):
-        for l in open(f, errors="replace"):
-            m = re.search(r"run cap: (\w+) (\S+) r(\d+) reached USD ([\d.]+)", l)
-            if m:
-                caps[(m.group(1), m.group(2), int(m.group(3)))] = (rel(f), l.strip(), float(m.group(4)))
+    """Per-run spend-cap stops recorded by the E5 driver: (arm, task, rep) -> (source, line, usd)."""
+    caps, p = {}, os.path.join(E5_DIR, "run_caps.tsv")
+    if not os.path.exists(p):
+        sys.exit(f"missing input {rel(p)}")
+    with open(p) as f:
+        next(f)
+        for l in f:
+            h, task, rep, usd, line = l.rstrip("\n").split("\t")
+            caps[(h, task, int(rep))] = (rel(p), line, float(usd))
     return caps
 
 
 # ---------------------------------------------------------------- model calls
 
 def _jsonl(path):
-    """Records of a log that may still be appended to (a half-written last line is skipped)."""
+    """Records of a JSON-lines file (.gz or plain); a missing file stops the script."""
     if not os.path.exists(path):
-        return []
+        sys.exit(f"missing input {rel(path)}")
     recs = []
-    with open(path, errors="replace") as f:
+    with (gzip.open if path.endswith(".gz") else open)(path, "rt", errors="replace") as f:
         for l in f:
             try:
                 recs.append(json.loads(l))
@@ -151,10 +149,10 @@ def _jsonl(path):
 
 def load_proxy():
     use, out = defaultdict(list), defaultdict(list)
-    for r in _jsonl(USAGE):
+    for r in _jsonl(os.path.join(PROXY, "usage.jsonl.gz")):
         if r.get("run_id") and "t" in r:
             use[r["run_id"]].append(r)
-    for r in _jsonl(OUTGOING):
+    for r in _jsonl(os.path.join(PROXY, "outgoing.jsonl.gz")):
         if r.get("run_id") and "t" in r:
             out[r["run_id"]].append(r)
     for d in (use, out):
@@ -692,7 +690,7 @@ def loop_events(run, a):
 # ---------------------------------------------------------------- E5 failures
 
 def ctrf(tdir):
-    p = os.path.join(tdir, "verifier", "ctrf.json")
+    p = os.path.join(tdir, "ctrf.json")
     if not os.path.exists(p):
         return None, []
     d = json.load(open(p))
@@ -750,9 +748,24 @@ def med(xs):
 
 
 def main():
+    global E1_DIR, E5_DIR, PROXY, OUT
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--e1", default=E1_DIR)
+    ap.add_argument("--e5", default=E5_DIR)
+    ap.add_argument("--proxy", default=PROXY)
+    ap.add_argument("--out", default=OUT)
+    a_ = ap.parse_args()
+    E1_DIR, E5_DIR, PROXY, OUT = (os.path.abspath(x) for x in (a_.e1, a_.e5, a_.proxy, a_.out))
+    for d in (E1_DIR, E5_DIR, PROXY):
+        if not os.path.isdir(d):
+            sys.exit(f"missing input folder {rel(d)}")
     use, out = load_proxy()
     caps = run_caps()
-    runs = e1_runs() + e5_runs()
+    e1, e5 = e1_runs(), e5_runs()
+    if not e1 or not e5:
+        sys.exit(f"no runs found (E1 {len(e1)}, E5 {len(e5)}); refusing to write partial tables")
+    runs = e1 + e5
     run_rows, call_rows, loop_rows, err_rows, reread_rows = [], [], [], [], []
     agg = defaultdict(list)
     analyses = []
@@ -866,7 +879,7 @@ def main():
                           "ending": a["row"]["ending"], "verified_after_last_edit": a["row"]["verified_after_last_edit"],
                           "final_chars": a["row"]["final_chars"], "final_head": scrub(a["final"], 160),
                           "last_events": last_events(a), "stream": rel(run["stream"]),
-                          "ctrf": rel(os.path.join(run["trial_dir"], "verifier", "ctrf.json"))})
+                          "ctrf": rel(os.path.join(run["trial_dir"], "ctrf.json"))})
     shared_rows = []
     for task, d in sorted(by_task.items()):
         fails = {k: v for k, v in d.items() if v}

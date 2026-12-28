@@ -11,6 +11,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "bench"))
 import agent_run as ar  # noqa: E402
 import harness  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "analysis"))
+from redact import redact_stream, redact_text  # noqa: E402
 
 HOME = os.path.expanduser("~")
 JOBS = os.path.join(ROOT, ".cache", "harbor-jobs")
@@ -60,10 +62,10 @@ def main(tag):
                 "backend": "plan" if arm == "agy" else "proxy",
                 "final_text": ar.final_text(arm, sp)[:4000] if os.path.exists(sp) else "",
                 "harness_usage": ar.harness_usage(arm, sp) if os.path.exists(sp) else {}}
-        data = json.loads(json.dumps(data).replace(HOME, "~"))
+        data = json.loads(redact_text(json.dumps(data)))
         if os.path.exists(sp):
             with open(sp, errors="replace") as fi, gzip.open(os.path.join(out, "streams", f"{run_id}.jsonl.gz"), "wt") as fo:
-                fo.write(fi.read().replace(HOME, "~"))
+                fo.write("\n".join(redact_stream(fi.read().split("\n"))[0]))
         # Harbor's own records next to the stream, so the analysis traces to committed files
         hdir = os.path.join(out, "harbor", run_id)
         os.makedirs(hdir, exist_ok=True)
@@ -73,7 +75,7 @@ def main(tag):
                           (os.path.join(agent_dir, "stderr.txt"), "agent-stderr.txt")]:
             if os.path.exists(src):
                 with open(src, errors="replace") as fi, open(os.path.join(hdir, name), "w") as fo:
-                    fo.write(fi.read().replace(HOME, "~"))
+                    fo.write(redact_text(fi.read()))
         harness.OUT = out
         harness.save(run_id, data, run={"harness": arm, "task": task, "rep": rep, "effort": meta["effort"]})
         n += 1

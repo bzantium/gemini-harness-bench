@@ -2,12 +2,15 @@
 
     python analysis/archive_runs.py results/raw/<RUN_TAG> [...]
 
-For every run JSON: the CLI's stream (gzipped, home path replaced by ~) to streams/<run>.jsonl.gz,
+For every run JSON: the CLI's stream (gzipped, home path replaced by ~, also where agy splits it across deltas) to streams/<run>.jsonl.gz,
 the agent's diff to diffs/<run>.patch, and `git diff --numstat` totals into the run JSON
 (`diff_added`, `diff_deleted`, `diff_files`, excluding protected test files). Run workspaces live
 under ~/.cache/ghb-runs and are deleted after Phase 2.
 """
 import glob, gzip, json, os, subprocess, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from redact import redact_stream, redact_text  # noqa: E402
 
 HOME = os.path.expanduser("~")
 RUNS = os.path.join(HOME, ".cache", "ghb-runs")
@@ -15,7 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def scrub(s):
-    return s.replace(HOME, "~")
+    return redact_text(s)
 
 
 def main(dirs):
@@ -32,7 +35,7 @@ def main(dirs):
             gz = os.path.join(d, "streams", f"{run}.jsonl.gz")
             if os.path.exists(os.path.join(src, "stream.jsonl")) and not os.path.exists(gz):
                 with open(os.path.join(src, "stream.jsonl"), errors="replace") as fi, gzip.open(gz, "wt") as fo:
-                    fo.write(scrub(fi.read()))
+                    fo.write("\n".join(redact_stream(fi.read().split("\n"))[0]))
             ws = os.path.join(src, "ws")
             if os.path.isdir(ws) and "diff_added" not in data:
                 task = json.load(open(os.path.join(ROOT, "bench", "tasks", data["task"], "task.json")))

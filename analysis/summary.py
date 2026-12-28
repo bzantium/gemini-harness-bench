@@ -406,7 +406,11 @@ def main(dirs):
     if not dirs:
         sys.exit("usage: python analysis/summary.py results/raw/<RUN_TAG> [...]")
     tables = {name: fn(dirs) for name, fn in TABLES.items()}
-    for name, (header, rows) in {**tables, "env": env(dirs)}.items():
+    # env.tsv covers every run folder in results/raw, not only the ones the tables are built from
+    raw = os.path.join(RES, "raw")
+    every = sorted(os.path.join(raw, d) for d in os.listdir(raw)
+                   if os.path.isdir(os.path.join(raw, d)) and glob.glob(os.path.join(raw, d, "*.json")))
+    for name, (header, rows) in {**tables, "env": env(every)}.items():
         print("wrote", write_tsv(name, header, rows), f"({len(rows)} rows)")
     print("refreshed AUTO blocks:", ", ".join(refresh_docs(tables)) or "none")
 
