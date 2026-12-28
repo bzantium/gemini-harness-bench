@@ -17,10 +17,13 @@ HOME = os.path.expanduser("~")
 _USER = os.path.basename(HOME)
 PARTIAL = re.compile(re.escape(os.path.dirname(HOME)) + "/(?:"
                      + "|".join(re.escape(_USER[:k]) for k in range(len(_USER), 0, -1)) + r")(?![\w.-])")
+# Claude Code names its project and tmp folders after the path with "/" and "." turned into "-"
+# ("-home-<user>--cache-ghb-runs-..."): the same home path in another spelling.
+SLUG = HOME.replace("/", "-")
 
 
 def redact_text(s):
-    s = s.replace(HOME, "~")
+    s = s.replace(HOME, "~").replace(SLUG, "-~")
     return PARTIAL.sub("~", s)
 
 
@@ -68,7 +71,8 @@ def redact_stream(lines):
     touched = set()
     for pieces in groups.values():
         text = "".join(v for _, _, v in pieces)
-        spans = [(m.start(), m.end()) for m in re.finditer(re.escape(HOME), text)]
+        spans = [(m.start(), m.end(), "-~" if m.group(0) == SLUG else "~")
+                 for m in re.finditer(re.escape(HOME) + "|" + re.escape(SLUG), text)]
         if not spans:
             continue
         new = [list(v) for _, _, v in pieces]  # per piece, list of chars
@@ -76,7 +80,7 @@ def redact_stream(lines):
         for _, _, v in pieces:
             starts.append(pos)
             pos += len(v)
-        for s, e in spans:
+        for s, e, rep in spans:
             first = True
             for k, (_, _, v) in enumerate(pieces):
                 a, b = starts[k], starts[k] + len(v)
@@ -86,7 +90,7 @@ def redact_stream(lines):
                 for j in range(lo - a, hi - a):
                     new[k][j] = ""
                 if first:
-                    new[k][lo - a] = "~"
+                    new[k][lo - a] = rep
                     first = False
         for k, (i, path, v) in enumerate(pieces):
             nv = "".join(new[k])
@@ -135,7 +139,7 @@ def contains_home(path):
     op = gzip.open if path.endswith(".gz") else open
     with op(path, "rt", errors="replace") as f:
         raw = f.read()
-    if HOME in raw or PARTIAL.search(raw):
+    if HOME in raw or SLUG in raw or PARTIAL.search(raw):
         return True
     # joined deltas
     lines = raw.split("\n")
@@ -149,7 +153,7 @@ def contains_home(path):
             continue
         for p, v in _delta_fields(o):
             groups.setdefault(_step_key(o, p), []).append(v)
-    return any(HOME in "".join(v) for v in groups.values())
+    return any(HOME in "".join(v) or SLUG in "".join(v) for v in groups.values())
 
 
 if __name__ == "__main__":

@@ -95,7 +95,7 @@ All three repeats of an experiment share one tag, which is the folder name in `r
 | e4-catalog-2026-12-27 | 18 | `run_e1.py --arms codex --tasks <6 tasks> --extra-env CODEX_CATALOG=bench/codex_catalog.json`: the default is the matching E1 Codex runs | 2026-12-27 07:16 to 08:14 |
 | e5-2026-12-27 | 54 | `run_e5.py --rep {1,2,3}`: 6 Terminal-Bench 4.1.0 tasks x 3 harnesses, 30-minute timeout, USD 6 cap per proxied run | 2026-12-27 09:48 to 23:59 |
 
-`dev/` and `smoke/` hold the request-capture and smoke runs; no table counts them.
+`dev/` holds the request-capture runs and `smoke/` the E1 smoke runs; no table counts them.
 `results/env.tsv` lists every run's recorded commit, time, platform and versions.
 
 ## Provenance: recorded commits after the history rewrite
@@ -114,4 +114,35 @@ that of the commit given. `-dirty` means the run also had uncommitted edits on t
 | 7941266 | 2 of e4-catalog-2026-12-27 | 6acd5a9 (the recorded commit only changed notes) |
 | 5aa4c5d | 16 of e4-catalog-2026-12-27 | 18b123d |
 | 8288da3 | dev (`-dirty`) | 0f06334 (the recorded commit only changed notes) |
-| 00492aa | e5-2026-12-27 (`-dirty`; recorded at import, the trials ran from 2026-12-27 09:48) | 348db81 (the recorded commit only added cover drafts) |
+| 00492aa | e5-2026-12-27 (`-dirty`; recorded at import) | 348db81 (the recorded commit only added cover drafts). The trials ran under the driver of e26b4a0 and 4b3f650 plus edits (repeats 1 and 2) and of 4990cc4 (repeat 3) |
+
+## Request capture
+
+The system prompt, tool and first-turn tables in `results/anatomy/capture/` come from one
+mi_replace_pad run per harness (`results/raw/dev/capture-*.json`), same flags as E1. A second
+LiteLLM proxy on 127.0.0.1:4001 ran with `BODY_DIR=.cache/proxy/bodies`, which makes
+`bench/proxy/usage_log.py` write every full request body Claude Code and Codex sent. agy ran on its
+API route (`AGY_BACKEND=api`), whose `/gemini` passthrough skips that logger, so a local TCP tap
+(127.0.0.1:4002 to 4001) recorded its raw HTTP requests; `bench/proxy/relay.py` with `TAP_DIR` set
+records the same format. `analysis/capture_extract.py` then wrote the redacted tables. The bodies
+were deleted after the extract (they hold the full prompts and the workspace), so the extract is
+run by hand and is not part of `run_all.sh`; rerunning it needs a new capture.
+
+## Discarded attempts
+
+Every counted run is kept, passed or failed. These attempts were deleted and rerun before they
+counted, each for a reason outside the agent:
+
+- e5 codex interleaved-vigenere r1, first attempt: the task image failed to build (a local VPN
+  shadowed Docker's bridge; see the deviations above); no model call was made.
+- e5 agy interleaved-vigenere r1, first attempt: cancelled when the driver was stopped mid-trial
+  during the network incident, then rerun at the end of repeat 1.
+- The first three request-capture runs: their workspace sat inside a parent git repo, and Claude
+  Code loaded that repo's instructions and git status into its first turn. Rerun with workspaces
+  outside any repo, like E1's.
+- The E5 smoke runs that checked the Harbor agent wiring: three proxied ones (Claude Code and Codex,
+  USD 2.2 at list price) and one agy run on its plan, all before the counted runs and not kept in
+  `results/raw/smoke/` (which holds the E1 smoke runs).
+
+`scripts/run_e5.py` deletes a Harbor job folder that has no verifier reward before it reruns that
+trial; all 54 counted trials have a reward.

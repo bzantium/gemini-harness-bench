@@ -97,6 +97,8 @@ def main():
     DISK, TB4 = a.disk_path, a.tb4
     if not os.path.isdir(TB4):
         sys.exit(f"no Terminal-Bench tasks at {TB4}: see the clone command at the top of this file")
+    for d in (JOBS, os.path.join(ROOT, ".cache", "logs"), os.path.join(ROOT, ".cache", "docker")):
+        os.makedirs(d, exist_ok=True)
     tasks, arms = a.tasks.split(","), a.arms.split(",")
     env = {**os.environ, "DOCKER_CONFIG": os.path.join(ROOT, ".cache", "docker"), "PYTHONPATH": ROOT,
            "GHB_AGENT_TIMEOUT": str(a.agent_timeout)}

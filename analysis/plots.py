@@ -37,6 +37,10 @@ def _rows(path):
     return rows
 
 
+class Skip(Exception):
+    """A showcase figure whose run is not in the data (e.g. a rerun with other tasks or repeats)."""
+
+
 def tsv(name):
     return _rows(os.path.join(ROOT, "results", f"{name}.tsv"))
 
@@ -109,7 +113,7 @@ def long_thought(size="blog"):
     with the call that hit an output cap marked."""
     rows = [r for r in anat("calls") if r["exp"] == "E5" and r["task"] == "session-window-debug" and r["rep"] == "1"]
     if not rows:
-        sys.exit("long_thought: no E5 session-window-debug calls in results/anatomy/calls.tsv")
+        raise Skip("no E5 session-window-debug repeat 1 calls in results/anatomy/calls.tsv")
     t = pk.current()
     col = {"agy": t.blue, "claude": t.orange, "codex": t.aqua}
     ending = {"agy": "finished, passed", "claude": "cut at 32k, resumed; finished, failed a test",
@@ -283,6 +287,8 @@ def work_timeline(size="blog"):
     """Every model call in one passing run per harness on the same task (write-ahead-log recovery,
     repeat 2): one block per call in order, color = phase, number = tool calls it asked for."""
     rows = [r for r in anat("calls") if r["exp"] == "E5" and r["task"] == "wal-recovery-ordering" and r["rep"] == "2"]
+    if not rows:
+        raise Skip("no E5 wal-recovery-ordering repeat 2 calls in results/anatomy/calls.tsv")
     t = pk.current()
     ph = {"explore": (t.seq[2], "read and search"), "edit_loop": (t.seq[4], "edit and test"),
           "verify": (t.seq[6], "check after the last edit"), "final": (t.gray, "final answer"),
@@ -338,21 +344,23 @@ def _trim_top(folder, margin=24):
 
 
 if __name__ == "__main__":
+    # long_thought and work_timeline show specific runs of e5-2026-12-27, and their labels describe
+    # what happened in those runs; on other data they are skipped with a warning, the rest still draw.
+    figs = [
+        (cost_by_task, "Cost per run for each of the 18 tasks and three harnesses; no harness is cheapest on every task."),
+        (tool_mix, "Tool calls per repeat of the 18 tasks by kind for each harness."),
+        (long_thought, "On session-window-debug, each harness hit one very long model call; dark bars mark the call that hit an output cap."),
+        (outcome_grid, "Terminal-Bench runs per task and harness: the cargo planner failed under every harness; Codex's four harness-ended runs are on the stream processor and the cipher."),
+        (harness_share, "The harness explains 3% of pass or fail on Terminal-Bench, 10% of cost and 37% of tool calls; on the small tasks 0% of cost and 28% of tools per call."),
+        (loop_policy, "When a response came back cut off or blocked, Codex failed the turn or resent the same request, and the run usually ended; Claude Code told the model and retried; agy retried silently."),
+        (work_timeline, "On the same task agy and Claude Code asked for 10 to 15 file reads in one call and edited after three or four calls; Codex ran one command per call and spent seven calls reading before its first edit."),
+    ]
     out = []
-    out.append(pk.render_both(cost_by_task, "cost_by_task", FIG,
-                              alt="Cost per run for each of the 18 tasks and three harnesses; no harness is cheapest on every task."))
-    out.append(pk.render_both(tool_mix, "tool_mix", FIG,
-                              alt="Tool calls per repeat of the 18 tasks by kind for each harness."))
-    out.append(pk.render_both(long_thought, "long_thought", FIG,
-                              alt="On session-window-debug, each harness hit one very long model call; dark bars mark the call that hit an output cap."))
-    out.append(pk.render_both(outcome_grid, "outcome_grid", FIG,
-                              alt="Terminal-Bench runs per task and harness: the cargo planner failed under every harness; Codex's four harness-ended runs are on the stream processor and the cipher."))
-    out.append(pk.render_both(harness_share, "harness_share", FIG,
-                              alt="The harness explains 3% of pass or fail on Terminal-Bench, 10% of cost and 37% of tool calls; on the small tasks 0% of cost and 28% of tools per call."))
-    out.append(pk.render_both(loop_policy, "loop_policy", FIG,
-                              alt="When a response came back cut off or blocked, Codex failed the turn or resent the same request, and the run usually ended; Claude Code told the model and retried; agy retried silently."))
-    out.append(pk.render_both(work_timeline, "work_timeline", FIG,
-                              alt="On the same task agy and Claude Code asked for 10 to 15 file reads in one call and edited after three or four calls; Codex ran one command per call and spent seven calls reading before its first edit."))
+    for fn, alt in figs:
+        try:
+            out.append(pk.render_both(fn, fn.__name__, FIG, alt=alt))
+        except Skip as e:
+            print(f"skipped {fn.__name__}: {e}", file=sys.stderr)
     _trim_top(FIG)
     for r in out:
         print(r.picture("docs/figures/"))

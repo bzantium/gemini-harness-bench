@@ -3,8 +3,8 @@ name = "gemini-harness-bench"
 version = "0.1.0"
 description = "Three coding-agent harnesses (Antigravity CLI, Claude Code, Codex CLI) on one fixed Gemini model"
 requires-python = ">=3.11"
-# What analysis/ needs on a laptop. The workloads in bench/ may need more (a framework, an
-# accelerator image); say where they run in the README's Reproduce (or docs/guide.md), not here.
+# What analysis/ needs on a laptop. New runs need more (the CLIs, Docker, the proxy and Harbor
+# venvs, the task venvs): see the README's Reproduce.
 dependencies = [
     "numpy>=2.0",
     "matplotlib>=3.9",

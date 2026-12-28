@@ -6,6 +6,10 @@
 noop.tsv        one row per E3 run and one mean row per harness: input tokens of the single model
                 call (agy from its own usage report, Claude Code and Codex from the proxy record),
                 output tokens
+e5_matched.tsv  Terminal-Bench runs on matched cells: the (task, repeat) cells where no harness ended
+                its run, median tool calls and cost per harness; and the counterfactual for the cells
+                where Codex's harness ended the run (how the other two did there). Reads
+                results/anatomy/runs.tsv, so run it after analysis/anatomy.py
 e4_catalog.tsv  Codex with the catalog entry (E4) vs the default (the matching E1 Codex runs on the
                 same tasks): runs, passed, median and total cost at list price, and every edit by
                 route: apply_patch (the tool with the catalog; without it, Codex's apply_patch shell
@@ -67,6 +71,7 @@ def main():
     ap.add_argument("--e3", default=os.path.join(ROOT, "results", "raw", "e3-2026-12-27"))
     ap.add_argument("--e4", default=os.path.join(ROOT, "results", "raw", "e4-catalog-2026-12-27"))
     ap.add_argument("--e1", default=os.path.join(ROOT, "results", "raw", "e1-2026-12-26"))
+    ap.add_argument("--runs", default=os.path.join(ROOT, "results", "anatomy", "runs.tsv"))
     ap.add_argument("--out", default=os.path.join(ROOT, "results"))
     a = ap.parse_args()
 
@@ -99,13 +104,28 @@ def main():
                     "median_cost_usd": round(st.median(cs), 3), "total_cost_usd": round(sum(cs), 2),
                     "edits": sum(routes.values()), **{f"edits_{k}": v for k, v in routes.items()}})
     write(os.path.join(a.out, "e4_catalog.tsv"), out)
+
+    if not os.path.exists(a.runs):
+        sys.exit(f"missing input {os.path.relpath(a.runs, ROOT)}: run analysis/anatomy.py first")
+    e5 = [r for r in csv.DictReader(open(a.runs), delimiter="\t") if r["exp"] == "E5"]
+    ended = {(r["task"], r["rep"]) for r in e5 if r["ending"].startswith("harness_abort")}
+    matched = []
+    for h in sorted({r["harness"] for r in e5}):
+        rs = [r for r in e5 if r["harness"] == h and (r["task"], r["rep"]) not in ended]
+        at = [r for r in e5 if r["harness"] == h and (r["task"], r["rep"]) in ended]
+        matched.append({"harness": h, "matched_runs": len(rs),
+                        "median_tool_calls": st.median(int(r["n_tool_calls"]) for r in rs),
+                        "median_cost_usd": round(st.median(float(r["cost_usd_list"]) for r in rs), 3),
+                        "runs_on_ended_cells": len(at), "passed_on_ended_cells": sum(r["reward"] == "1" for r in at)})
+    write(os.path.join(a.out, "e5_matched.tsv"), matched)
     if os.path.abspath(a.out) == os.path.join(ROOT, "results"):
         import summary
         done = summary.refresh_docs({
             "noop": (list(rows[0]), [list(r.values()) for r in rows]),
-            "e4_catalog": (list(out[0]), [list(r.values()) for r in out])})
+            "e4_catalog": (list(out[0]), [list(r.values()) for r in out]),
+            "e5_matched": (list(matched[0]), [list(r.values()) for r in matched])})
         print("refreshed AUTO blocks:", ", ".join(done) or "none")
-    print(f"wrote noop.tsv ({len(rows)} rows) and e4_catalog.tsv ({len(out)} rows)")
+    print(f"wrote noop.tsv ({len(rows)} rows), e4_catalog.tsv ({len(out)} rows), e5_matched.tsv ({len(matched)} rows)")
 
 
 if __name__ == "__main__":

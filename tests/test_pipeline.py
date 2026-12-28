@@ -42,11 +42,13 @@ def test_env_values_lose_paths(monkeypatch):
     sys.path.insert(0, str(ROOT / "bench"))
     import harness
 
-    monkeypatch.setenv("XLA_FLAGS", "--xla_dump_to=/home/someone/dumps --xla_foo=true")
-    monkeypatch.setenv("LIBTPU_INIT_ARGS", "--cache=~/x")
+    monkeypatch.setenv("GHB_FLAGS", "--out=/home/someone/dumps --fast=true")
+    monkeypatch.setenv("CODEX_CATALOG", "~/x/catalog.json")
+    monkeypatch.setenv("GHB_RUNS_DIR", "/home/someone/runs")  # *_DIR is never recorded
     env = harness.meta()["env"]
-    assert env["XLA_FLAGS"] == "--xla_dump_to=<path> --xla_foo=true"
-    assert env["LIBTPU_INIT_ARGS"] == "--cache=<path>"
+    assert env["GHB_FLAGS"] == "--out=<path> --fast=true"
+    assert env["CODEX_CATALOG"] == "<path>"
+    assert "GHB_RUNS_DIR" not in env
 
 
 def test_table_cells_stay_on_one_row():
@@ -81,6 +83,9 @@ def test_redact_home_split_across_stream_deltas(tmp_path):
     assert joined == "see [x](file://~/.cache/run/ws/a.py) done"
     assert redact.redact_text(f"rootdir: {home[:-2]}") == "rootdir: ~"
     assert redact.redact_text("/home/runner/work") == "/home/runner/work"
+    # Claude Code's folder names spell the same path with dashes
+    assert redact.redact_text("projects" + home.replace("/", "-") + "--cache-x") == "projects-~--cache-x"
+    assert redact.redact_text("-home-runner-x") == "-home-runner-x"
 
 
 def test_committed_files_have_no_home_path():

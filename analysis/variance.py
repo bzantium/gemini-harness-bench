@@ -7,7 +7,7 @@ chance of a harness share at least this large if harness labels meant nothing.
 
     .venv/bin/python analysis/variance.py      # results/anatomy/variance.tsv
 """
-import csv, math, os, random, statistics as st
+import csv, math, os, random, statistics as st, sys
 from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -34,12 +34,16 @@ def shares(rows, key, log):
     tot = sum((v - grand) ** 2 for _, _, v in vals)
     if tot == 0:
         return {"total_ss": 0}
-    by = lambda f: defaultdict(list, {})
     cell, task, harn = defaultdict(list), defaultdict(list), defaultdict(list)
     for t, h, v in vals:
         cell[(t, h)].append(v)
         task[t].append(v)
         harn[h].append(v)
+    single = sum(1 for x in cell.values() if len(x) < 2)
+    if single:
+        # one repeat per cell leaves no within-cell spread: the noise would land in task_x_harness
+        print(f"warning: {key}: {single} of {len(cell)} task x harness cells have one repeat; "
+              "repeat_noise and task_x_harness are not separable there", file=sys.stderr)
     ss_task = sum(len(x) * (st.mean(x) - grand) ** 2 for x in task.values())
     ss_harn = sum(len(x) * (st.mean(x) - grand) ** 2 for x in harn.values())
     ss_within = sum((v - st.mean(cell[(t, h)])) ** 2 for t, h, v in vals)

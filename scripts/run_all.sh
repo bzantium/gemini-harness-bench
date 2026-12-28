@@ -12,7 +12,7 @@ E4=${E4:-results/raw/e4-catalog-2026-12-27}
 E5=${E5:-results/raw/e5-2026-12-27}
 PY=${PY:-uv run python}
 $PY analysis/summary.py "$E1"
-$PY analysis/side_experiments.py --e1 "$E1" --e3 "$E3" --e4 "$E4"
 $PY analysis/anatomy.py --e1 "$E1" --e5 "$E5"
+$PY analysis/side_experiments.py --e1 "$E1" --e3 "$E3" --e4 "$E4"
 $PY analysis/variance.py
 $PY analysis/plots.py > /dev/null
