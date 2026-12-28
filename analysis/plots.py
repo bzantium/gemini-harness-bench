@@ -48,7 +48,7 @@ def cost_by_task(size="blog"):
     t = pk.current()
     c = colors()
     fig, ax = pk.figure(size, height=7.2, title="",
-                        note="Source: results/runs.tsv", left=2.1)  # fmt: skip
+                        left=2.1)  # fmt: skip
     pk.style_axes(ax, None, "USD per run", grid="x", yfmt=None, xfmt="{:.1f}", baseline=False)
     pk.category_axis(ax, [f"{fam[k]}  {SHORT.get(k, k)}" for k in tasks], axis="y")
     ax.tick_params(axis="y", labelfontfamily=pk.SANS, labelcolor=t.ink, labelsize=pk.fs(9))
@@ -77,7 +77,7 @@ def tool_mix(size="blog"):
     t = pk.current()
     palette = [t.blue, t.orange, t.aqua, t.gray]
     fig, ax = pk.figure(size, height=3.8, title="",
-                        note="Source: results/runs.tsv", left=1.9, right=0.8, top=1.35, bottom=0.15)  # fmt: skip
+                        left=1.9, right=0.8, top=1.35, bottom=0.15)  # fmt: skip
     pk.bare_axes(ax)
     ax.set_xticks([])
     ax.set_ylim(len(ARMS) - 0.5, -0.5)
@@ -105,7 +105,7 @@ def long_thought(size="blog"):
               "codex": "cut at 65,536; run ended"}
     fig, axes = pk.figure(size, height=4.6, nrows=3, sharex=True, hspace=0.75,
                           title="",
-                          note="Source: results/anatomy/calls.tsv", left=1.0, right=0.4, top=1.3, bottom=0.55)  # fmt: skip
+                          left=1.0, right=0.4, top=1.3, bottom=0.55)  # fmt: skip
     ymax = max(int(r["out"] or 0) for r in rows) * 1.15
     for ax, a in zip(axes, ARMS):
         rs = sorted((r for r in rows if r["harness"] == a), key=lambda r: int(r["idx"]))
@@ -142,7 +142,7 @@ def outcome_grid(size="blog"):
     t = pk.current()
     c = colors()
     fig, ax = pk.figure(size, height=5.4, title="",
-                        note="Source: results/anatomy/runs.tsv, e5_failures.tsv", left=2.4, right=0.4,
+                        left=2.4, right=0.4,
                         top=1.55, bottom=0.6)  # fmt: skip
     pk.bare_axes(ax)
     ax.set_xlim(-0.6, 2.6)
@@ -189,7 +189,7 @@ def harness_share(size="blog"):
     t = pk.current()
     parts = [("task", t.ink2, 0.55), ("harness", t.blue, 1.0), ("task x harness", t.gray, 0.45), ("repeats", t.grid, 1.0)]
     fig, ax = pk.figure(size, height=4.4, title="",
-                        note="Source: results/anatomy/variance.tsv", left=2.6, right=1.5, top=1.5, bottom=0.55)  # fmt: skip
+                        left=2.6, right=1.5, top=1.5, bottom=0.55)  # fmt: skip
     pk.bare_axes(ax)
     ys = [0, 1, 2, 3.4, 4.4]
     ax.set_ylim(4.95, -1.0)
@@ -278,7 +278,6 @@ def work_timeline(size="blog"):
           "verify": (t.seq[6], "check after the last edit"), "final": (t.gray, "final answer"),
           "no_tool": (t.gray, "final answer")}
     fig, ax = pk.figure(size, height=4.4, title="",
-                        note="Source: results/anatomy/calls.tsv (Terminal-Bench, wal-recovery-ordering, run 2)",
                         left=1.9, right=0.5, top=1.55, bottom=0.75)  # fmt: skip
     pk.bare_axes(ax)
     order = ["agy", "claude", "codex"]
@@ -312,7 +311,7 @@ def work_timeline(size="blog"):
 
 
 def _trim_top(folder, margin=24):
-    """Figures carry no title (owner's rule): crop the empty band plotkit leaves above the plot."""
+    """Figures carry no title or source line (owner's rule): crop the empty bands plotkit leaves."""
     from PIL import Image, ImageChops
     for f in sorted(Path(folder).glob("*.png")):
         if f.name.startswith("cover"):
@@ -321,8 +320,11 @@ def _trim_top(folder, margin=24):
         rgb = im.convert("RGB")
         bg = Image.new("RGB", rgb.size, rgb.getpixel((rgb.width - 1, 0)))
         box = ImageChops.difference(rgb, bg).getbbox()
-        if box and box[1] > margin:
-            im.crop((0, box[1] - margin, im.width, im.height)).save(f)
+        if box:
+            top = max(0, box[1] - margin)
+            bottom = min(im.height, box[3] + margin)
+            if top > 0 or bottom < im.height:
+                im.crop((0, top, im.width, bottom)).save(f)
 
 
 if __name__ == "__main__":
