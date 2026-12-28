@@ -358,6 +358,8 @@ def env(dirs):
     header = ["source", "git_sha", "time", "platform", "python", "versions", "env"]
     rows = []
     for tag, rel, d in runs(dirs):
+        if not isinstance(d, dict) or "harness" not in d:
+            continue  # Harbor's own records (result.json, ctrf.json) under harbor/
         m = d.get("_meta", {})
         rows.append([f"{tag}/{rel}", m.get("git_sha", ""), m.get("time", ""), m.get("platform", ""),
                      m.get("python", ""), " ".join(f"{k}={v}" for k, v in m.get("versions", {}).items()),
