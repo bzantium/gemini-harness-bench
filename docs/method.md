@@ -97,3 +97,21 @@ All three repeats of an experiment share one tag, which is the folder name in `r
 
 `dev/` and `smoke/` hold the request-capture and smoke runs; no table counts them.
 `results/env.tsv` lists every run's recorded commit, time, platform and versions.
+
+## Provenance: recorded commits after the history rewrite
+
+Each run JSON records the commit it ran from (`_meta.git_sha`, also in `results/env.tsv`). On
+2026-12-28, before the repo went public, its history was rewritten twice: once to remove the
+internal working notes, and once to remove the owner's home path from the CLI streams and to drop
+unused cover drafts. The recorded commits therefore name the pre-rewrite history. They map to this
+history as follows. A commit whose only changes were removed files no longer exists; its code is
+that of the commit given. `-dirty` means the run also had uncommitted edits on top of that commit
+(the drivers were edited between repeats; each run's `cmd` records what it ran).
+
+| Recorded | Runs | Commit here |
+|---|---|---|
+| 54fc025 | smoke, e1-2026-12-26 (`-dirty`), e3-2026-12-27 (`-dirty`), e4-env-2026-12-27 (`-dirty`) | 9006831 |
+| 7941266 | 2 of e4-catalog-2026-12-27 | 6acd5a9 (the recorded commit only changed notes) |
+| 5aa4c5d | 16 of e4-catalog-2026-12-27 | 18b123d |
+| 8288da3 | dev (`-dirty`) | 0f06334 (the recorded commit only changed notes) |
+| 00492aa | e5-2026-12-27 (`-dirty`; recorded at import, the trials ran from 2026-12-27 09:48) | 348db81 (the recorded commit only added cover drafts) |
