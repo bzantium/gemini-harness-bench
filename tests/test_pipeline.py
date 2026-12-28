@@ -22,7 +22,9 @@ def test_pipeline(tmp_path):
     sys.path.insert(0, str(ROOT / "analysis"))
     import summary
 
-    header, rows = summary.example([str(raw)])
+    # the example workload's table, built the way each table function in summary.py starts
+    header = ["size", "ms", "source"]
+    rows = [[d["_run"].get("size", ""), d["ms"], f"{tag}/{rel}"] for tag, rel, d in summary.runs([str(raw)])]
     assert len(rows) == len(files) and rows[0][-1].startswith("cpu-test/")
     doc = tmp_path / "results.md"
     doc.write_text("x\n<!-- AUTO:example -->\nold\n<!-- /AUTO:example -->\ny\n<!-- AUTO:empty -->\n<!-- /AUTO:empty -->\n")

@@ -1,6 +1,6 @@
 """Behavior traces: each CLI's stream -> one list of tool events in common kinds, plus run metrics.
 
-Common kinds (docs/plan.md, "Metrics"): read, search, edit, test, run, git, task, subagent, other.
+Common kinds (archive/research-post/plan.md, "Metrics"): read, search, edit, test, run, git, task, subagent, other.
 Shell commands are classified by what they do, so `cat` through a shell tool and agy's `read_file`
 both count as a read.
 """
