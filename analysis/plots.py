@@ -2,6 +2,7 @@
 
     .venv/bin/python analysis/plots.py
 """
+from pathlib import Path
 import csv
 import os
 import statistics as st
@@ -46,8 +47,7 @@ def cost_by_task(size="blog"):
         [st.median(by[(k, a)]) for a in ARMS])))
     t = pk.current()
     c = colors()
-    fig, ax = pk.figure(size, height=7.2, title="The cheapest harness changes from task to task",
-                        subtitle="Cost per run (USD at gemini-4-neon list price), median dot and min-max track over 3 repeats",
+    fig, ax = pk.figure(size, height=7.2, title="",
                         note="Source: results/runs.tsv", left=2.1)  # fmt: skip
     pk.style_axes(ax, None, "USD per run", grid="x", yfmt=None, xfmt="{:.1f}", baseline=False)
     pk.category_axis(ax, [f"{fam[k]}  {SHORT.get(k, k)}" for k in tasks], axis="y")
@@ -76,8 +76,7 @@ def tool_mix(size="blog"):
         parts.append(vals)
     t = pk.current()
     palette = [t.blue, t.orange, t.aqua, t.gray]
-    fig, ax = pk.figure(size, height=3.8, title="Same model, different habits",
-                        subtitle="Tool calls per repeat of the 18 tasks, by kind (shell commands classified by what they do)",
+    fig, ax = pk.figure(size, height=3.8, title="",
                         note="Source: results/runs.tsv", left=1.9, right=0.8, top=1.35, bottom=0.15)  # fmt: skip
     pk.bare_axes(ax)
     ax.set_xticks([])
@@ -105,8 +104,7 @@ def long_thought(size="blog"):
     ending = {"agy": "finished, passed", "claude": "cut at 32k, resumed; finished, failed a test",
               "codex": "cut at 65,536; run ended"}
     fig, axes = pk.figure(size, height=4.6, nrows=3, sharex=True, hspace=0.75,
-                          title="The same long thought, three endings",
-                          subtitle="Output tokens per model call, stream-processor task, run 1; hatched = cut at the output limit",
+                          title="",
                           note="Source: results/anatomy/calls.tsv", left=1.0, right=0.4, top=1.3, bottom=0.55)  # fmt: skip
     ymax = max(int(r["out"] or 0) for r in rows) * 1.15
     for ax, a in zip(axes, ARMS):
@@ -143,8 +141,7 @@ def outcome_grid(size="blog"):
     harness_end = {(r["task"], r["harness"], r["rep"]) for r in anat("e5_failures") if r["owner"] == "harness"}
     t = pk.current()
     c = colors()
-    fig, ax = pk.figure(size, height=5.4, title="Which runs passed, and who ended the ones that didn't",
-                        subtitle="Terminal-Bench 4.1, six tasks, three runs per harness; one mark per run",
+    fig, ax = pk.figure(size, height=5.4, title="",
                         note="Source: results/anatomy/runs.tsv, e5_failures.tsv", left=2.4, right=0.4,
                         top=1.55, bottom=0.6)  # fmt: skip
     pk.bare_axes(ax)
@@ -191,8 +188,7 @@ def harness_share(size="blog"):
             ("E1", "tools_per_call", "tools per model call")]
     t = pk.current()
     parts = [("task", t.ink2, 0.55), ("harness", t.blue, 1.0), ("task x harness", t.gray, 0.45), ("repeats", t.grid, 1.0)]
-    fig, ax = pk.figure(size, height=4.4, title="The harness changed how runs worked, not whether they passed",
-                        subtitle="Share of run-to-run variation explained by each factor; p from 2,000 label shuffles within task",
+    fig, ax = pk.figure(size, height=4.4, title="",
                         note="Source: results/anatomy/variance.tsv", left=2.6, right=1.5, top=1.5, bottom=0.55)  # fmt: skip
     pk.bare_axes(ax)
     ys = [0, 1, 2, 3.4, 4.4]
@@ -240,8 +236,7 @@ def loop_policy(size="blog"):
     from the run streams (results/anatomy/loop_events.tsv)."""
     t = pk.current()
     c = colors()
-    fig, ax = pk.canvas("wide", height=4.7, title="Same event, three loop policies",
-                        subtitle="What each harness did when Gemini's response came back cut off (output limit) or blocked (safety filter)",
+    fig, ax = pk.canvas("wide", height=4.7, title="",
                         bottom=0.35)  # fmt: skip
     ax.set_ylim(-0.4, 10.4)
     lanes = [
@@ -282,8 +277,7 @@ def work_timeline(size="blog"):
     ph = {"explore": (t.seq[2], "read and search"), "edit_loop": (t.seq[4], "edit and test"),
           "verify": (t.seq[6], "check after the last edit"), "final": (t.gray, "final answer"),
           "no_tool": (t.gray, "final answer")}
-    fig, ax = pk.figure(size, height=4.4, title="Same task, three working styles",
-                        subtitle="Each block is one model call, in order, on a write-ahead-log task all three passed; the number is how many tools it called",
+    fig, ax = pk.figure(size, height=4.4, title="",
                         note="Source: results/anatomy/calls.tsv (Terminal-Bench, wal-recovery-ordering, run 2)",
                         left=1.9, right=0.5, top=1.55, bottom=0.75)  # fmt: skip
     pk.bare_axes(ax)
@@ -316,6 +310,21 @@ def work_timeline(size="blog"):
     return fig
 
 
+
+def _trim_top(folder, margin=24):
+    """Figures carry no title (owner's rule): crop the empty band plotkit leaves above the plot."""
+    from PIL import Image, ImageChops
+    for f in sorted(Path(folder).glob("*.png")):
+        if f.name.startswith("cover"):
+            continue
+        im = Image.open(f)
+        rgb = im.convert("RGB")
+        bg = Image.new("RGB", rgb.size, rgb.getpixel((rgb.width - 1, 0)))
+        box = ImageChops.difference(rgb, bg).getbbox()
+        if box and box[1] > margin:
+            im.crop((0, box[1] - margin, im.width, im.height)).save(f)
+
+
 if __name__ == "__main__":
     out = []
     out.append(pk.render_both(cost_by_task, "cost_by_task", FIG,
@@ -332,5 +341,6 @@ if __name__ == "__main__":
                               alt="When a response came back cut off or blocked, Codex failed the turn or resent the same request, and the run usually ended; Claude Code told the model and retried; agy retried silently."))
     out.append(pk.render_both(work_timeline, "work_timeline", FIG,
                               alt="On the same task agy and Claude Code asked for 10 to 15 file reads in one call and edited after three or four calls; Codex ran one command per call and spent seven calls reading before its first edit."))
+    _trim_top(FIG)
     for r in out:
         print(r.picture("docs/figures/"))
