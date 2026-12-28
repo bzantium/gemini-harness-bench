@@ -121,7 +121,9 @@ def long_thought(size="blog"):
     fig, axes = pk.figure(size, height=4.6, nrows=3, sharex=True, hspace=0.75,
                           title="",
                           left=1.0, right=0.4, top=1.3, bottom=0.55)  # fmt: skip
-    ymax = max(int(r["out"] or 0) for r in rows) * 1.15
+    ymax = max(int(r["out"] or 0) for r in rows) * 1.2
+    called = [int(r["idx"]) + 1 for r in rows if int(r["out"] or 0) > 500]
+    xmin, xmax = min(called), max(called)
     for ax, a in zip(axes, ARMS):
         rs = sorted((r for r in rows if r["harness"] == a), key=lambda r: int(r["idx"]))
         xs = [int(r["idx"]) + 1 for r in rs]
@@ -132,8 +134,19 @@ def long_thought(size="blog"):
             if r["truncated"] == "True":
                 ax.bar([x], [y], width=0.7, color=col[a], edgecolor=t.ink, linewidth=1.6, hatch="////")
         ax.set_ylim(0, ymax / 1000)
+        for cap, name in ((32.0, "Claude Code cap, 32k"), (65.536, "Codex cap, 65,536")):
+            ax.axhline(cap, color=t.ink2, lw=1, ls=(0, (4, 3)), zorder=1)
+            if a == ARMS[0]:
+                ax.text(xmax + 0.45, cap, name, ha="right", va="bottom", fontsize=pk.fs(7.5), color=t.ink2)
+        if ys:
+            k = max(range(len(ys)), key=lambda i: ys[i])
+            ax.text(xs[k], ys[k] + ymax / 1000 * 0.03, f"{ys[k]:.1f}k", ha="center", va="bottom",
+                    fontsize=pk.fs(8.5), color=t.ink, fontfamily=pk.MONO)  # fmt: skip
         ax.set_ylabel("k tokens", fontsize=pk.fs(8.5), color=t.ink2)
         pk.panel_title(ax, f"{LABEL[a]}: {ending[a]}")
+    axes[0].set_xlim(xmin - 0.6, xmax + 0.6)
+    axes[0].text(1.0, 1.32, "hatched bar: the call hit an output cap", transform=axes[0].transAxes, ha="right",
+                 va="bottom", fontsize=pk.fs(8.5), color=t.ink2)  # fmt: skip
     axes[-1].set_xlabel("model call", fontsize=pk.fs(9), color=t.ink2)
     return fig
 
@@ -201,7 +214,7 @@ def harness_share(size="blog"):
             ("E5", "n_tool_calls (log)", "tool calls per run"), ("E1", "cost_usd_list (log)", "cost per run"),
             ("E1", "tools_per_call", "tools per model call")]
     t = pk.current()
-    parts = [("task", t.ink2, 0.55), ("harness", t.blue, 1.0), ("task x harness", t.gray, 0.45), ("repeats", t.grid, 1.0)]
+    parts = [("harness", t.blue, 1.0), ("everything else: task, task x harness, repeats", t.gray, 0.35)]
     fig, ax = pk.figure(size, height=4.4, title="",
                         left=2.6, right=1.5, top=1.5, bottom=0.55)  # fmt: skip
     pk.bare_axes(ax)
@@ -214,7 +227,8 @@ def harness_share(size="blog"):
     ax.text(-0.01, 2.78, "18 small tasks", ha="right", va="center", fontsize=pk.fs(9), color=t.ink2, transform=ax.get_yaxis_transform())
     for y, (exp, metric, _) in zip(ys, rows):
         r = v[(exp, metric)]
-        vals = [float(r["task"]), float(r["harness"]), float(r["task_x_harness"]), float(r["repeat_noise"])]
+        rest = float(r["task"]) + float(r["task_x_harness"]) + float(r["repeat_noise"])
+        vals = [float(r["harness"]), rest]
         tot = sum(vals)
         x0 = 0.0
         for (name, col, al), val in zip(parts, vals):
@@ -230,7 +244,7 @@ def harness_share(size="blog"):
         hs = float(r["harness"])
         lead = f"harness {hs:.0%}, " if hs / tot <= 0.07 else ""
         ax.text(1.02, y, lead + ptxt, ha="left", va="center", fontsize=pk.fs(8.5), color=t.ink2, fontfamily=pk.MONO, transform=ax.get_yaxis_transform())
-    pk.legend(ax, [(n, col, {"alpha": al}) for n, col, al in parts], loc="lower left", bbox_to_anchor=(0, 1.0), ncol=4, fontsize=9)
+    pk.legend(ax, [(n, col, {"alpha": al}) for n, col, al in parts], loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, fontsize=9)
     return fig
 
 
@@ -254,7 +268,7 @@ def loop_policy(size="blog"):
                         bottom=0.35)  # fmt: skip
     ax.set_ylim(-0.4, 10.4)
     lanes = [
-        ("agy", "Antigravity CLI", [("step failed,\nno reason shown", "retry the step (on the API-key route\nagy tells the model why, with retries left)")], "run continues", False),
+        ("agy", "Antigravity CLI", [("step failed", "retry the step; the user sees no reason\n(on the API-key route agy tells the\nmodel why, with retries left)")], "run continues", False),
         ("claude", "Claude Code", [("cut off", "drop it, tell the model the limit was hit,\nretry with a 128k budget"),
                                    ("blocked", "tell the model it was a safety stop,\nnot an error; don't repeat it")],
          "run continues", False),
@@ -291,7 +305,7 @@ def work_timeline(size="blog"):
         raise Skip("no E5 wal-recovery-ordering repeat 2 calls in results/anatomy/calls.tsv")
     t = pk.current()
     ph = {"explore": (t.seq[2], "read and search"), "edit_loop": (t.seq[4], "edit and test"),
-          "verify": (t.seq[6], "check after the last edit"), "final": (t.gray, "final answer"),
+          "verify": (t.ink, "check after the last edit"), "final": (t.gray, "final answer"),
           "no_tool": (t.gray, "final answer")}
     fig, ax = pk.figure(size, height=4.4, title="",
                         left=1.9, right=0.5, top=1.55, bottom=0.75)  # fmt: skip
@@ -318,6 +332,8 @@ def work_timeline(size="blog"):
                         color=pk.text_on(col), fontfamily=pk.MONO, weight="bold" if n > 1 else "normal")  # fmt: skip
     ax.set_xlim(0, nmax + 0.2)
     ax.text(0.05, 3.05, "first call", ha="left", va="center", fontsize=pk.fs(8.5), color=t.ink2)
+    ax.text(nmax + 0.15, 3.05, "number in a block = tool calls that model call asked for", ha="right", va="center",
+            fontsize=pk.fs(8.5), color=t.ink2)  # fmt: skip
     ax.annotate("", xy=(2.9, 3.05), xytext=(1.25, 3.05),
                 arrowprops=dict(arrowstyle="-|>", color=t.ink2, lw=1, mutation_scale=9))  # fmt: skip
     pk.legend(ax, [(ph[k][1], ph[k][0]) for k in ("explore", "edit_loop", "verify", "final")], loc="lower left",
@@ -349,10 +365,10 @@ if __name__ == "__main__":
     figs = [
         (cost_by_task, "Cost per run for each of the 18 tasks and three harnesses; no harness is cheapest on every task."),
         (tool_mix, "Tool calls per repeat of the 18 tasks by kind for each harness."),
-        (long_thought, "On session-window-debug, each harness hit one very long model call; dark bars mark the call that hit an output cap."),
+        (long_thought, "On session-window-debug, each harness made one very long model call: agy's reached about 77k tokens, above Codex's 65,536 cap and Claude Code's 32k cap; Claude Code's was cut at 32k and Codex's at 65,536."),
         (outcome_grid, "Terminal-Bench runs per task and harness: the cargo planner failed under every harness; Codex's four harness-ended runs are on the stream processor and the cipher."),
-        (harness_share, "The harness explains 3% of pass or fail on Terminal-Bench, 10% of cost and 37% of tool calls; on the small tasks 0% of cost and 28% of tools per call."),
-        (loop_policy, "When a response came back cut off or blocked, Codex failed the turn or resent the same request, and the run usually ended; Claude Code told the model and retried; agy retried, showing no reason in its output (on the API-key route it tells the model why)."),
+        (harness_share, "Share of the variation explained by the harness: 3% of pass or fail on Terminal-Bench, 10% of cost and 37% of tool calls; on the small tasks 0% of cost and 28% of tools per call. The rest is task, task by harness, and repeats."),
+        (loop_policy, "When a response came back cut off or blocked, Codex failed the turn or resent the same request, and the run usually ended; Claude Code told the model and retried; agy retried the step without showing the user a reason (on the API-key route it tells the model why, with retries left)."),
         (work_timeline, "On the same task agy and Claude Code asked for 10 to 15 file reads in one call and edited after three or four calls; Codex ran one command per call and spent seven calls reading before its first edit."),
     ]
     out = []
