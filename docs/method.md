@@ -101,9 +101,9 @@ All three repeats of an experiment share one tag, which is the folder name in `r
 ## Provenance: recorded commits after the history rewrite
 
 Each run JSON records the commit it ran from (`_meta.git_sha`, also in `results/env.tsv`). On
-2026-12-28, before the repo went public, its history was rewritten twice: once to remove the
-internal working notes, and once to remove the owner's home path from the CLI streams and to drop
-unused cover drafts. The recorded commits therefore name the pre-rewrite history. They map to this
+2026-12-28, before the repo went public, its history was rewritten: to remove the internal
+working notes, to remove the owner's home path from the CLI streams (both spellings, `/home/...`
+and Claude Code's dash-spelled folder names) and to drop unused cover drafts. The recorded commits therefore name the pre-rewrite history. They map to this
 history as follows. A commit whose only changes were removed files no longer exists; its code is
 that of the commit given. `-dirty` means the run also had uncommitted edits on top of that commit
 (the drivers were edited between repeats; each run's `cmd` records what it ran).
@@ -111,10 +111,10 @@ that of the commit given. `-dirty` means the run also had uncommitted edits on t
 | Recorded | Runs | Commit here |
 |---|---|---|
 | 54fc025 | smoke, e1-2026-12-26 (`-dirty`), e3-2026-12-27 (`-dirty`), e4-env-2026-12-27 (`-dirty`) | 9006831 |
-| 7941266 | 2 of e4-catalog-2026-12-27 | 6acd5a9 (the recorded commit only changed notes) |
-| 5aa4c5d | 16 of e4-catalog-2026-12-27 | 18b123d |
-| 8288da3 | dev (`-dirty`) | 0f06334 (the recorded commit only changed notes) |
-| 00492aa | e5-2026-12-27 (`-dirty`; recorded at import) | 348db81 (the recorded commit only added cover drafts). The trials ran under the driver of e26b4a0 and 4b3f650 plus edits (repeats 1 and 2) and of 4990cc4 (repeat 3) |
+| 7941266 | 2 of e4-catalog-2026-12-27 | ae8081d (the recorded commit only changed notes) |
+| 5aa4c5d | 16 of e4-catalog-2026-12-27 | d2f4d4b |
+| 8288da3 | dev (`-dirty`) | 15a3bb2 (the recorded commit only changed notes) |
+| 00492aa | e5-2026-12-27 (`-dirty`; recorded at import) | d38f533 (the recorded commit only added cover drafts). The trials ran under the driver of 3bc81dc and 85856bd plus edits (repeats 1 and 2) and of b4d2e0a (repeat 3) |
 
 ## Request capture
 
