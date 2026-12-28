@@ -5,8 +5,14 @@
 Order: one repeat at a time over all tasks, arm order rotated per task and repeat (as E1). Before
 every trial: the proxy and the docker0 relay answer, Gemini API spend so far (proxy log at list
 price) is under --budget, the agy weekly Gemini bucket is above --agy-floor (else stop: E5 has no
-API fallback for agy), and /mnt/c has more than --min-free-gb free. Finished trials (a job dir
-with a result) are skipped, so the script can be rerun after a stop.
+API fallback for agy), and the filesystem at --disk-path (default: the repo's; point it at Docker's
+data root, `docker info -f '{{.DockerRootDir}}'`, if that is elsewhere) has more than --min-free-gb
+free. Finished trials (a job dir with a result) are skipped, so the script can be rerun after a stop.
+
+Needs the Terminal-Bench 4.1.0 tasks in .cache/src/tb4 (or --tb4):
+    git clone --filter=blob:limit=2m --sparse --branch v4.1.0 \\
+        https://github.com/harbor-framework/terminal-bench .cache/src/tb4
+    git -C .cache/src/tb4 sparse-checkout set tasks
 """
 import argparse, glob, json, os, shutil, subprocess, sys, time, urllib.request
 
@@ -20,6 +26,7 @@ TASKS = ["html-js-filter", "cargo-flight-dispatch", "wal-recovery-ordering", "se
          "interleaved-vigenere", "mvcc-lsm-compaction"]
 JOBS = os.path.join(ROOT, ".cache", "harbor-jobs")
 TB4 = os.path.join(ROOT, ".cache", "src", "tb4", "tasks")
+DISK = ROOT  # --disk-path
 
 
 def up(url):
@@ -67,10 +74,11 @@ def cleanup(task, env):
         d("rmi", "-f", *imgs)
     d("builder", "prune", "-f")
     print(f"  cleanup {task}: {len(ctrs)} containers, {len(imgs)} images removed, build cache pruned; "
-          f"free {shutil.disk_usage('/mnt/c').free/1e9:.1f} GB", flush=True)
+          f"free {shutil.disk_usage(DISK).free/1e9:.1f} GB", flush=True)
 
 
 def main():
+    global DISK, TB4
     ap = argparse.ArgumentParser()
     ap.add_argument("--rep", type=int, required=True)
     ap.add_argument("--tasks", default=",".join(TASKS))
@@ -78,12 +86,17 @@ def main():
     ap.add_argument("--budget", type=float, default=165.0)
     ap.add_argument("--agy-floor", type=float, default=0.22)
     ap.add_argument("--min-free-gb", type=float, default=20.0)
+    ap.add_argument("--disk-path", default=ROOT, help="filesystem whose free space is checked before each trial")
+    ap.add_argument("--tb4", default=TB4, help="Terminal-Bench 4.1.0 tasks folder")
     ap.add_argument("--agent-timeout", type=int, default=1800)
     ap.add_argument("--run-cap", type=float, default=6.0, help="USD per proxied run before the agent is stopped")
     ap.add_argument("--tag", default="e5-2026-12-27")
     ap.add_argument("--final", action="store_true",
                     help="last repeat: after each task, remove its containers and images and prune the build cache")
     a = ap.parse_args()
+    DISK, TB4 = a.disk_path, a.tb4
+    if not os.path.isdir(TB4):
+        sys.exit(f"no Terminal-Bench tasks at {TB4}: see the clone command at the top of this file")
     tasks, arms = a.tasks.split(","), a.arms.split(",")
     env = {**os.environ, "DOCKER_CONFIG": os.path.join(ROOT, ".cache", "docker"), "PYTHONPATH": ROOT,
            "GHB_AGENT_TIMEOUT": str(a.agent_timeout)}
@@ -103,9 +116,9 @@ def main():
                 w = agy_weekly()
                 if w is not None and w < a.agy_floor:
                     sys.exit(f"agy weekly Gemini bucket {w:.3f} under {a.agy_floor}; stopping")
-            free = shutil.disk_usage("/mnt/c").free / 1e9
+            free = shutil.disk_usage(DISK).free / 1e9
             if free < a.min_free_gb:
-                sys.exit(f"/mnt/c has {free:.1f} GB free, under {a.min_free_gb}; stopping")
+                sys.exit(f"{DISK} has {free:.1f} GB free, under {a.min_free_gb}; stopping")
             shutil.rmtree(os.path.join(JOBS, job), ignore_errors=True)  # a half-finished earlier attempt
             t0 = time.time()
             with open(os.path.join(ROOT, ".cache", "logs", f"{job}.log"), "w") as log:
@@ -129,7 +142,7 @@ def main():
                         killed = True
                         print(f"  run cap: {arm} {task} r{a.rep} reached USD {c:.2f}; agent stopped", flush=True)
             print(f"[{time.strftime('%H:%M:%S')}] {arm} {task} r{a.rep} done in {time.time()-t0:.0f}s; "
-                  f"API spend {api_spend():.2f}; free {shutil.disk_usage('/mnt/c').free/1e9:.1f} GB", flush=True)
+                  f"API spend {api_spend():.2f}; free {shutil.disk_usage(DISK).free/1e9:.1f} GB", flush=True)
         if a.final and all(done(f"{a.tag}-{x}-{task}-r{a.rep}") for x in arms):
             cleanup(task, env)
 

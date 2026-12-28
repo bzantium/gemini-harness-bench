@@ -80,3 +80,20 @@ E5 pass rates are not leaderboard numbers.
 - **Image builds:** a local VPN shadowed Docker's default bridge during the run. Image builds were
   switched to host networking in Harbor's compose build file inside the venv, then reverted. The
   task files were not changed.
+
+## Runs and their settings
+
+Every counted run used thinking level high (agy `--model gemini-4-neon-high`, the other two
+`gemini-4-neon` with high effort) and the commands recorded in each run's JSON (`cmd`).
+All three repeats of an experiment share one tag, which is the folder name in `results/raw/`.
+
+| Folder | Runs | Driver and settings | Time (KST) |
+|---|---:|---|---|
+| e1-2026-12-26 | 162 | `run_e1.py --rep {1,2,3} --tag e1-2026-12-26`: 18 tasks x 3 harnesses, 20-minute timeout | 2026-12-26 22:37 to 12-27 07:07 |
+| e3-2026-12-27 | 9 | `run_e1.py --tasks noop`: one prompt, no tools ("Reply with the single word OK. Do not use any tools.") | 2026-12-27 07:08 |
+| e4-env-2026-12-27 | 3 | `run_e1.py --tasks probe_env`: each harness reports the environment its shell sees | 2026-12-27 07:09 |
+| e4-catalog-2026-12-27 | 18 | `run_e1.py --arms codex --tasks <6 tasks> --extra-env CODEX_CATALOG=bench/codex_catalog.json`: the default is the matching E1 Codex runs | 2026-12-27 07:16 to 08:14 |
+| e5-2026-12-27 | 54 | `run_e5.py --rep {1,2,3}`: 6 Terminal-Bench 4.1.0 tasks x 3 harnesses, 30-minute timeout, USD 6 cap per proxied run | 2026-12-27 09:48 to 23:59 |
+
+`dev/` and `smoke/` hold the request-capture and smoke runs; no table counts them.
+`results/env.tsv` lists every run's recorded commit, time, platform and versions.

@@ -1,6 +1,6 @@
 """Smallest native and OpenAI-compatible calls to gemini-4-neon; prints usage only (never the key).
 
-Run: eval "$(grep -E '^export GEMINI_API_KEY=' ~/.zshrc)"; python3 results/probe/api_smoke.py
+Run: GEMINI_API_KEY=... python3 results/probe/api_smoke.py   (or export it first)
 """
 import json, os, sys, time, urllib.request, urllib.error
 

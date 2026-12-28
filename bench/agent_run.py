@@ -15,11 +15,11 @@ import argparse, fcntl, json, os, shutil, subprocess, sys, time, uuid
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import harness  # noqa: E402
+from clis import cli, cli_dirs  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOME = os.path.expanduser("~")
 RUNS = os.environ.get("GHB_RUNS", os.path.join(HOME, ".cache", "ghb-runs"))
-BIN = os.path.join(HOME, ".local", "bin")
 PROXY = os.environ.get("PROXY_URL", "http://127.0.0.1:4000")
 PROXY_KEY = os.environ.get("PROXY_LOCAL_KEY", "sk-local-bench")
 USAGE_LOG = os.path.join(ROOT, ".cache", "proxy", "usage.jsonl")
@@ -46,7 +46,9 @@ TASK_VENV = None  # set per run from task.json "venv": its bin/ goes first on PA
 
 def base_env():
     venv = [os.path.join(ROOT, ".cache", "task-venvs", TASK_VENV, "bin")] if TASK_VENV else []
-    path = ":".join(venv + [BIN, os.path.join(HOME, "miniconda3", "bin"), "/usr/local/bin", "/usr/bin", "/bin"])
+    # The recorded runs had ~/.local/bin and ~/miniconda3/bin here; GHB_EXTRA_PATH adds such dirs back.
+    extra = [d for d in os.environ.get("GHB_EXTRA_PATH", "").split(":") if d]
+    path = ":".join(venv + cli_dirs() + extra + ["/usr/local/bin", "/usr/bin", "/bin"])
     return {"HOME": HOME, "PATH": path, "LANG": "C.UTF-8", "TERM": "dumb", "USER": os.environ.get("USER", "dev"),
             "NO_COLOR": "1", "JAX_PLATFORMS": "cpu"}
 
@@ -69,7 +71,7 @@ AGY_BACKEND = os.environ.get("AGY_BACKEND", "api")  # the E1 arm; "plan" only fo
 
 def cmd_agy(task, ws, run_dir, run_id, effort, timeout):
     env = base_env()
-    cmd = [os.path.join(BIN, "agy"), "-p", task["prompt"], "--output-format", "stream-json",
+    cmd = [cli("agy"), "-p", task["prompt"], "--output-format", "stream-json",
            "--dangerously-skip-permissions", "--print-timeout", f"{timeout}s"]
     # No --mode auto: API-key accounts refuse it ("continuing in the default mode"), so neither
     # backend gets it and plan and API runs use the same mode.
@@ -102,7 +104,7 @@ def cmd_claude(task, ws, run_dir, run_id, effort, timeout):
            "ANTHROPIC_CUSTOM_HEADERS": f"x-run-id: {run_id}",
            "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1", "DISABLE_TELEMETRY": "1",
            "DISABLE_AUTOUPDATER": "1", "CLAUDE_CODE_EFFORT_LEVEL": effort}
-    cmd = [os.path.join(BIN, "claude"), "-p", task["prompt"], "--output-format", "stream-json", "--verbose",
+    cmd = [cli("claude"), "-p", task["prompt"], "--output-format", "stream-json", "--verbose",
            "--permission-mode", "bypassPermissions", "--model", MODEL]
     return cmd, env
 
@@ -125,7 +127,7 @@ wire_api = "responses"
 http_headers = {{ "x-run-id" = "{run_id}" }}
 ''')
     env = {**base_env(), "CODEX_HOME": home, "PROXY_LOCAL_KEY": PROXY_KEY}
-    cmd = [os.path.join(BIN, "codex"), "exec", "--json", "--skip-git-repo-check", "--disable", "shell_snapshot",
+    cmd = [cli("codex"), "exec", "--json", "--skip-git-repo-check", "--disable", "shell_snapshot",
            "--dangerously-bypass-approvals-and-sandbox", "-C", ws, task["prompt"]]
     return cmd, env
 

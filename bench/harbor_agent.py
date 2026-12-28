@@ -20,10 +20,11 @@ from pathlib import Path
 from harbor.agents.base import BaseAgent
 
 HOME = os.path.expanduser("~")
-BINS = {"agy": os.path.join(HOME, ".local", "bin", "agy"),
-        "claude": os.path.realpath(os.path.join(HOME, ".local", "bin", "claude")),
-        "codex": os.path.realpath(os.path.join(HOME, ".local", "bin", "codex"))}
-VERSIONS = {"agy": "1.6.4", "claude": "2.1.358", "codex": "0.180.0"}
+import sys  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from clis import VERSIONS, cli  # noqa: E402,F401
+
+BINS = {n: cli(n) for n in ("agy", "claude", "codex")}  # see bench/clis.py
 AGY_TOKENS = ["antigravity-oauth-token-unified", "antigravity-oauth-token-unified-session", "installation_id"]
 MODEL = "gemini-4-neon"
 PROXY = os.environ.get("GHB_CONTAINER_PROXY", "http://172.17.0.1:4000")

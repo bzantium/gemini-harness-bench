@@ -12,6 +12,8 @@ import argparse, glob, json, os, subprocess, sys, time, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "analysis"))
 from trace import cost  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "bench"))
+from clis import cli  # noqa: E402
 
 ARMS = ["agy", "claude", "codex"]
 E1_TASKS = ["mi_peekable_slice", "mi_numeric_range", "mi_replace_pad", "humanize_intword_carry",
@@ -36,7 +38,7 @@ def api_spend():
 
 def agy_weekly():
     try:
-        out = subprocess.run([os.path.expanduser("~/.local/bin/agy"), "usage", "--json"], capture_output=True,
+        out = subprocess.run([cli("agy"), "usage", "--json"], capture_output=True,
                              text=True, timeout=60).stdout
         for g in json.loads(out)["command"]["data"]["groups"]:
             for b in g["buckets"]:
